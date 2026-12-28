@@ -1,7 +1,7 @@
 {
   "apiVersion": "v1beta1",
   "kind": "Manifest",
-  "tree": "68ae9c488838ce5016107419b3ebb4453404824cae3ed5264ed9c631b2537c63",
+  "tree": "7bf9a81e5d941b7eab81c057a9050c61f364656807a24185614eb447dc475511",
   "entries": [
     {
       "path": "cert-manager-crds/customresourcedefinition-certificaterequests.cert-manager.io.yaml",
@@ -238,7 +238,7 @@
     {
       "path": "cert-manager/deployment-cert-manager-cainjector.yaml",
       "digest": {
-        "sha256": "3916a6dfc0a7653dad2e500ca0453c73bf5a9dad838c95ca93801d42fddb8654"
+        "sha256": "f72a2ed11e9397c15863b9975c1745d99630391345ba21e2ccd8062a05551902"
       },
       "component": "cert-manager",
       "task": "cert-manager:resource-deployment-cert-manager-cainjector"
@@ -246,7 +246,7 @@
     {
       "path": "cert-manager/deployment-cert-manager-webhook.yaml",
       "digest": {
-        "sha256": "5d4122d513f7ceeeaa864f03f40562aac546eec20ae39b3be6463438cbb5248f"
+        "sha256": "b4cdc9ca74f7d7f04e4302507f240adaf7c8430d06ae645018e33ae1062fe718"
       },
       "component": "cert-manager",
       "task": "cert-manager:resource-deployment-cert-manager-webhook"
@@ -254,7 +254,7 @@
     {
       "path": "cert-manager/deployment-cert-manager.yaml",
       "digest": {
-        "sha256": "eb3cb730c54fb853130adee7f6f192137056bfb48aaaac7ed12f4e692f6ccd8c"
+        "sha256": "b357b0d13e4d3ad76a61ddc1d2ba8b24581079eed7ce3b745e61bb51c5e68d27"
       },
       "component": "cert-manager",
       "task": "cert-manager:resource-deployment-cert-manager"
@@ -662,7 +662,7 @@
     {
       "path": "coredns/deployment-coredns.yaml",
       "digest": {
-        "sha256": "51c6819e1865195c57b1442bcf2002296d7c69797f72df8b55025ef61c5bd51c"
+        "sha256": "207dcc6e959919268e20b25ba4d700329e4afc40f63e89f54d51eb15e2f8cf3d"
       },
       "component": "coredns",
       "task": "coredns:resource-deployment-coredns"
@@ -958,7 +958,7 @@
     {
       "path": "istio-cni/daemonset-istio-cni-node.yaml",
       "digest": {
-        "sha256": "a0103edbda3dd5cc9c07b1c2505310678a425a69e18d66884650e71b26619251"
+        "sha256": "963c5fa92db860875b24d53436e3752687bce6da6831bb19a830ece45256c895"
       },
       "component": "istio-cni",
       "task": "istio-cni:resource-daemonset-istio-cni-node"
@@ -1022,7 +1022,7 @@
     {
       "path": "istiod/configmap-istio-sidecar-injector.yaml",
       "digest": {
-        "sha256": "11bb48a24f7b67ec390afbb03cd22826916a9d14fd6d47c0ed1853f7a0fde30f"
+        "sha256": "2890230db1a5813002714aa9375393f596b4cb597b2bd970ac9f23b38fbebedd"
       },
       "component": "istiod",
       "task": "istiod:resource-configmap-istio-sidecar-injector"
@@ -1038,7 +1038,7 @@
     {
       "path": "istiod/configmap-values.yaml",
       "digest": {
-        "sha256": "32386715c27e8962ff537a52b425809e8b9e30acc5b3a639f5436ba4b7d4d47e"
+        "sha256": "303a2f5a9d30aa29843990c35f9d88d48257d80d3273290bb63b084fb8ad51a6"
       },
       "component": "istiod",
       "task": "istiod:resource-configmap-values"
@@ -1046,7 +1046,7 @@
     {
       "path": "istiod/deployment-istiod.yaml",
       "digest": {
-        "sha256": "e1f5f6487dfeb78c73d823d3f8d9092014a188be499b2d1479196825a0f20dbc"
+        "sha256": "f5be56be6b9bf208fd343c684e239f3cf7f70721f6144a9be3db90994b2ffba6"
       },
       "component": "istiod",
       "task": "istiod:resource-deployment-istiod"
@@ -1102,7 +1102,7 @@
     {
       "path": "ztunnel/daemonset-ztunnel.yaml",
       "digest": {
-        "sha256": "e2690bc1fdeb9a411313eaabd54ee3e23d210772b371233467bc575aba80ce18"
+        "sha256": "f36c66d45e8a1c2a27ed8a367a837e1250ed55a3911a435c0d60e426a4355d80"
       },
       "component": "ztunnel",
       "task": "ztunnel:resource-daemonset-ztunnel"

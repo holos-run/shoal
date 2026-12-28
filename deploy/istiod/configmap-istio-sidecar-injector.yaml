@@ -860,7 +860,7 @@ data:
             spec:
               initContainers:
                 - name: grpc-bootstrap-init
-                  image: busybox:1.28
+                  image: busybox:1.28@sha256:141c253bc4c3fd0a201d32dc1f493bcf3fff003b6df416dea4f41046e0f37d47
                   volumeMounts:
                     - mountPath: /var/lib/grpc/data/
                       name: grpc-io-proxyless-bootstrap
@@ -2398,6 +2398,9 @@ data:
             "securityContext": {}
           },
           "global": {
+            "agentgateway": {
+              "image": "docker.io/istio/agentgateway:1.30.10-distroless@sha256:979597f229b3435a8865d2557d5a90574feca241966eee76ca11f8859ef2a216"
+            },
             "caAddress": "",
             "caName": "",
             "certSigners": [],
@@ -2445,7 +2448,7 @@ data:
               "excludeIPRanges": "",
               "excludeInboundPorts": "",
               "excludeOutboundPorts": "",
-              "image": "proxyv2",
+              "image": "docker.io/istio/proxyv2:1.30.10-distroless@sha256:f9ade478f627cc9e6ca56dfef0644a19354f8a73eff105cec1953df5f45239b1",
               "includeIPRanges": "*",
               "includeInboundPorts": "*",
               "includeOutboundPorts": "",
@@ -2475,7 +2478,7 @@ data:
             },
             "proxy_init": {
               "forceApplyIptables": false,
-              "image": "proxyv2"
+              "image": "docker.io/istio/proxyv2:1.30.10-distroless@sha256:f9ade478f627cc9e6ca56dfef0644a19354f8a73eff105cec1953df5f45239b1"
             },
             "remotePilotAddress": "",
             "resourceScope": "all",

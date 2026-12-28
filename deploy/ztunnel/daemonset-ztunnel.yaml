@@ -79,7 +79,7 @@ spec:
                         resourceFieldRef:
                             divisor: "1"
                             resource: limits.cpu
-                  image: docker.io/istio/ztunnel:1.30.10-distroless
+                  image: docker.io/istio/ztunnel:1.30.10-distroless@sha256:8af931403cbbd650d8da34cea182c787ac9645a1a74ec83d36eb85b415174900
                   name: istio-proxy
                   ports:
                     - containerPort: 15020

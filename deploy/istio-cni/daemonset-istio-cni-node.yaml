@@ -83,7 +83,7 @@ spec:
                   envFrom:
                     - configMapRef:
                         name: istio-cni-config
-                  image: docker.io/istio/install-cni:1.30.10-distroless
+                  image: docker.io/istio/install-cni:1.30.10-distroless@sha256:9280ea16a31ecfe3de88917bb4018fae03c136571f525bebfa2f564827ccc647
                   name: install-cni
                   ports:
                     - containerPort: 15014
