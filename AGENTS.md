@@ -8,6 +8,10 @@ The site of Shoal, a small local cluster built only from the signed CUE module
 packages of [holos-run/foundation](https://github.com/holos-run/foundation). A
 component's own configuration belongs in its package there, not here.
 
+- `components.cue`: the components, and the few values that the site gives them.
+- `test/cluster.sh`: tests a rendered platform on a kind cluster. A person and the
+  workflow `test` run the same script, so put no test logic in the workflow.
+
 ## Rules
 
 - **This repository is public.** Write no private host, address, customer or
@@ -17,6 +21,8 @@ component's own configuration belongs in its package there, not here.
   workflow asks only for the permissions that it needs.
 - **Jobs run on GitHub's runners**, never on a runner of our own, since anybody
   can open a pull request here.
+- **Test with `holos module check`, `holos render platform` and
+  `test/cluster.sh`.** Commit `cue.mod/holos.sum` with a change of a version.
 
 ## Commits and pull requests
 

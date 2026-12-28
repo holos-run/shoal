@@ -1,0 +1,17 @@
+# A client that is not in the mesh, on the worker node.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: test-outside
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+  namespace: test-outside
+spec:
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: client
+      image: registry.k8s.io/e2e-test-images/agnhost:2.53@sha256:99c6b4bb4a1e1df3f0b3752168c89358794d02258ebebc26bf21c29399011a85
+      args: [pause]

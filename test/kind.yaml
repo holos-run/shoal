@@ -1,0 +1,18 @@
+# The cluster without what Holos provides: the CNI, kube-proxy's work and CoreDNS.
+# cilium in components.cue has the name of the control plane node.
+apiVersion: kind.x-k8s.io/v1alpha4
+kind: Cluster
+name: shoal
+networking:
+  disableDefaultCNI: true
+  kubeProxyMode: none
+kubeadmConfigPatches:
+  # This replaces kind's own list, which has preflight and addon/kube-proxy.
+  - |
+    kind: InitConfiguration
+    skipPhases: [preflight, addon/kube-proxy, addon/coredns]
+nodes:
+  - role: control-plane
+    image: &image kindest/node:v1.33.7@sha256:d26ef333bdb2cbe9862a0f7c3803ecc7b4303d8cea8e814b481b09949d353040
+  - role: worker
+    image: *image
