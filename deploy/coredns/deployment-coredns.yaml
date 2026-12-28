@@ -8,7 +8,7 @@ metadata:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: coredns
         app.kubernetes.io/version: 1.14.7
-        helm.sh/chart: coredns-1.48.2
+        helm.sh/chart: coredns-1.50.10
         k8s-app: kube-dns
         kubernetes.io/cluster-service: "true"
         kubernetes.io/name: CoreDNS
@@ -29,7 +29,7 @@ spec:
     template:
         metadata:
             annotations:
-                checksum/config: d50417458609a0d8de0c062199a1f52b469afdb9988a32bc4820b42370050427
+                checksum/config: b4ee25c95652c860abe48a728f16432d7c58ff12d45ca95542e16d2443b4d64d
                 scheduler.alpha.kubernetes.io/tolerations: '[{"key":"CriticalAddonsOnly", "operator":"Exists"}]'
             labels:
                 app.kubernetes.io/instance: coredns
@@ -48,7 +48,7 @@ spec:
                         path: /health
                         port: 8080
                         scheme: HTTP
-                    initialDelaySeconds: 60
+                    initialDelaySeconds: 0
                     periodSeconds: 10
                     successThreshold: 1
                     timeoutSeconds: 5
@@ -69,7 +69,7 @@ spec:
                         path: /ready
                         port: 8181
                         scheme: HTTP
-                    initialDelaySeconds: 30
+                    initialDelaySeconds: 0
                     periodSeconds: 5
                     successThreshold: 1
                     timeoutSeconds: 5
@@ -93,12 +93,13 @@ spec:
                     runAsUser: 65532
                     seccompProfile:
                         type: RuntimeDefault
+                  terminationMessagePolicy: FallbackToLogsOnError
                   volumeMounts:
                     - mountPath: /etc/coredns
                       name: config-volume
             dnsPolicy: Default
             priorityClassName: system-cluster-critical
-            serviceAccountName: default
+            serviceAccountName: coredns
             terminationGracePeriodSeconds: 30
             volumes:
                 - configMap:
