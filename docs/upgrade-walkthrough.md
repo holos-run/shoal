@@ -9,6 +9,10 @@ cluster. You run each command by hand and compare what you see.
    version is outside the range that another meta-package supports, and the tools stop
    you until you test it and widen the range.
 
+> [!NOTE]
+> Both upgrades were done on 2026-12-28, and Shoal is past them now. The page stands as the
+> example for the next ones, so its versions, tags and digests are those of that day.
+
 A new version always goes the same way:
 
 | Step | Where | What you do |
@@ -210,8 +214,9 @@ arrive in one push.
 for p in istio-base istiod istio-cni ztunnel; do git tag -s $p/v0.3.0 -m "$p v0.3.0" origin/main && git push origin $p/v0.3.0; done
 ```
 
-Each release takes two to four minutes. Repeat this until your four tags are in the column
-`BRANCH`, each with a green `✓`. A narrow terminal cuts the names off, so make it wide.
+Each release takes two to four and a half minutes. Repeat this until your four tags
+are in the column `BRANCH`, each with a green `✓`. A narrow terminal cuts the names off, so
+make it wide.
 
 ```shell
 gh run list -w release.yml -L 4
@@ -238,7 +243,7 @@ change that next, after a test.
 ### 1.4 Raise them in network-istio
 
 `holos module update` renders a copy of Shoal with the new packages and runs Shoal's
-cluster test on it. It takes five to six minutes.
+cluster test on it. It takes five to six minutes, and about seven on a busy computer.
 
 ```shell
 cd ~/shoal-upgrade/foundation
@@ -364,7 +369,7 @@ gh run list -w release.yml -L 2
 ### 1.5 Raise them in foundation-shoal
 
 `foundation-shoal` is the one that Shoal uses. It has the versions that were tested
-together, so this runs the cluster test again, for five to six minutes:
+together, so this runs the cluster test again, for five to seven minutes:
 
 ```shell
 cd ~/shoal-upgrade/foundation
@@ -499,7 +504,7 @@ gh pr create --fill
 ```
 
 Its check `test` verifies the signatures again, compares `deploy/` with a new render, and
-runs the cluster test on a new cluster. It takes about five minutes.
+runs the cluster test on a new cluster. It takes five to six minutes.
 
 ```shell
 gh pr checks --watch
@@ -514,12 +519,16 @@ gh pr merge --merge --delete-branch
 ### 1.7 Apply it to the running cluster
 
 **What it does to traffic.** On each node, the new ztunnel takes over from the old one.
-New connections go on: in two trials, 275 of 275 and 90 of 90 short requests succeeded
-during the upgrade. A connection that stays open longer than the old ztunnel does not
-survive. In both trials, the one long download broke off. So plan for it in a cluster that
-people use: tell the owners of databases, streams and other long connections, and make sure
-that their clients connect again. To avoid it, drain each node before its ztunnel changes,
-as [Istio describes](https://istio.io/latest/docs/ambient/upgrade/helm/).
+In two trials, all short requests succeeded during the upgrade, 275 of 275 and 90 of 90. In a
+third, 99 of 101 did. The other two were about four seconds apart, and could not resolve the
+server's name. The likely cause is that the old ztunnel on that node was not ready after
+`istio-cni` was replaced, so Kubernetes stopped it nine seconds before the new one started.
+
+A connection that stays open longer than the old ztunnel does not survive. In all three
+trials, the one long download broke off. So plan for it in a cluster that people use: tell
+the owners of databases, streams and other long connections, and make sure that their
+clients connect again. To avoid it, drain each node before its ztunnel changes, as
+[Istio describes](https://istio.io/latest/docs/ambient/upgrade/helm/).
 
 To see it yourself, start a slow download through the mesh in a second terminal. It takes
 more than ten minutes, so it will still be running when ztunnel changes.
@@ -549,13 +558,24 @@ kubectl apply --server-side -f deploy/istio-cni
 kubectl rollout status -n istio-system daemonset/istio-cni-node --timeout 5m
 ```
 
+Before you change ztunnel, wait until the old one is ready on every node. Kubernetes keeps a
+ready ztunnel until the new one is ready, but does not wait with one that is not ready:
+
+```shell
+kubectl rollout status -n istio-system daemonset/ztunnel --timeout 5m
+```
+
+This wait was tried once, and 74 of 74 short requests succeeded. But the old ztunnel stayed
+ready all the time in that trial, so the wait ended at once. It does not show that the wait
+prevents the gap.
+
 ```shell
 kubectl apply --server-side -f deploy/ztunnel
 kubectl rollout status -n istio-system daemonset/ztunnel --timeout 5m
 ```
 
 Each object prints `serverside-applied`, and each wait ends with `successfully rolled out`.
-All of it takes one to two minutes. The download in the second terminal ends with:
+All of it takes one to two and a half minutes. The download in the second terminal ends with:
 
 ```text
 curl: (18) end of response with 177405674 bytes missing
@@ -652,8 +672,10 @@ gh pr view convert/coredns-1.50.10 --web
 
 Press **Approve workflows to run**, and review. The package has six objects. One is new: the
 chart now gives CoreDNS a `ServiceAccount` of its own, where it used the one named
-`default` before. The image stays the same, digest included, since both charts run CoreDNS
-1.14.7. When both checks are green, merge:
+`default` before. In the `Deployment`, `initialDelaySeconds` of both probes is now 0, where
+it was 60 and 30, and `terminationMessagePolicy: FallbackToLogsOnError` is new. The image
+stays the same, digest included, since both charts run CoreDNS 1.14.7. When both checks are
+green, merge:
 
 ```shell
 gh pr merge convert/coredns-1.50.10 --merge --delete-branch
@@ -794,6 +816,7 @@ holos render platform
 ```
 
 ```text
+error at component/v1beta1/load.go:37: packages.holos.run/coredns@v0.3.0 is not in cue.mod/holos.sum: run holos module check
 packages.holos.run/network-istio@v0.2.3 is not in cue.mod/holos.sum: run holos module check
 ```
 
@@ -992,9 +1015,10 @@ gh pr merge --merge --delete-branch
 ```
 
 **What it does to DNS.** Shoal runs one replica of CoreDNS, and upstream's settings stop the
-old pod before the new one is ready. In a trial with one lookup each second, two of 40
-failed. With two replicas, 45 of 45 succeeded. So in a cluster that people use, set two
-replicas before you upgrade, as the [README](../README.md#a-parameter) shows.
+old pod before the new one is ready. With one lookup each second, two of 40 failed in one
+trial, and four of 26 in another, in about four seconds. With two replicas, 45 of 45
+succeeded. So in a cluster that people use, set two replicas before you upgrade, as the
+[README](../README.md#a-parameter) shows.
 
 Apply it to the running cluster:
 
@@ -1005,6 +1029,10 @@ git pull
 kubectl apply --server-side -f deploy/coredns
 kubectl rollout status -n kube-system deployment/coredns --timeout 5m
 ```
+
+The events can have a `FailedCreate` with `serviceaccount "coredns" not found`. The first try
+to make the pod can come before the new `ServiceAccount`. Kubernetes tries again by itself,
+and nothing is left to do.
 
 ```shell
 for d in deploy/*/; do kubectl apply --server-side -f $d; done
@@ -1049,6 +1077,7 @@ Shoal needs nothing of `~/shoal-upgrade` any more, so you can remove that direct
 | `holos module update` finds no newer version | The release is not done, or failed | Look at `gh run list -w release.yml`. |
 | `cue mod get` says `module not found` | The same | The same. |
 | `holos module check` has a `problem:` line | It names the package and the reason | In a clone of `shoal`, `git restore cue.mod` takes you back. Nothing was rendered or applied. |
+| `holos module check` or `holos render platform` says `has changed content` | CUE's cache on your computer has another build of the same version, such as one from a trial | Run `export CUE_CACHE_DIR=$(mktemp -d)`, which gives CUE an empty cache in this terminal, and then the step again. If the message comes back, stop and find out why. |
 | The check `test` in Shoal fails on `deploy` | `deploy/` is not what the site renders | Run `holos render platform`, commit `deploy/` and push. |
 
 **A release that fails.** These commands take the newest failed one, so repeat them if
