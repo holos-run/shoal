@@ -41,7 +41,7 @@ jobs:
       - run: rm -r deploy && holos render platform
       - run: git add deploy && git diff --cached --stat --exit-code deploy
       - run: go install sigs.k8s.io/kind@v0.33.0
-      # A run takes about 3 minutes, and a wait in the script that fails ends before this
-      # limit. INT makes the script print its diagnostics and remove the cluster, before
-      # the job's own limit ends it.
+      # A run takes about 3 minutes. The waits in the script can take longer than this limit.
+      # INT makes the script print its diagnostics and remove the cluster, before the job's
+      # own limit ends it.
       - run: timeout --verbose --signal=INT 330 test/cluster.sh

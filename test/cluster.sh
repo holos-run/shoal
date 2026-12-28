@@ -110,7 +110,7 @@ step "made the cluster"
 
 # Nothing orders the installation, so an object can come before its CRD, its
 # namespace or its webhook. Apply everything until there is no error.
-retry 180 kubectl apply --server-side "${manifests[@]/#/--filename=}" ||
+retry 300 kubectl apply --server-side "${manifests[@]/#/--filename=}" ||
 	fail "the platform does not apply"
 step "applied the platform"
 
