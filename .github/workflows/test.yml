@@ -1,5 +1,5 @@
-# Checks the signatures of the packages, renders the platform and tests it on a
-# kind cluster, with the same script that a person runs.
+# Checks the signatures of the packages, checks that deploy/ is what the site renders,
+# and tests it on a kind cluster, with the same script that a person runs.
 #
 # A ruleset on main requires the check by the name "test", so do not rename the job or
 # give it a "name". Do not add path or branch filters to "pull_request", or a job-level
@@ -26,13 +26,22 @@ jobs:
         with:
           go-version: "1.27.1"
           cache: false
+      - uses: cue-lang/setup-cue@b0e30e540a2dae47304ebf16586a5b2db023b61c # v2.0.0
+        with:
+          version: v0.17.1
       # No release of holos has "holos module check" yet, so this is a commit of its
-      # main branch.
+      # main branch. The README names the same one.
       - run: go install github.com/holos-run/holos/cmd/holos@c139012dd3be45326f99144c61f1490da15fc44e
-      - run: go install sigs.k8s.io/kind@v0.33.0
+      - run: cue mod tidy --check
+      # The tags of a component have no value here, so -c=false.
+      - run: cue vet -c=false ./...
       - run: holos module check
       - run: git add --intent-to-add cue.mod/holos.sum && git diff --exit-code cue.mod/holos.sum
-      - run: holos render platform
+      # Removes deploy/ first, so that a file that the render doesn't write counts as a
+      # difference too. When this fails, run holos render platform and commit deploy/.
+      - run: rm -r deploy && holos render platform
+      - run: git add deploy && git diff --cached --stat --exit-code deploy
+      - run: go install sigs.k8s.io/kind@v0.33.0
       # A run takes about 3 minutes, and a wait in the script that fails ends before this
       # limit. INT makes the script print its diagnostics and remove the cluster, before
       # the job's own limit ends it.

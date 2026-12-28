@@ -5,25 +5,131 @@ packages of [holos-run/foundation](https://github.com/holos-run/foundation). It
 is the first proof of that package format, and its scope is the networking layer:
 Cilium and Istio, with the CoreDNS, Gateway API and cert-manager that they share.
 
-It uses the component packages one by one for now. A meta-package that holds all
-of them comes later.
+It is also an example to copy. The whole site is a version, a trusted key and two
+values, and it has no component of its own. `deploy/` holds the rendered manifests,
+one file for each Kubernetes object, so an upgrade shows as a diff in a pull request.
 
 ## Render
 
-It needs `holos` from the `main` branch, since no release has `holos module check`
-yet:
+You need:
+
+- [CUE](https://cuelang.org/docs/introduction/installation/) v0.17.1 or later
+- `holos` from the commit below, since no release has `holos module check` yet. With
+  [Go](https://go.dev/doc/install) 1.27 or later:
+
+  ```shell
+  go install github.com/holos-run/holos/cmd/holos@c139012dd3be45326f99144c61f1490da15fc44e
+  ```
+
+  Such a build prints the version of the last release. When it is the right one,
+  `holos module check --help` describes the command.
+
+Then, in a clone of this repository:
+
+1. Tell CUE where the packages are. They are public and need no login.
+
+   ```shell
+   export CUE_REGISTRY=packages.holos.run=quay.io/holos-run
+   ```
+
+2. Get the package. It brings in the other eleven. To upgrade, give a newer version.
+
+   ```shell
+   cue mod get packages.holos.run/foundation-shoal@v0.2.0
+   ```
+
+3. Check the versions, the digests and the signatures. This writes what it verified
+   to `cue.mod/holos.sum`, and the render refuses anything else.
+
+   ```shell
+   holos module check
+   ```
+
+4. Render the platform into `deploy/`.
+
+   ```shell
+   holos render platform
+   ```
+
+In an unchanged clone, `git status` shows no change after these steps.
+
+## Customize
+
+A site never edits a package. It sets what it needs beside it, in CUE. All `.cue`
+files in the top directory count as one, so each example here is a new file, and to
+undo it you remove the file and render again. You can also write it into
+`components.cue`.
+
+After each change, check it and render. `git diff --stat` then shows what changed:
 
 ```shell
-go install github.com/holos-run/holos/cmd/holos@main
-```
-
-Check the signatures of the packages, and render the platform into `deploy/`:
-
-```shell
-export CUE_REGISTRY=packages.holos.run=quay.io/holos-run
-holos module check
+cue vet -c=false ./...
 holos render platform
+git diff --stat
 ```
+
+### A parameter
+
+Images, requests, limits, replicas, node selectors and tolerations are parameters.
+Run two replicas of CoreDNS with `coredns.cue`:
+
+```cue
+package holos
+
+_foundation: config: components: coredns: config: workloads: "Deployment/coredns": replicas: 2
+```
+
+One line of `deploy/coredns/deployment-coredns.yaml` changes, and
+`deploy/holos.manifest.json`, the list that holos keeps of its files. The
+[`#Config`](https://github.com/holos-run/foundation/blob/main/packages/coredns/component.gen.cue)
+of a package lists its parameters.
+
+### A patch
+
+For what has no parameter, use a strategic merge patch, by kind and
+`namespace/name`. Give CoreDNS more time to stop with `coredns-patch.cue`:
+
+```cue
+package holos
+
+_foundation: config: components: coredns: {
+	patches: Deployment: "kube-system/coredns": spec: template: spec: terminationGracePeriodSeconds: 60
+	slice: true
+}
+```
+
+A patch runs Kustomize. Without `slice: true`, all objects of the component come out
+in one file, `deploy/coredns/resources.yaml`. With it, each keeps its own file. The
+first patch of a component also changes the indentation of all its files once, so
+`git diff --ignore-all-space` shows little more than your change.
+
+`cue vet` and the render refuse a parameter, an object or a container that the
+package does not have. A patch can add a container by giving it an `image`. They do
+not know the fields of Kubernetes, so a misspelled field inside a patch fails only
+when you apply it.
+
+### Undo
+
+```shell
+rm coredns.cue coredns-patch.cue
+holos render platform
+git status
+```
+
+## Make it your own
+
+1. Copy the repository, and give it your module path in `cue.mod/module.cue` and
+   your platform's name in `platform/platform.cue`.
+2. In `components.cue`, set the name of your cluster and the address where a node
+   reaches its API server.
+3. `cue.mod/holos.keys` says whom you trust. Compare the last column of
+   `cue.mod/holos.sum` with the SHA-256 of the foundation's key on
+   [holos.run](https://holos.run/security/#foundation-packages).
+4. Do the [four steps](#render), and commit `cue.mod/` and `deploy/`.
+
+The cluster has to come without a CNI, kube-proxy and CoreDNS, as in
+`test/kind.yaml`. Put the steps of `.github/workflows/test.yml` in your own checks,
+so that nobody can merge an unsigned package or an old render.
 
 ## Test
 
@@ -35,7 +141,7 @@ The script makes a kind cluster of two nodes named `shoal`, applies `deploy/`,
 tests it and removes the cluster, in about five minutes. It needs Docker,
 [kind](https://kind.sigs.k8s.io) and kubectl. It leaves your kubeconfig alone, and
 stops when a kind cluster named `shoal` exists already. Every pull request runs it
-on GitHub too.
+on GitHub too, after a check that `deploy/` is what the site renders.
 
 It passes when:
 
@@ -56,11 +162,12 @@ such as the render of a package that is not released yet.
 
 | Path | What it is |
 | --- | --- |
-| `components.cue` | the components of the cluster, and the values that this site gives them |
-| `cue.mod/module.cue` | the version of each package |
+| `components.cue` | the package that the site uses, and the values that it gives |
+| `cue.mod/module.cue` | the version of each package, written by `cue mod get` |
 | `cue.mod/holos.keys` | the foundation's public key |
 | `cue.mod/holos.sum` | what `holos module check` verified |
-| `platform/`, `component/` | what `holos render platform` loads |
+| `platform/`, `component/` | what `holos render platform` loads, the same for every site |
+| `deploy/` | what it renders. Never edit it by hand |
 | `test/` | the kind cluster, the script and its test pods |
 
 ## License
