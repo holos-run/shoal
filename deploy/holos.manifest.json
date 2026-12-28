@@ -1,7 +1,7 @@
 {
   "apiVersion": "v1beta1",
   "kind": "Manifest",
-  "tree": "62313161e81f10749c92c711b8d3e53b6981c461a7ce91cb4394552ec0772894",
+  "tree": "5da574acbd7b37405780fa1e978920cdd7bb3da687a0c873ed46381ad0883ca5",
   "entries": [
     {
       "path": "cert-manager-crds/customresourcedefinition-certificaterequests.cert-manager.io.yaml",
@@ -396,6 +396,14 @@
       "task": "cert-manager:resource-validatingwebhookconfiguration-cert-manager-webhook"
     },
     {
+      "path": "cilium-resources/ciliumclusterwidenetworkpolicy-allow-ambient-hostprobes.yaml",
+      "digest": {
+        "sha256": "209c3c10a0b462413d1b4af86277d3ca99da768ab348df7d9a82ed44839c4914"
+      },
+      "component": "cilium-resources",
+      "task": "cilium-resources:resource-ciliumclusterwidenetworkpolicy-allow-ambient-hostprobes"
+    },
+    {
       "path": "cilium/certificate-hubble-relay-client-certs.yaml",
       "digest": {
         "sha256": "607e5dceef3c0e68d35d0e67a8a81db1facacd33d6319cc4dd6e6849f801de61"
@@ -414,7 +422,7 @@
     {
       "path": "cilium/clusterrole-cilium-operator.yaml",
       "digest": {
-        "sha256": "fd28b6b0fa7e314e3695c178e8661dda5517bfd83632391a0da81655261d0947"
+        "sha256": "730f0063289ff60772bf0bd3d2ed804161e4136495550030b718fd46cdfd2ab7"
       },
       "component": "cilium",
       "task": "cilium:resource-clusterrole-cilium-operator"
@@ -422,7 +430,7 @@
     {
       "path": "cilium/clusterrole-cilium.yaml",
       "digest": {
-        "sha256": "f334e7d1149e1b1fe73ac63f920fb11b1f5f8efac1bd1b39a5fc6606e96c2786"
+        "sha256": "54627360a2a6f152df8080e05c894e6eda5e1a48e4f86a5f54de9aeb841cb739"
       },
       "component": "cilium",
       "task": "cilium:resource-clusterrole-cilium"
@@ -430,7 +438,7 @@
     {
       "path": "cilium/clusterrolebinding-cilium-operator.yaml",
       "digest": {
-        "sha256": "44046513efde43a0ff07bf1c99c74611e0627918eaa698498acdd14f689a7657"
+        "sha256": "7de06668340a7871d8b53c0dbd1282221a3d07a6f49769577e90dea28e764a30"
       },
       "component": "cilium",
       "task": "cilium:resource-clusterrolebinding-cilium-operator"
@@ -438,7 +446,7 @@
     {
       "path": "cilium/clusterrolebinding-cilium.yaml",
       "digest": {
-        "sha256": "9db38ceeded28e3c1e7b624941c99aed82f65ff54cf8e95f12c508423fa81f8b"
+        "sha256": "964872086e3c159b75ebcf2ffd0225da52f8163b12190a3168750bd7221535eb"
       },
       "component": "cilium",
       "task": "cilium:resource-clusterrolebinding-cilium"
@@ -446,7 +454,7 @@
     {
       "path": "cilium/configmap-cilium-config.yaml",
       "digest": {
-        "sha256": "05eef2d66b4057289079ae82f05122fb3c8078013d366ea84e2d4269f0d6ded3"
+        "sha256": "d5e1677fe07b3e2ebcdf9ddb9679629d01f6f5933902d5a45637deb63293f8c2"
       },
       "component": "cilium",
       "task": "cilium:resource-configmap-cilium-config"
@@ -454,7 +462,7 @@
     {
       "path": "cilium/configmap-cilium-envoy-config.yaml",
       "digest": {
-        "sha256": "a2a5d053207327dcbbd0ec7ead0aacef762474fe6070a75652ad5e38df8cf4c1"
+        "sha256": "b9c9617a97bb19c5c5235b862c9d8ec3bdf52b1fa2a0846f73e3d71b782d0b92"
       },
       "component": "cilium",
       "task": "cilium:resource-configmap-cilium-envoy-config"
@@ -470,7 +478,7 @@
     {
       "path": "cilium/daemonset-cilium-envoy.yaml",
       "digest": {
-        "sha256": "369934a3115f280e2268bb012684a3b7edc4a07de935673509507fc62cbf96cb"
+        "sha256": "5a2abc0e875217aabb09a948e55609253571a87002368f45925124a4a7880908"
       },
       "component": "cilium",
       "task": "cilium:resource-daemonset-cilium-envoy"
@@ -478,7 +486,7 @@
     {
       "path": "cilium/daemonset-cilium.yaml",
       "digest": {
-        "sha256": "c05c8b53cd3d1657d73e8b647d5bb6fbf1d7955708cc09b3697a2b13a9f866e8"
+        "sha256": "951b64335aef79a816bc74d726a2ab0b9359840723ba4a5185dec646c3071e71"
       },
       "component": "cilium",
       "task": "cilium:resource-daemonset-cilium"
@@ -486,7 +494,7 @@
     {
       "path": "cilium/deployment-cilium-operator.yaml",
       "digest": {
-        "sha256": "2a528ac69ccd28c4fadf0f5babd95072d206a13a41f768fc2c881345a0e11836"
+        "sha256": "c2be0f5365cf04102b338e52fb5c7ccf1e8774ea242030d778de6943419c1e61"
       },
       "component": "cilium",
       "task": "cilium:resource-deployment-cilium-operator"
@@ -494,7 +502,7 @@
     {
       "path": "cilium/deployment-hubble-relay.yaml",
       "digest": {
-        "sha256": "39ce86f76d6e6eb34dfef217375b90b47fa0adc2f2c2d32657d82f10e75b82dd"
+        "sha256": "5346271706a6b70a5ce06ba84a47f7974a29ca7e3cf843122423dd28260f4531"
       },
       "component": "cilium",
       "task": "cilium:resource-deployment-hubble-relay"
@@ -502,7 +510,7 @@
     {
       "path": "cilium/namespace-cilium-secrets.yaml",
       "digest": {
-        "sha256": "4b4288b1a66a9eda5f75dedfffd5c1c1a39b3394568a8ff9c8bc64855cab888a"
+        "sha256": "0ea7599d47f3f405cb037f13cdfb65dc91ab30fcefa47b66d25d91a01b1763ee"
       },
       "component": "cilium",
       "task": "cilium:resource-namespace-cilium-secrets"
@@ -510,7 +518,7 @@
     {
       "path": "cilium/role-cilium-config-agent.yaml",
       "digest": {
-        "sha256": "ebe7a880d86e2f72b153799abd8d63b83ab53ff3f1215cd87c15501dafac9c72"
+        "sha256": "322f5c45ea2c8fe9dbb8af0598b9aa547ad4a15a33c78a38eaa5facf09bc53bc"
       },
       "component": "cilium",
       "task": "cilium:resource-role-cilium-config-agent"
@@ -518,15 +526,23 @@
     {
       "path": "cilium/role-cilium-operator-tlsinterception-secrets.yaml",
       "digest": {
-        "sha256": "62361fdd1baa45c88224f90171efe3894537c77d98f7d15903bfcdf65d935dc1"
+        "sha256": "1ccf6e744f6d8a40b17c44267cafb87a2a93f2a452b0f327fe9a40745f4b8161"
       },
       "component": "cilium",
       "task": "cilium:resource-role-cilium-operator-tlsinterception-secrets"
     },
     {
+      "path": "cilium/role-cilium-operator-ztunnel.yaml",
+      "digest": {
+        "sha256": "9acb4f6a30f51c61ca8cfbf8a820b3a0794db3b8e42bb9f23c3b42161a9ba1b4"
+      },
+      "component": "cilium",
+      "task": "cilium:resource-role-cilium-operator-ztunnel"
+    },
+    {
       "path": "cilium/role-cilium-tlsinterception-secrets.yaml",
       "digest": {
-        "sha256": "266a25997a2aca06381b97dbe95c19d878c19f8188769391d7862c50a48db20a"
+        "sha256": "0354c091cd2ac9fabc95b2b6aa1ea7bc7163008088a6732ece71acf1a41211c5"
       },
       "component": "cilium",
       "task": "cilium:resource-role-cilium-tlsinterception-secrets"
@@ -534,7 +550,7 @@
     {
       "path": "cilium/rolebinding-cilium-config-agent.yaml",
       "digest": {
-        "sha256": "ea65435932e97f8e9ead4da2ebaec55536cb5fe5a52ca92cd7f057d611ca7243"
+        "sha256": "db948288b59fe59caa347a3affa7ec5d235065206311035ad2de1d8e7f8ee9df"
       },
       "component": "cilium",
       "task": "cilium:resource-rolebinding-cilium-config-agent"
@@ -542,15 +558,23 @@
     {
       "path": "cilium/rolebinding-cilium-operator-tlsinterception-secrets.yaml",
       "digest": {
-        "sha256": "7954f8ef20a6df2aab720168e68982e3167c9cf64cdb8a4d5aa36841b917b23d"
+        "sha256": "d1ebded41db6405411bed6ce7b4f2dd979f054258578f058aff4f1a4b7531d58"
       },
       "component": "cilium",
       "task": "cilium:resource-rolebinding-cilium-operator-tlsinterception-secrets"
     },
     {
+      "path": "cilium/rolebinding-cilium-operator-ztunnel.yaml",
+      "digest": {
+        "sha256": "7a127d50b087c74e9f57e976353db85dcf19e5080c459955c4888d6d5f93552f"
+      },
+      "component": "cilium",
+      "task": "cilium:resource-rolebinding-cilium-operator-ztunnel"
+    },
+    {
       "path": "cilium/rolebinding-cilium-tlsinterception-secrets.yaml",
       "digest": {
-        "sha256": "4875bcdea319a91f0b6d736936de7701a33f8109d06942f40acffd3b40b328ee"
+        "sha256": "a0b2201c2812aff4b551b5369b98cc77323693b8f39203ff22297fab79abfd50"
       },
       "component": "cilium",
       "task": "cilium:resource-rolebinding-cilium-tlsinterception-secrets"
@@ -558,7 +582,7 @@
     {
       "path": "cilium/service-cilium-envoy.yaml",
       "digest": {
-        "sha256": "b88d1e23104821d775577cd8ea67fc0ee0823483305f160b1235b7f085fecb3a"
+        "sha256": "cb0283766c1843a5aefb87372d3229007809b0b052d0e765db0f37e77ee03b20"
       },
       "component": "cilium",
       "task": "cilium:resource-service-cilium-envoy"
@@ -566,7 +590,7 @@
     {
       "path": "cilium/service-hubble-peer.yaml",
       "digest": {
-        "sha256": "8ef8a20cac53116197cb441f059282806a3a74a23b065ee6b6fc0110e06a3731"
+        "sha256": "3ef0b951b309ec1905116df267c2a9489e66a0948d1b4feac5ef184f3a234d08"
       },
       "component": "cilium",
       "task": "cilium:resource-service-hubble-peer"
@@ -574,7 +598,7 @@
     {
       "path": "cilium/service-hubble-relay.yaml",
       "digest": {
-        "sha256": "de49ec9dcc7f5e5852aa162d57f0939d87cf1d942e64f2e9c80ca3b00bb10ca8"
+        "sha256": "d378ca28eb38b84b55497cd40b471470077011c43c495a4d76b65d935a942422"
       },
       "component": "cilium",
       "task": "cilium:resource-service-hubble-relay"
@@ -766,7 +790,7 @@
     {
       "path": "istio-base/customresourcedefinition-authorizationpolicies.security.istio.io.yaml",
       "digest": {
-        "sha256": "3a714c5cb847885a44434502f0a769eab8b780733210f515d246ceea33a0c89c"
+        "sha256": "b94ca9b900cd2cc866e5fb8f3c7dd46cbe2e72caaf9906c96df5aff1c581cba2"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-authorizationpolicies-security-istio-io"
@@ -774,7 +798,7 @@
     {
       "path": "istio-base/customresourcedefinition-destinationrules.networking.istio.io.yaml",
       "digest": {
-        "sha256": "64c7717381571437415fb2350d13d94ace6a3a2ee9dd846451c217862a4e480a"
+        "sha256": "28a849d708bdf7c5d935cb24d05bfd03f6d6a85ac029d1500d0f70384233dc85"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-destinationrules-networking-istio-io"
@@ -782,7 +806,7 @@
     {
       "path": "istio-base/customresourcedefinition-envoyfilters.networking.istio.io.yaml",
       "digest": {
-        "sha256": "3dfb6a078d16cc52b9e788d9068343c744fd1a7c8555527c7c4f64eac9f89946"
+        "sha256": "3e678de72fe3375e0ebdd6f7147f230a75249ae78f7e983bf5440c3148c99c70"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-envoyfilters-networking-istio-io"
@@ -790,7 +814,7 @@
     {
       "path": "istio-base/customresourcedefinition-gateways.networking.istio.io.yaml",
       "digest": {
-        "sha256": "3ee0b9e217add49a9ef3fd225d3b896f22dc50bb42e696ad11fe1ad26d4b197d"
+        "sha256": "5544adaf7229c4bcffac9340e825b48de3a34d37da4ed7c504a9d95ea3bc0224"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-gateways-networking-istio-io"
@@ -798,7 +822,7 @@
     {
       "path": "istio-base/customresourcedefinition-peerauthentications.security.istio.io.yaml",
       "digest": {
-        "sha256": "631de3fdbb89b8029c44c7c672e122c3bc5dae6371f7615f15c746f0774d4473"
+        "sha256": "b95fcc59a831a2c24c57fdb142cf6458a73c5cd3e3bfd0fbbdfd94f60f468f23"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-peerauthentications-security-istio-io"
@@ -806,7 +830,7 @@
     {
       "path": "istio-base/customresourcedefinition-proxyconfigs.networking.istio.io.yaml",
       "digest": {
-        "sha256": "404366fa4049371cf61541c01e6d3b59663d1726ec97eea78538912e6d2271f4"
+        "sha256": "c7c14905907a0b23951cf238069c311725426c99e7490daa4990ac92c908133e"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-proxyconfigs-networking-istio-io"
@@ -814,7 +838,7 @@
     {
       "path": "istio-base/customresourcedefinition-requestauthentications.security.istio.io.yaml",
       "digest": {
-        "sha256": "b84e04cab29bc14de495efe8f49ab2ac7f62e656873078415e2486d3228a07fa"
+        "sha256": "eb2815ea5be6f5d9823233799445cc05f19518b11cb51231aac550c5ed8ecfb0"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-requestauthentications-security-istio-io"
@@ -822,7 +846,7 @@
     {
       "path": "istio-base/customresourcedefinition-serviceentries.networking.istio.io.yaml",
       "digest": {
-        "sha256": "17dde751729e75f665bc5921f673b16d99a043956ea29535c9338d4872e2e6ec"
+        "sha256": "2469f87571d7aee4a770ed40fd914547874043b4418b076532fa4c3865758a9f"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-serviceentries-networking-istio-io"
@@ -830,7 +854,7 @@
     {
       "path": "istio-base/customresourcedefinition-sidecars.networking.istio.io.yaml",
       "digest": {
-        "sha256": "89ab01c7ac7e197639124f19da02e8c7f9ff845902f3582a94c791089b29767f"
+        "sha256": "68117e17940f000ea74a7f5aff2e6d887b3cd9fd5eb4aaf682ec924831f30d40"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-sidecars-networking-istio-io"
@@ -838,7 +862,7 @@
     {
       "path": "istio-base/customresourcedefinition-telemetries.telemetry.istio.io.yaml",
       "digest": {
-        "sha256": "51436352c585e22c678a580b1a7347503bf82a8ddd88182fcf79a2a35bb89381"
+        "sha256": "0c05964a0e1252d888ddb9cc33a2e10da0bd1fcb69ccf059f38e890254e13ba4"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-telemetries-telemetry-istio-io"
@@ -846,7 +870,7 @@
     {
       "path": "istio-base/customresourcedefinition-trafficextensions.extensions.istio.io.yaml",
       "digest": {
-        "sha256": "3a2932555bfecfe85bfe384dc0168b057eb7e4c94e588fc31b87b3cfe3e522c7"
+        "sha256": "73303ebfaa1a94887e447846974b3cade4f684275e946507a9054f7bc2c1ba13"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-trafficextensions-extensions-istio-io"
@@ -854,7 +878,7 @@
     {
       "path": "istio-base/customresourcedefinition-virtualservices.networking.istio.io.yaml",
       "digest": {
-        "sha256": "eea286f6eae957429de6272d9ba8de30be851e76e28bdc7e21f99f1af6ed5dfa"
+        "sha256": "849627b87b420a4b09999ea1051132e4118f75cb174f37d50e73b802b9411bee"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-virtualservices-networking-istio-io"
@@ -862,7 +886,7 @@
     {
       "path": "istio-base/customresourcedefinition-wasmplugins.extensions.istio.io.yaml",
       "digest": {
-        "sha256": "3a8687f9323ec983b18bb47162d322437f8ccdb453b173a91174cccac185a3bd"
+        "sha256": "f14543bcc7e97f581c2da4e32b0a9213d2a52e07adacdab0ed9db973a75a917a"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-wasmplugins-extensions-istio-io"
@@ -870,7 +894,7 @@
     {
       "path": "istio-base/customresourcedefinition-workloadentries.networking.istio.io.yaml",
       "digest": {
-        "sha256": "672581d9e88ebc455c536b509c497d8b80b444ecf28c4d7df2f3d3ed6f823da3"
+        "sha256": "841d87c780b569b3d4b760fe9c98d3f5e7d1405b06d5ff2d2ae620525b5c21a0"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-workloadentries-networking-istio-io"
@@ -878,7 +902,7 @@
     {
       "path": "istio-base/customresourcedefinition-workloadgroups.networking.istio.io.yaml",
       "digest": {
-        "sha256": "b9c15da4fe592949882d404c46566d50e6dc1833398cd9ab28d3f0d177447105"
+        "sha256": "89320285800e2c8de75e197c32a5b5bd81b96632b4ec5001f3ca7af84895ffe7"
       },
       "component": "istio-base",
       "task": "istio-base:resource-customresourcedefinition-workloadgroups-networking-istio-io"
@@ -894,7 +918,7 @@
     {
       "path": "istio-base/serviceaccount-istio-reader-service-account.yaml",
       "digest": {
-        "sha256": "dd301937c94b40120f3ea891fbbc6350e49ccc299454d07ee942f361bc62da57"
+        "sha256": "1174a30f0a751b2ca00d20d2b00f1e2160dffeb23e8564056cb8878243da4536"
       },
       "component": "istio-base",
       "task": "istio-base:resource-serviceaccount-istio-reader-service-account"
@@ -902,7 +926,7 @@
     {
       "path": "istio-base/validatingwebhookconfiguration-istiod-default-validator.yaml",
       "digest": {
-        "sha256": "6946ec5023b476793306b89dbf414c1822f8e3d2f62ce8bb437a78300e654f5a"
+        "sha256": "c4826891a299ece532043ed1d27cba4757c25486fc3c244ec707017c6856b9b1"
       },
       "component": "istio-base",
       "task": "istio-base:resource-validatingwebhookconfiguration-istiod-default-validator"
@@ -910,7 +934,7 @@
     {
       "path": "istio-cni/clusterrole-istio-cni-ambient.yaml",
       "digest": {
-        "sha256": "13bafe9a5f3869f04a239d162b5dbc234c9131ad5574a628c6d17cb185e1d45d"
+        "sha256": "a160149e3678ebb3db5932968a7142a19a17c4fc2f7ce1e71333ac4ae866732e"
       },
       "component": "istio-cni",
       "task": "istio-cni:resource-clusterrole-istio-cni-ambient"
@@ -918,7 +942,7 @@
     {
       "path": "istio-cni/clusterrole-istio-cni-repair-role.yaml",
       "digest": {
-        "sha256": "32748da3c5e05225bbc78f22ba908ce091dfe9e208f07ef34d43300653aafa13"
+        "sha256": "8c55294abb0edfad731730b0b5f15022f7ec2ed013f207f064a5b844474e7e64"
       },
       "component": "istio-cni",
       "task": "istio-cni:resource-clusterrole-istio-cni-repair-role"
@@ -926,7 +950,7 @@
     {
       "path": "istio-cni/clusterrole-istio-cni.yaml",
       "digest": {
-        "sha256": "3d3bc40717140c6f5a93ae51771aa39777e54a9a133846c241f275a301930731"
+        "sha256": "1979adc7745faeaa37a158cc640d5d9cf46051d485e8b1a92b07789f05eb0c43"
       },
       "component": "istio-cni",
       "task": "istio-cni:resource-clusterrole-istio-cni"
@@ -934,7 +958,7 @@
     {
       "path": "istio-cni/clusterrolebinding-istio-cni-ambient.yaml",
       "digest": {
-        "sha256": "d05ba328ab12d7bafca28129cb2444beb6e7b37358538f392304dd5f9bea8441"
+        "sha256": "b7e68fca719bcad3c4155cf3a42ac016b46c8aa540436dfbdc7af37c31bfe7ee"
       },
       "component": "istio-cni",
       "task": "istio-cni:resource-clusterrolebinding-istio-cni-ambient"
@@ -942,7 +966,7 @@
     {
       "path": "istio-cni/clusterrolebinding-istio-cni-repair-rolebinding.yaml",
       "digest": {
-        "sha256": "44c7dec86b21763e6cd59f2c1d2c2dc67c05ecba74fe1780d6922c34b3a1a38f"
+        "sha256": "24b531813c65f0f31441390aca2aa65fb583dae2cddeee4c129848f658fd88bd"
       },
       "component": "istio-cni",
       "task": "istio-cni:resource-clusterrolebinding-istio-cni-repair-rolebinding"
@@ -950,7 +974,7 @@
     {
       "path": "istio-cni/clusterrolebinding-istio-cni.yaml",
       "digest": {
-        "sha256": "1deb480f4b19e1138a03b997b0f7281c5fc066aa940a8ea7ef23bad78506389f"
+        "sha256": "780ab2095b3a55f1a7911a3e59011aa12e8abd921c2b573c3a87bb107b58a339"
       },
       "component": "istio-cni",
       "task": "istio-cni:resource-clusterrolebinding-istio-cni"
@@ -958,7 +982,7 @@
     {
       "path": "istio-cni/configmap-istio-cni-config.yaml",
       "digest": {
-        "sha256": "188a4a2547367c61124e2b17caf33fccb986ee29336a5c7b586296108076dccc"
+        "sha256": "5960282e5e73b17904ca339714eb34dcbbabf20df13f56749c0076d22e4501ab"
       },
       "component": "istio-cni",
       "task": "istio-cni:resource-configmap-istio-cni-config"
@@ -966,7 +990,7 @@
     {
       "path": "istio-cni/daemonset-istio-cni-node.yaml",
       "digest": {
-        "sha256": "db316d019d389491db278bd78f0ac4826c80d36f55c3ec61051ba3f363538e15"
+        "sha256": "0027712c234e90a29c4c19a4ecb6f0ec42de266ba6df242868846c7de6134d1f"
       },
       "component": "istio-cni",
       "task": "istio-cni:resource-daemonset-istio-cni-node"
@@ -974,7 +998,7 @@
     {
       "path": "istio-cni/serviceaccount-istio-cni.yaml",
       "digest": {
-        "sha256": "af95e2ec17ef070a7b8046ee7ec70eb458499e4309c0c1de832d54e12f1d89fb"
+        "sha256": "c94be9f07f992d9cac2412cdd259b56bb4a944d46f2bfee17a996aa4a643f919"
       },
       "component": "istio-cni",
       "task": "istio-cni:resource-serviceaccount-istio-cni"
@@ -982,7 +1006,7 @@
     {
       "path": "istiod/clusterrole-istio-reader-clusterrole-istio-system.yaml",
       "digest": {
-        "sha256": "f4ffc1c9832625e2168c8979234e4e397f0147ad9c20e8f8c17a8b38d362ebef"
+        "sha256": "94aa6938c599ff879055249475d71476565e6aee1a4692d75b068fa28b50c066"
       },
       "component": "istiod",
       "task": "istiod:resource-clusterrole-istio-reader-clusterrole-istio-system"
@@ -990,7 +1014,7 @@
     {
       "path": "istiod/clusterrole-istiod-clusterrole-istio-system.yaml",
       "digest": {
-        "sha256": "1b121aa8b09bca7f6a7d8ba59c78fcfbab245f4cb1a4eebe925a0d0895ecedfc"
+        "sha256": "6d220431f65314cca88ebfdb92ce6cf69de02221891fc7fde43762a4a716b36a"
       },
       "component": "istiod",
       "task": "istiod:resource-clusterrole-istiod-clusterrole-istio-system"
@@ -998,7 +1022,7 @@
     {
       "path": "istiod/clusterrole-istiod-gateway-controller-istio-system.yaml",
       "digest": {
-        "sha256": "37a066c1ba41a44fac1100b9f398c3ffae8f7019402cec0a1e3b9a3bc7821993"
+        "sha256": "ab68539387d68fab14d669406ee9771a0218d9782b1671f223b5c32f1e4fceb5"
       },
       "component": "istiod",
       "task": "istiod:resource-clusterrole-istiod-gateway-controller-istio-system"
@@ -1006,7 +1030,7 @@
     {
       "path": "istiod/clusterrolebinding-istio-reader-clusterrole-istio-system.yaml",
       "digest": {
-        "sha256": "3ba15e38c17b8a4143d6be3e146a36d7be61b7c671496a9af9fd202de084108b"
+        "sha256": "a47c33c8ed3094fe54749be232bae1233600f1adf60ebe0459db9a94abf57f3a"
       },
       "component": "istiod",
       "task": "istiod:resource-clusterrolebinding-istio-reader-clusterrole-istio-system"
@@ -1014,7 +1038,7 @@
     {
       "path": "istiod/clusterrolebinding-istiod-clusterrole-istio-system.yaml",
       "digest": {
-        "sha256": "3805e1c3af7a1504f41b22e04d55324e1f5c4f4cc1b60a1f2d5131e22e3885f3"
+        "sha256": "14d0ee652d5fff07a0c2918f9d6224f893bc6af098ca4406a4f464d63a799fa1"
       },
       "component": "istiod",
       "task": "istiod:resource-clusterrolebinding-istiod-clusterrole-istio-system"
@@ -1022,7 +1046,7 @@
     {
       "path": "istiod/clusterrolebinding-istiod-gateway-controller-istio-system.yaml",
       "digest": {
-        "sha256": "4efae5485078a6f71f46d5e24c626940c26ca1c0b2216a800a38c1f25d08e0f1"
+        "sha256": "c3745cc546a21cf70ad5d60892fd1d1fa378a6c979eca2b26526e80916b7ed86"
       },
       "component": "istiod",
       "task": "istiod:resource-clusterrolebinding-istiod-gateway-controller-istio-system"
@@ -1030,7 +1054,7 @@
     {
       "path": "istiod/configmap-istio-sidecar-injector.yaml",
       "digest": {
-        "sha256": "d562b11ad81bfa664ea72ebdcaa6c260b1bd7c38025c663d5249bbd3dd1f1bcc"
+        "sha256": "4b373c57659a5faef834c516128f40f31ff0eab6c0f58949f6267f97a5d62739"
       },
       "component": "istiod",
       "task": "istiod:resource-configmap-istio-sidecar-injector"
@@ -1038,7 +1062,7 @@
     {
       "path": "istiod/configmap-istio.yaml",
       "digest": {
-        "sha256": "9246796d33f7361f950287f2d92c69c3651a6715b36dd67b8f77859727ab5c95"
+        "sha256": "e4671596b0293a0eccb2f44cdfa61c148d163b6ca34e55e26d1f01b5ad29c67f"
       },
       "component": "istiod",
       "task": "istiod:resource-configmap-istio"
@@ -1046,7 +1070,7 @@
     {
       "path": "istiod/configmap-values.yaml",
       "digest": {
-        "sha256": "f8e90312aae69a1304c9199d04026a634876d9dc9df3845d26ec3cee95e09c54"
+        "sha256": "cccb9bb1d12b2826ce677071788640b5979e7f601052e4ef4975675439d955cf"
       },
       "component": "istiod",
       "task": "istiod:resource-configmap-values"
@@ -1054,7 +1078,7 @@
     {
       "path": "istiod/deployment-istiod.yaml",
       "digest": {
-        "sha256": "ad4454a8e55c96513f09ef7f980b51a733b606b2171db6105bc9d1e65ab60da3"
+        "sha256": "5a35882cf747205cd96509e71f86d817ebb155ba6be6a61c31407ff7d151166c"
       },
       "component": "istiod",
       "task": "istiod:resource-deployment-istiod"
@@ -1062,7 +1086,7 @@
     {
       "path": "istiod/mutatingwebhookconfiguration-istio-sidecar-injector.yaml",
       "digest": {
-        "sha256": "8e7382067e2af1a357a27872bb35cdc5cf7dc9ed187cc8afa1db75a61ad069a9"
+        "sha256": "71168e426b728ddcdcd18c26cb7153a6bb676faac2d873bb645c1af007954475"
       },
       "component": "istiod",
       "task": "istiod:resource-mutatingwebhookconfiguration-istio-sidecar-injector"
@@ -1070,7 +1094,7 @@
     {
       "path": "istiod/role-istiod.yaml",
       "digest": {
-        "sha256": "cdf0a896c7d5b61c1b016b39772b8e08ebbb7739b350eb0c00a00b998f5c7c55"
+        "sha256": "8bc20b9ecfebd98724df0c319165a253dabe0d1b43e9cf52b4195e2184b64df3"
       },
       "component": "istiod",
       "task": "istiod:resource-role-istiod"
@@ -1078,7 +1102,7 @@
     {
       "path": "istiod/rolebinding-istiod.yaml",
       "digest": {
-        "sha256": "a44d17522c60ed10e2da6a69bf32b19bf5ceec551779e211990a7f7ffc55daad"
+        "sha256": "cc2820ffcb970c4dfcd4e4e754626728ce8327040dc64c6381577a6dc0b78f82"
       },
       "component": "istiod",
       "task": "istiod:resource-rolebinding-istiod"
@@ -1086,7 +1110,7 @@
     {
       "path": "istiod/service-istiod.yaml",
       "digest": {
-        "sha256": "6ea3596cc099b23e1f762c0cc0625e6fbaf32e9fcbd91e26a1c2930ddd182838"
+        "sha256": "81fe49a5df7e04ccd29ccdee3546037b720c880f1a39dee77e18b08b3162fce0"
       },
       "component": "istiod",
       "task": "istiod:resource-service-istiod"
@@ -1094,7 +1118,7 @@
     {
       "path": "istiod/serviceaccount-istiod.yaml",
       "digest": {
-        "sha256": "9b53bfa81fa412b154c3e05c604ed5dd7286a3f27733770ba1239a1b414a33e0"
+        "sha256": "a0dd3fa7f8077117912e73e207cc9eb1dcc8959652cf5215cd16ddf383b8fa61"
       },
       "component": "istiod",
       "task": "istiod:resource-serviceaccount-istiod"
@@ -1102,7 +1126,7 @@
     {
       "path": "istiod/validatingwebhookconfiguration-istio-validator-istio-system.yaml",
       "digest": {
-        "sha256": "6a2e395e0bc9bd0c589b89a9700b254b55aa1965ee2f08ea999a6ff08f850922"
+        "sha256": "e221dbe6d2509b54763aa8df04f7f49f33a370f7bbe984bb12059b3de0d482c4"
       },
       "component": "istiod",
       "task": "istiod:resource-validatingwebhookconfiguration-istio-validator-istio-system"
@@ -1110,7 +1134,7 @@
     {
       "path": "ztunnel/daemonset-ztunnel.yaml",
       "digest": {
-        "sha256": "16e88c74a887a7e75b4436fc7e9591f594b44c902cf3cf331bcf747928d48229"
+        "sha256": "6c2fbda3e7d800ba2b765036fe8a8c701cd824e387279b1da881e0ef5b09f4a2"
       },
       "component": "ztunnel",
       "task": "ztunnel:resource-daemonset-ztunnel"
@@ -1118,7 +1142,7 @@
     {
       "path": "ztunnel/serviceaccount-ztunnel.yaml",
       "digest": {
-        "sha256": "a4e9a1b6830a01536805c2cb18f64bb8c68050a74769471f4b7eed2954d10bf2"
+        "sha256": "16727e2ac4eb94a3e41938974c365fc6b5fae76964f9bc3737a27e9120997725"
       },
       "component": "ztunnel",
       "task": "ztunnel:resource-serviceaccount-ztunnel"

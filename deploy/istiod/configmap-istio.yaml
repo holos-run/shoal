@@ -31,8 +31,8 @@ metadata:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: istiod
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.31.6
-        helm.sh/chart: istiod-1.31.6
+        app.kubernetes.io/version: 1.32.2
+        helm.sh/chart: istiod-1.32.2
         install.operator.istio.io/owning-resource: unknown
         istio.io/rev: default
         operator.istio.io/component: Pilot

@@ -8,8 +8,8 @@ metadata:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: istio-cni
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.31.6
-        helm.sh/chart: cni-1.31.6
+        app.kubernetes.io/version: 1.32.2
+        helm.sh/chart: cni-1.32.2
         install.operator.istio.io/owning-resource: unknown
         istio.io/rev: default
         k8s-app: istio-cni-repair

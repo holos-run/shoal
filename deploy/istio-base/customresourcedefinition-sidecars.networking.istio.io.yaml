@@ -8,8 +8,8 @@ metadata:
         app.kubernetes.io/instance: istio-base
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.31.6
-        helm.sh/chart: base-1.31.6
+        app.kubernetes.io/version: 1.32.2
+        helm.sh/chart: base-1.32.2
     name: sidecars.networking.istio.io
 spec:
     group: networking.istio.io
@@ -331,6 +331,11 @@ spec:
                                         tls:
                                             description: Set of TLS related options that will enable TLS termination on the sidecar for requests originating from outside the mesh.
                                             properties:
+                                                alpnProtocols:
+                                                    description: 'Optional: If specified, the ALPN protocols advertised by the proxy during the TLS handshake are overridden with this list.'
+                                                    items:
+                                                        type: string
+                                                    type: array
                                                 caCertCredentialName:
                                                     description: For mutual TLS, the name of the secret or the configmap that holds CA certificates.
                                                     type: string
@@ -354,6 +359,11 @@ spec:
                                                         type: string
                                                     maxItems: 2
                                                     minItems: 1
+                                                    type: array
+                                                ecdhCurves:
+                                                    description: 'Optional: If specified, only support the specified ecdh curves.'
+                                                    items:
+                                                        type: string
                                                     type: array
                                                 httpsRedirect:
                                                     description: If set to true, the load balancer will send a 301 redirect for all http connections, asking the clients to use HTTPS.
@@ -877,6 +887,11 @@ spec:
                                         tls:
                                             description: Set of TLS related options that will enable TLS termination on the sidecar for requests originating from outside the mesh.
                                             properties:
+                                                alpnProtocols:
+                                                    description: 'Optional: If specified, the ALPN protocols advertised by the proxy during the TLS handshake are overridden with this list.'
+                                                    items:
+                                                        type: string
+                                                    type: array
                                                 caCertCredentialName:
                                                     description: For mutual TLS, the name of the secret or the configmap that holds CA certificates.
                                                     type: string
@@ -900,6 +915,11 @@ spec:
                                                         type: string
                                                     maxItems: 2
                                                     minItems: 1
+                                                    type: array
+                                                ecdhCurves:
+                                                    description: 'Optional: If specified, only support the specified ecdh curves.'
+                                                    items:
+                                                        type: string
                                                     type: array
                                                 httpsRedirect:
                                                     description: If set to true, the load balancer will send a 301 redirect for all http connections, asking the clients to use HTTPS.
@@ -1423,6 +1443,11 @@ spec:
                                         tls:
                                             description: Set of TLS related options that will enable TLS termination on the sidecar for requests originating from outside the mesh.
                                             properties:
+                                                alpnProtocols:
+                                                    description: 'Optional: If specified, the ALPN protocols advertised by the proxy during the TLS handshake are overridden with this list.'
+                                                    items:
+                                                        type: string
+                                                    type: array
                                                 caCertCredentialName:
                                                     description: For mutual TLS, the name of the secret or the configmap that holds CA certificates.
                                                     type: string
@@ -1446,6 +1471,11 @@ spec:
                                                         type: string
                                                     maxItems: 2
                                                     minItems: 1
+                                                    type: array
+                                                ecdhCurves:
+                                                    description: 'Optional: If specified, only support the specified ecdh curves.'
+                                                    items:
+                                                        type: string
                                                     type: array
                                                 httpsRedirect:
                                                     description: If set to true, the load balancer will send a 301 redirect for all http connections, asking the clients to use HTTPS.

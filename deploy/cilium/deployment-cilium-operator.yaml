@@ -6,6 +6,7 @@ metadata:
     labels:
         app.kubernetes.io/name: cilium-operator
         app.kubernetes.io/part-of: cilium
+        helm.sh/chart: cilium-1.20.6
         io.cilium/app: operator
         name: cilium-operator
     name: cilium-operator
@@ -29,6 +30,7 @@ spec:
             labels:
                 app.kubernetes.io/name: cilium-operator
                 app.kubernetes.io/part-of: cilium
+                helm.sh/chart: cilium-1.20.6
                 io.cilium/app: operator
                 name: cilium-operator
         spec:
@@ -67,19 +69,22 @@ spec:
                       value: shoal-control-plane
                     - name: KUBERNETES_SERVICE_PORT
                       value: "6443"
-                  image: quay.io/cilium/operator-generic:v1.18.18@sha256:4006c75fb741a7c3eff30dbca4c43b6a09e16e6934116361207825edc68f447b
+                  image: quay.io/cilium/operator-generic:v1.20.6@sha256:f921e4fa5085f5b9f4d58778e41abe523c67ddc06903968c28554506fb37ad6c
                   imagePullPolicy: IfNotPresent
                   livenessProbe:
                     httpGet:
                         host: 127.0.0.1
                         path: /healthz
-                        port: 9234
+                        port: health
                         scheme: HTTP
                     initialDelaySeconds: 60
                     periodSeconds: 10
                     timeoutSeconds: 3
                   name: cilium-operator
                   ports:
+                    - containerPort: 9234
+                      hostPort: 9234
+                      name: health
                     - containerPort: 9963
                       hostPort: 9963
                       name: prometheus
@@ -89,7 +94,7 @@ spec:
                     httpGet:
                         host: 127.0.0.1
                         path: /healthz
-                        port: 9234
+                        port: health
                         scheme: HTTP
                     initialDelaySeconds: 0
                     periodSeconds: 5
@@ -105,6 +110,7 @@ spec:
                       name: cilium-config-path
                       readOnly: true
             hostNetwork: true
+            hostUsers: true
             nodeSelector:
                 kubernetes.io/os: linux
             priorityClassName: system-cluster-critical
@@ -117,6 +123,8 @@ spec:
                 - key: node-role.kubernetes.io/control-plane
                   operator: Exists
                 - key: node-role.kubernetes.io/master
+                  operator: Exists
+                - key: node-role.kubernetes.io/etcd
                   operator: Exists
                 - key: node.kubernetes.io/not-ready
                   operator: Exists

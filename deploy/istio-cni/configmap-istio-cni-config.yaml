@@ -18,7 +18,7 @@ data:
     AMBIENT_IPV6: "true"
     AMBIENT_RECONCILE_POD_RULES_ON_STARTUP: "true"
     CHAINED_CNI_PLUGIN: "true"
-    CURRENT_AGENT_VERSION: 1.31.6
+    CURRENT_AGENT_VERSION: 1.32.2
     ENABLE_AMBIENT_DETECTION_RETRY: "false"
     EXCLUDE_NAMESPACES: kube-system
     ISTIO_OWNED_CNI_CONFIG: "false"
@@ -40,8 +40,8 @@ metadata:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: istio-cni
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.31.6
-        helm.sh/chart: cni-1.31.6
+        app.kubernetes.io/version: 1.32.2
+        helm.sh/chart: cni-1.32.2
         install.operator.istio.io/owning-resource: unknown
         istio.io/rev: default
         operator.istio.io/component: Cni
