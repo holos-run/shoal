@@ -14,15 +14,15 @@ one file for each Kubernetes object, so an upgrade shows as a diff in a pull req
 You need:
 
 - [CUE](https://cuelang.org/docs/introduction/installation/) v0.17.1 or later
-- `holos` from the commit below, since no release has `holos module` yet. With
-  [Go](https://go.dev/doc/install) 1.27 or later:
+- `holos` v0.109.0 or later. Download it from its
+  [releases](https://github.com/holos-run/holos/releases), or install it with
+  [Homebrew](https://brew.sh):
 
   ```shell
-  go install github.com/holos-run/holos/cmd/holos@48482c91b45892c839355b764436949993fb22c7
+  brew install holos-run/tap/holos
   ```
 
-  Such a build prints the version of the last release. When it is the right one,
-  `holos module check --help` describes the command.
+  `holos --version` prints the version.
 
 Then, in a clone of this repository:
 

@@ -29,9 +29,8 @@ jobs:
       - uses: cue-lang/setup-cue@b0e30e540a2dae47304ebf16586a5b2db023b61c # v2.0.0
         with:
           version: v0.17.1
-      # No release of holos has "holos module check" yet, so this is a commit of its
-      # main branch. The README names the same one.
-      - run: go install github.com/holos-run/holos/cmd/holos@48482c91b45892c839355b764436949993fb22c7
+      # The README names the same version.
+      - run: go install github.com/holos-run/holos/cmd/holos@v0.109.0
       - run: cue mod tidy --check
       # The tags of a component have no value here, so -c=false.
       - run: cue vet -c=false ./...
