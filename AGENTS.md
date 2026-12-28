@@ -8,7 +8,9 @@ The site of Shoal, a small local cluster built only from the signed CUE module
 packages of [holos-run/foundation](https://github.com/holos-run/foundation). A
 component's own configuration belongs in its package there, not here.
 
-- `components.cue`: the components, and the few values that the site gives them.
+- `components.cue`: imports `foundation-shoal` alone, and has the few values that the
+  site gives. Customers copy this repository, so keep it that small.
+- `deploy/`: the committed render. Never edit it by hand.
 - `test/cluster.sh`: tests a rendered platform on a kind cluster. A person and the
   workflow `test` run the same script, so put no test logic in the workflow.
 
@@ -21,8 +23,11 @@ component's own configuration belongs in its package there, not here.
   workflow asks only for the permissions that it needs.
 - **Jobs run on GitHub's runners**, never on a runner of our own, since anybody
   can open a pull request here.
-- **Test with `holos module check`, `holos render platform` and
-  `test/cluster.sh`.** Commit `cue.mod/holos.sum` with a change of a version.
+- **Test with `cue vet -c=false ./...`, `holos module check`, `holos render platform`
+  and `test/cluster.sh`.** Commit `cue.mod/` and `deploy/` with the change that made
+  them. The check `test` fails when either is not what the tools write.
+- **Try each command and example of the README that you change**, from a clean clone.
+  The commit of `holos` is in the README and in the workflow `test`. Keep them the same.
 
 ## Commits and pull requests
 
