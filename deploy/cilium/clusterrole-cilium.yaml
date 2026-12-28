@@ -5,6 +5,7 @@ metadata:
         argocd.argoproj.io/sync-wave: "-30"
     labels:
         app.kubernetes.io/part-of: cilium
+        helm.sh/chart: cilium-1.20.6
     name: cilium
 rules:
     - apiGroups:
@@ -29,7 +30,6 @@ rules:
         - namespaces
         - services
         - pods
-        - endpoints
         - nodes
       verbs:
         - get
@@ -47,7 +47,6 @@ rules:
         - cilium.io
       resources:
         - ciliumloadbalancerippools
-        - ciliumbgppeeringpolicies
         - ciliumbgpnodeconfigs
         - ciliumbgpadvertisements
         - ciliumbgppeerconfigs
@@ -65,6 +64,7 @@ rules:
         - ciliumcidrgroups
         - ciliuml2announcementpolicies
         - ciliumpodippools
+        - ciliumdatapathplugins
       verbs:
         - list
         - watch

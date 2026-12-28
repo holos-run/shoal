@@ -9,8 +9,8 @@ metadata:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: istiod
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.31.6
-        helm.sh/chart: istiod-1.31.6
+        app.kubernetes.io/version: 1.32.2
+        helm.sh/chart: istiod-1.32.2
         install.operator.istio.io/owning-resource: unknown
         istio: pilot
         istio.io/rev: default
@@ -39,8 +39,8 @@ spec:
                 app.kubernetes.io/managed-by: Helm
                 app.kubernetes.io/name: istiod
                 app.kubernetes.io/part-of: istio
-                app.kubernetes.io/version: 1.31.6
-                helm.sh/chart: istiod-1.31.6
+                app.kubernetes.io/version: 1.32.2
+                helm.sh/chart: istiod-1.32.2
                 install.operator.istio.io/owning-resource: unknown
                 istio: pilot
                 istio.io/dataplane-mode: none
@@ -89,14 +89,9 @@ spec:
                       value: "false"
                     - name: CLUSTER_ID
                       value: Kubernetes
-                    - name: GOMAXPROCS
-                      valueFrom:
-                        resourceFieldRef:
-                            divisor: "1"
-                            resource: limits.cpu
                     - name: PLATFORM
                       value: ""
-                  image: docker.io/istio/pilot:1.31.6-distroless@sha256:a2e9b6f7db2cb0d7c49744b2e04fc26409940665eedc9846b65aaa64f6d0db9a
+                  image: docker.io/istio/pilot:1.32.2-distroless@sha256:7cb5829019fb2deca57842492375d535e8b1167a2885e9de56c63b061f7d1e5c
                   name: discovery
                   ports:
                     - containerPort: 8080
@@ -151,6 +146,7 @@ spec:
                       name: istio-csr-ca-configmap
                       readOnly: true
             serviceAccountName: istiod
+            terminationGracePeriodSeconds: 30
             tolerations:
                 - key: cni.istio.io/not-ready
                   operator: Exists

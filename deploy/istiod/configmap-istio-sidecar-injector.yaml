@@ -309,11 +309,6 @@ data:
                     resourceFieldRef:
                       resource: limits.memory
                       divisor: "1"
-                - name: GOMAXPROCS
-                  valueFrom:
-                    resourceFieldRef:
-                      resource: limits.cpu
-                      divisor: "1"
                 {{- if .CompliancePolicy }}
                 - name: COMPLIANCE_POLICY
                   value: "{{ .CompliancePolicy }}"
@@ -685,11 +680,6 @@ data:
                   valueFrom:
                     resourceFieldRef:
                       resource: limits.memory
-                      divisor: "1"
-                - name: GOMAXPROCS
-                  valueFrom:
-                    resourceFieldRef:
-                      resource: limits.cpu
                       divisor: "1"
                 {{- if .CompliancePolicy }}
                 - name: COMPLIANCE_POLICY
@@ -1430,11 +1420,6 @@ data:
                         resourceFieldRef:
                           resource: limits.memory
                           divisor: "1"
-                    - name: GOMAXPROCS
-                      valueFrom:
-                        resourceFieldRef:
-                          resource: limits.cpu
-                          divisor: "1"
                     - name: ISTIO_META_CLUSTER_ID
                       value: "{{ valueOrDefault .Values.global.multiCluster.clusterName `Kubernetes` }}"
                     {{- $network := valueOrDefault (index .InfrastructureLabels `topology.istio.io/network`) .Values.global.network }}
@@ -1844,11 +1829,6 @@ data:
                       valueFrom:
                         resourceFieldRef:
                           resource: limits.memory
-                          divisor: "1"
-                    - name: GOMAXPROCS
-                      valueFrom:
-                        resourceFieldRef:
-                          resource: limits.cpu
                           divisor: "1"
                     - name: ISTIO_META_CLUSTER_ID
                       value: "{{ valueOrDefault .Values.global.multiCluster.clusterName .ClusterID }}"
@@ -2719,7 +2699,7 @@ data:
           },
           "global": {
             "agentgateway": {
-              "image": "docker.io/istio/agentgateway:1.31.6-distroless@sha256:74c7bdeac7ef1aa268fcb59fa93f9ff622765fefc61f04fe30bee3060b881e6c"
+              "image": "docker.io/istio/agentgateway:1.32.2-distroless@sha256:97482f163b6ace139f12b195e531185c73c886aa5a4f19c35b2dce51f1eebee4"
             },
             "caAddress": "",
             "caName": "",
@@ -2768,7 +2748,7 @@ data:
               "excludeIPRanges": "",
               "excludeInboundPorts": "",
               "excludeOutboundPorts": "",
-              "image": "docker.io/istio/proxyv2:1.31.6-distroless@sha256:067b10a2d2c99ddd58062d0e9b0128570666465c05a96b93fb71257651187df0",
+              "image": "docker.io/istio/proxyv2:1.32.2-distroless@sha256:20152bbfbfb0f07f1c7f97d9ad3ef3d8989ecf9dc25b6ce4ce0b1da7af391d65",
               "includeIPRanges": "*",
               "includeInboundPorts": "*",
               "includeOutboundPorts": "",
@@ -2798,7 +2778,7 @@ data:
             },
             "proxy_init": {
               "forceApplyIptables": false,
-              "image": "docker.io/istio/proxyv2:1.31.6-distroless@sha256:067b10a2d2c99ddd58062d0e9b0128570666465c05a96b93fb71257651187df0"
+              "image": "docker.io/istio/proxyv2:1.32.2-distroless@sha256:20152bbfbfb0f07f1c7f97d9ad3ef3d8989ecf9dc25b6ce4ce0b1da7af391d65"
             },
             "remotePilotAddress": "",
             "resourceScope": "all",
@@ -2810,7 +2790,7 @@ data:
             "sts": {
               "servicePort": 0
             },
-            "tag": "1.31.6",
+            "tag": "1.32.2",
             "trustBundleName": "",
             "variant": "distroless",
             "waypoint": {
@@ -2850,6 +2830,7 @@ data:
             "injectedAnnotations": {},
             "neverInjectSelector": [],
             "reinvocationPolicy": "Never",
+            "revisionLabelPrecedence": "namespace",
             "rewriteAppHTTPProbe": true,
             "templates": {}
           }
@@ -2863,8 +2844,8 @@ metadata:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: istiod
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.31.6
-        helm.sh/chart: istiod-1.31.6
+        app.kubernetes.io/version: 1.32.2
+        helm.sh/chart: istiod-1.32.2
         install.operator.istio.io/owning-resource: unknown
         istio.io/rev: default
         operator.istio.io/component: Pilot

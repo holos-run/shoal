@@ -8,8 +8,8 @@ metadata:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: istio-cni
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.31.6
-        helm.sh/chart: cni-1.31.6
+        app.kubernetes.io/version: 1.32.2
+        helm.sh/chart: cni-1.32.2
         install.operator.istio.io/owning-resource: unknown
         istio.io/rev: default
         k8s-app: istio-cni-node
@@ -24,7 +24,7 @@ spec:
     template:
         metadata:
             annotations:
-                checksum/cni-config: ab8d7fe95b53bb26cafe405ea9a248d5bda2a9165e423e4c61f89ad6301db4a9
+                checksum/cni-config: 253a33df55a765b4c15445e6240e5c79718c33b8c182a9682971b93ab384b8ff
                 container.apparmor.security.beta.kubernetes.io/install-cni: unconfined
                 prometheus.io/path: /metrics
                 prometheus.io/port: "15014"
@@ -35,8 +35,8 @@ spec:
                 app.kubernetes.io/managed-by: Helm
                 app.kubernetes.io/name: istio-cni
                 app.kubernetes.io/part-of: istio
-                app.kubernetes.io/version: 1.31.6
-                helm.sh/chart: cni-1.31.6
+                app.kubernetes.io/version: 1.32.2
+                helm.sh/chart: cni-1.32.2
                 istio.io/dataplane-mode: none
                 k8s-app: istio-cni-node
                 sidecar.istio.io/inject: "false"
@@ -67,11 +67,6 @@ spec:
                         resourceFieldRef:
                             divisor: "1"
                             resource: limits.memory
-                    - name: GOMAXPROCS
-                      valueFrom:
-                        resourceFieldRef:
-                            divisor: "1"
-                            resource: limits.cpu
                     - name: POD_NAME
                       valueFrom:
                         fieldRef:
@@ -83,7 +78,7 @@ spec:
                   envFrom:
                     - configMapRef:
                         name: istio-cni-config
-                  image: docker.io/istio/install-cni:1.31.6-distroless@sha256:d8ff4a011e25aece70d51668de49d0640329ea8aa7f8980756bdbdb703b12c3b
+                  image: docker.io/istio/install-cni:1.32.2-distroless@sha256:b0bd3cd19a21eddb8c776d7a7f79d00eec00c71a78e4b996d7f6147f4e01e419
                   name: install-cni
                   ports:
                     - containerPort: 15014

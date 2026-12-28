@@ -6,6 +6,7 @@ metadata:
     labels:
         app.kubernetes.io/name: cilium-agent
         app.kubernetes.io/part-of: cilium
+        helm.sh/chart: cilium-1.20.6
         k8s-app: cilium
     name: cilium
     namespace: kube-system
@@ -20,6 +21,7 @@ spec:
             labels:
                 app.kubernetes.io/name: cilium-agent
                 app.kubernetes.io/part-of: cilium
+                helm.sh/chart: cilium-1.20.6
                 k8s-app: cilium
         spec:
             affinity:
@@ -61,7 +63,7 @@ spec:
                       value: "1"
                     - name: KUBE_CLIENT_BACKOFF_DURATION
                       value: "120"
-                  image: quay.io/cilium/cilium:v1.18.18@sha256:aa948c0bdc6f48fa5ac0abe0746604a33a20b58659239539a5aa809a8af16254
+                  image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
                   imagePullPolicy: IfNotPresent
                   lifecycle:
                     postStart:
@@ -103,12 +105,21 @@ spec:
                             - name: require-k8s-connectivity
                               value: "false"
                         path: /healthz
-                        port: 9879
+                        port: health
                         scheme: HTTP
                     periodSeconds: 30
                     successThreshold: 1
                     timeoutSeconds: 5
                   name: cilium-agent
+                  ports:
+                    - containerPort: 9879
+                      hostPort: 9879
+                      name: health
+                      protocol: TCP
+                    - containerPort: 4244
+                      hostPort: 4244
+                      name: peer-service
+                      protocol: TCP
                   readinessProbe:
                     failureThreshold: 3
                     httpGet:
@@ -117,7 +128,7 @@ spec:
                             - name: brief
                               value: "true"
                         path: /healthz
-                        port: 9879
+                        port: health
                         scheme: HTTP
                     periodSeconds: 30
                     successThreshold: 1
@@ -137,6 +148,7 @@ spec:
                             - FOWNER
                             - SETGID
                             - SETUID
+                            - SYSLOG
                         drop:
                             - ALL
                     seLinuxOptions:
@@ -150,7 +162,7 @@ spec:
                             - name: brief
                               value: "true"
                         path: /healthz
-                        port: 9879
+                        port: health
                         scheme: HTTP
                     initialDelaySeconds: 5
                     periodSeconds: 2
@@ -188,6 +200,7 @@ spec:
                     - mountPath: /tmp
                       name: tmp
             hostNetwork: true
+            hostUsers: true
             initContainers:
                 - command:
                     - cilium-dbg
@@ -207,15 +220,21 @@ spec:
                       value: shoal-control-plane
                     - name: KUBERNETES_SERVICE_PORT
                       value: "6443"
-                  image: quay.io/cilium/cilium:v1.18.18@sha256:aa948c0bdc6f48fa5ac0abe0746604a33a20b58659239539a5aa809a8af16254
+                  image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
                   imagePullPolicy: IfNotPresent
                   name: config
+                  securityContext:
+                    capabilities:
+                        add:
+                            - NET_ADMIN
+                        drop:
+                            - ALL
                   terminationMessagePolicy: FallbackToLogsOnError
                   volumeMounts:
                     - mountPath: /tmp
                       name: tmp
                 - command:
-                    - sh
+                    - bash
                     - -ec
                     - |
                       cp /usr/bin/cilium-mount /hostbin/cilium-mount;
@@ -226,7 +245,7 @@ spec:
                       value: /run/cilium/cgroupv2
                     - name: BIN_PATH
                       value: /opt/cni/bin
-                  image: quay.io/cilium/cilium:v1.18.18@sha256:aa948c0bdc6f48fa5ac0abe0746604a33a20b58659239539a5aa809a8af16254
+                  image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
                   imagePullPolicy: IfNotPresent
                   name: mount-cgroup
                   securityContext:
@@ -247,7 +266,7 @@ spec:
                     - mountPath: /hostbin
                       name: cni-path
                 - command:
-                    - sh
+                    - bash
                     - -ec
                     - |
                       cp /usr/bin/cilium-sysctlfix /hostbin/cilium-sysctlfix;
@@ -256,7 +275,7 @@ spec:
                   env:
                     - name: BIN_PATH
                       value: /opt/cni/bin
-                  image: quay.io/cilium/cilium:v1.18.18@sha256:aa948c0bdc6f48fa5ac0abe0746604a33a20b58659239539a5aa809a8af16254
+                  image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
                   imagePullPolicy: IfNotPresent
                   name: apply-sysctl-overwrites
                   securityContext:
@@ -282,7 +301,7 @@ spec:
                     - /bin/bash
                     - -c
                     - --
-                  image: quay.io/cilium/cilium:v1.18.18@sha256:aa948c0bdc6f48fa5ac0abe0746604a33a20b58659239539a5aa809a8af16254
+                  image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
                   imagePullPolicy: IfNotPresent
                   name: mount-bpf-fs
                   securityContext:
@@ -317,7 +336,7 @@ spec:
                       value: shoal-control-plane
                     - name: KUBERNETES_SERVICE_PORT
                       value: "6443"
-                  image: quay.io/cilium/cilium:v1.18.18@sha256:aa948c0bdc6f48fa5ac0abe0746604a33a20b58659239539a5aa809a8af16254
+                  image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
                   imagePullPolicy: IfNotPresent
                   name: clean-cilium-state
                   securityContext:
@@ -343,10 +362,13 @@ spec:
                       name: cilium-run
                 - command:
                     - /install-plugin.sh
-                  image: quay.io/cilium/cilium:v1.18.18@sha256:aa948c0bdc6f48fa5ac0abe0746604a33a20b58659239539a5aa809a8af16254
+                  image: quay.io/cilium/cilium:v1.20.6@sha256:1c74d06a0214bb81b427a4b1f975834664348aad8519b0a1b070b90a0db6fee7
                   imagePullPolicy: IfNotPresent
                   name: install-cni-binaries
                   resources:
+                    limits:
+                        cpu: 1
+                        memory: 1Gi
                     requests:
                         cpu: 100m
                         memory: 10Mi

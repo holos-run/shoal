@@ -8,8 +8,8 @@ metadata:
         app.kubernetes.io/instance: istio-base
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.31.6
-        helm.sh/chart: base-1.31.6
+        app.kubernetes.io/version: 1.32.2
+        helm.sh/chart: base-1.32.2
     name: destinationrules.networking.istio.io
 spec:
     group: networking.istio.io
@@ -179,11 +179,38 @@ spec:
                                                                     - simple
                                                                 - required:
                                                                     - consistentHash
+                                                                - required:
+                                                                    - backendUtilization
                                                         - required:
                                                             - simple
                                                         - required:
                                                             - consistentHash
+                                                        - required:
+                                                            - backendUtilization
                                                     properties:
+                                                        backendUtilization:
+                                                            description: Utilization-based load balancing that uses backend-reported ORCA metrics to weight endpoints by their current load.
+                                                            properties:
+                                                                errorUtilizationPenaltyPercent:
+                                                                    description: Additional penalty applied to endpoints that return errors, expressed as a percentage of the utilization.
+                                                                    maximum: 4294967295
+                                                                    minimum: 0
+                                                                    type: integer
+                                                                metricNamesForComputingUtilization:
+                                                                    description: Custom ORCA metric names used to compute utilization.
+                                                                    items:
+                                                                        type: string
+                                                                    type: array
+                                                                weightExpirationPeriod:
+                                                                    description: If an endpoint stops reporting utilization metrics for this long, its reported weight is discarded and it reverts to the default (equal) weight.
+                                                                    type: string
+                                                                weightStabilizationPeriod:
+                                                                    description: Duration after an endpoint first reports metrics before its weight is trusted.
+                                                                    type: string
+                                                                weightUpdatePeriod:
+                                                                    description: How often the load balancer recomputes endpoint weights from the latest reported utilization data.
+                                                                    type: string
+                                                            type: object
                                                         consistentHash:
                                                             allOf:
                                                                 - oneOf:
@@ -421,6 +448,12 @@ spec:
                                                             minimum: 0
                                                             nullable: true
                                                             type: integer
+                                                        failurePercentageThreshold:
+                                                            description: The failure percentage to use when determining failure percentage-based outlier detection.
+                                                            maximum: 100
+                                                            minimum: 0
+                                                            nullable: true
+                                                            type: integer
                                                         interval:
                                                             description: Time interval between ejection sweep analysis.
                                                             type: string
@@ -565,11 +598,38 @@ spec:
                                                                                 - simple
                                                                             - required:
                                                                                 - consistentHash
+                                                                            - required:
+                                                                                - backendUtilization
                                                                     - required:
                                                                         - simple
                                                                     - required:
                                                                         - consistentHash
+                                                                    - required:
+                                                                        - backendUtilization
                                                                 properties:
+                                                                    backendUtilization:
+                                                                        description: Utilization-based load balancing that uses backend-reported ORCA metrics to weight endpoints by their current load.
+                                                                        properties:
+                                                                            errorUtilizationPenaltyPercent:
+                                                                                description: Additional penalty applied to endpoints that return errors, expressed as a percentage of the utilization.
+                                                                                maximum: 4294967295
+                                                                                minimum: 0
+                                                                                type: integer
+                                                                            metricNamesForComputingUtilization:
+                                                                                description: Custom ORCA metric names used to compute utilization.
+                                                                                items:
+                                                                                    type: string
+                                                                                type: array
+                                                                            weightExpirationPeriod:
+                                                                                description: If an endpoint stops reporting utilization metrics for this long, its reported weight is discarded and it reverts to the default (equal) weight.
+                                                                                type: string
+                                                                            weightStabilizationPeriod:
+                                                                                description: Duration after an endpoint first reports metrics before its weight is trusted.
+                                                                                type: string
+                                                                            weightUpdatePeriod:
+                                                                                description: How often the load balancer recomputes endpoint weights from the latest reported utilization data.
+                                                                                type: string
+                                                                        type: object
                                                                     consistentHash:
                                                                         allOf:
                                                                             - oneOf:
@@ -807,6 +867,12 @@ spec:
                                                                         minimum: 0
                                                                         nullable: true
                                                                         type: integer
+                                                                    failurePercentageThreshold:
+                                                                        description: The failure percentage to use when determining failure percentage-based outlier detection.
+                                                                        maximum: 100
+                                                                        minimum: 0
+                                                                        nullable: true
+                                                                        type: integer
                                                                     interval:
                                                                         description: Time interval between ejection sweep analysis.
                                                                         type: string
@@ -843,6 +909,9 @@ spec:
                                                             tls:
                                                                 description: TLS related settings for connections to the upstream service.
                                                                 properties:
+                                                                    caCertCredentialName:
+                                                                        description: The name of the secret or the configmap that holds CA certificates used to verify the server's certificate.
+                                                                        type: string
                                                                     caCertificates:
                                                                         description: 'OPTIONAL: The path to the file containing certificate authority certificates to use in verifying a presented server certificate.'
                                                                         type: string
@@ -920,6 +989,9 @@ spec:
                                                 tls:
                                                     description: TLS related settings for connections to the upstream service.
                                                     properties:
+                                                        caCertCredentialName:
+                                                            description: The name of the secret or the configmap that holds CA certificates used to verify the server's certificate.
+                                                            type: string
                                                         caCertificates:
                                                             description: 'OPTIONAL: The path to the file containing certificate authority certificates to use in verifying a presented server certificate.'
                                                             type: string
@@ -1100,11 +1172,38 @@ spec:
                                                         - simple
                                                     - required:
                                                         - consistentHash
+                                                    - required:
+                                                        - backendUtilization
                                             - required:
                                                 - simple
                                             - required:
                                                 - consistentHash
+                                            - required:
+                                                - backendUtilization
                                         properties:
+                                            backendUtilization:
+                                                description: Utilization-based load balancing that uses backend-reported ORCA metrics to weight endpoints by their current load.
+                                                properties:
+                                                    errorUtilizationPenaltyPercent:
+                                                        description: Additional penalty applied to endpoints that return errors, expressed as a percentage of the utilization.
+                                                        maximum: 4294967295
+                                                        minimum: 0
+                                                        type: integer
+                                                    metricNamesForComputingUtilization:
+                                                        description: Custom ORCA metric names used to compute utilization.
+                                                        items:
+                                                            type: string
+                                                        type: array
+                                                    weightExpirationPeriod:
+                                                        description: If an endpoint stops reporting utilization metrics for this long, its reported weight is discarded and it reverts to the default (equal) weight.
+                                                        type: string
+                                                    weightStabilizationPeriod:
+                                                        description: Duration after an endpoint first reports metrics before its weight is trusted.
+                                                        type: string
+                                                    weightUpdatePeriod:
+                                                        description: How often the load balancer recomputes endpoint weights from the latest reported utilization data.
+                                                        type: string
+                                                type: object
                                             consistentHash:
                                                 allOf:
                                                     - oneOf:
@@ -1342,6 +1441,12 @@ spec:
                                                 minimum: 0
                                                 nullable: true
                                                 type: integer
+                                            failurePercentageThreshold:
+                                                description: The failure percentage to use when determining failure percentage-based outlier detection.
+                                                maximum: 100
+                                                minimum: 0
+                                                nullable: true
+                                                type: integer
                                             interval:
                                                 description: Time interval between ejection sweep analysis.
                                                 type: string
@@ -1486,11 +1591,38 @@ spec:
                                                                     - simple
                                                                 - required:
                                                                     - consistentHash
+                                                                - required:
+                                                                    - backendUtilization
                                                         - required:
                                                             - simple
                                                         - required:
                                                             - consistentHash
+                                                        - required:
+                                                            - backendUtilization
                                                     properties:
+                                                        backendUtilization:
+                                                            description: Utilization-based load balancing that uses backend-reported ORCA metrics to weight endpoints by their current load.
+                                                            properties:
+                                                                errorUtilizationPenaltyPercent:
+                                                                    description: Additional penalty applied to endpoints that return errors, expressed as a percentage of the utilization.
+                                                                    maximum: 4294967295
+                                                                    minimum: 0
+                                                                    type: integer
+                                                                metricNamesForComputingUtilization:
+                                                                    description: Custom ORCA metric names used to compute utilization.
+                                                                    items:
+                                                                        type: string
+                                                                    type: array
+                                                                weightExpirationPeriod:
+                                                                    description: If an endpoint stops reporting utilization metrics for this long, its reported weight is discarded and it reverts to the default (equal) weight.
+                                                                    type: string
+                                                                weightStabilizationPeriod:
+                                                                    description: Duration after an endpoint first reports metrics before its weight is trusted.
+                                                                    type: string
+                                                                weightUpdatePeriod:
+                                                                    description: How often the load balancer recomputes endpoint weights from the latest reported utilization data.
+                                                                    type: string
+                                                            type: object
                                                         consistentHash:
                                                             allOf:
                                                                 - oneOf:
@@ -1728,6 +1860,12 @@ spec:
                                                             minimum: 0
                                                             nullable: true
                                                             type: integer
+                                                        failurePercentageThreshold:
+                                                            description: The failure percentage to use when determining failure percentage-based outlier detection.
+                                                            maximum: 100
+                                                            minimum: 0
+                                                            nullable: true
+                                                            type: integer
                                                         interval:
                                                             description: Time interval between ejection sweep analysis.
                                                             type: string
@@ -1764,6 +1902,9 @@ spec:
                                                 tls:
                                                     description: TLS related settings for connections to the upstream service.
                                                     properties:
+                                                        caCertCredentialName:
+                                                            description: The name of the secret or the configmap that holds CA certificates used to verify the server's certificate.
+                                                            type: string
                                                         caCertificates:
                                                             description: 'OPTIONAL: The path to the file containing certificate authority certificates to use in verifying a presented server certificate.'
                                                             type: string
@@ -1841,6 +1982,9 @@ spec:
                                     tls:
                                         description: TLS related settings for connections to the upstream service.
                                         properties:
+                                            caCertCredentialName:
+                                                description: The name of the secret or the configmap that holds CA certificates used to verify the server's certificate.
+                                                type: string
                                             caCertificates:
                                                 description: 'OPTIONAL: The path to the file containing certificate authority certificates to use in verifying a presented server certificate.'
                                                 type: string
@@ -2150,11 +2294,38 @@ spec:
                                                                     - simple
                                                                 - required:
                                                                     - consistentHash
+                                                                - required:
+                                                                    - backendUtilization
                                                         - required:
                                                             - simple
                                                         - required:
                                                             - consistentHash
+                                                        - required:
+                                                            - backendUtilization
                                                     properties:
+                                                        backendUtilization:
+                                                            description: Utilization-based load balancing that uses backend-reported ORCA metrics to weight endpoints by their current load.
+                                                            properties:
+                                                                errorUtilizationPenaltyPercent:
+                                                                    description: Additional penalty applied to endpoints that return errors, expressed as a percentage of the utilization.
+                                                                    maximum: 4294967295
+                                                                    minimum: 0
+                                                                    type: integer
+                                                                metricNamesForComputingUtilization:
+                                                                    description: Custom ORCA metric names used to compute utilization.
+                                                                    items:
+                                                                        type: string
+                                                                    type: array
+                                                                weightExpirationPeriod:
+                                                                    description: If an endpoint stops reporting utilization metrics for this long, its reported weight is discarded and it reverts to the default (equal) weight.
+                                                                    type: string
+                                                                weightStabilizationPeriod:
+                                                                    description: Duration after an endpoint first reports metrics before its weight is trusted.
+                                                                    type: string
+                                                                weightUpdatePeriod:
+                                                                    description: How often the load balancer recomputes endpoint weights from the latest reported utilization data.
+                                                                    type: string
+                                                            type: object
                                                         consistentHash:
                                                             allOf:
                                                                 - oneOf:
@@ -2392,6 +2563,12 @@ spec:
                                                             minimum: 0
                                                             nullable: true
                                                             type: integer
+                                                        failurePercentageThreshold:
+                                                            description: The failure percentage to use when determining failure percentage-based outlier detection.
+                                                            maximum: 100
+                                                            minimum: 0
+                                                            nullable: true
+                                                            type: integer
                                                         interval:
                                                             description: Time interval between ejection sweep analysis.
                                                             type: string
@@ -2536,11 +2713,38 @@ spec:
                                                                                 - simple
                                                                             - required:
                                                                                 - consistentHash
+                                                                            - required:
+                                                                                - backendUtilization
                                                                     - required:
                                                                         - simple
                                                                     - required:
                                                                         - consistentHash
+                                                                    - required:
+                                                                        - backendUtilization
                                                                 properties:
+                                                                    backendUtilization:
+                                                                        description: Utilization-based load balancing that uses backend-reported ORCA metrics to weight endpoints by their current load.
+                                                                        properties:
+                                                                            errorUtilizationPenaltyPercent:
+                                                                                description: Additional penalty applied to endpoints that return errors, expressed as a percentage of the utilization.
+                                                                                maximum: 4294967295
+                                                                                minimum: 0
+                                                                                type: integer
+                                                                            metricNamesForComputingUtilization:
+                                                                                description: Custom ORCA metric names used to compute utilization.
+                                                                                items:
+                                                                                    type: string
+                                                                                type: array
+                                                                            weightExpirationPeriod:
+                                                                                description: If an endpoint stops reporting utilization metrics for this long, its reported weight is discarded and it reverts to the default (equal) weight.
+                                                                                type: string
+                                                                            weightStabilizationPeriod:
+                                                                                description: Duration after an endpoint first reports metrics before its weight is trusted.
+                                                                                type: string
+                                                                            weightUpdatePeriod:
+                                                                                description: How often the load balancer recomputes endpoint weights from the latest reported utilization data.
+                                                                                type: string
+                                                                        type: object
                                                                     consistentHash:
                                                                         allOf:
                                                                             - oneOf:
@@ -2778,6 +2982,12 @@ spec:
                                                                         minimum: 0
                                                                         nullable: true
                                                                         type: integer
+                                                                    failurePercentageThreshold:
+                                                                        description: The failure percentage to use when determining failure percentage-based outlier detection.
+                                                                        maximum: 100
+                                                                        minimum: 0
+                                                                        nullable: true
+                                                                        type: integer
                                                                     interval:
                                                                         description: Time interval between ejection sweep analysis.
                                                                         type: string
@@ -2814,6 +3024,9 @@ spec:
                                                             tls:
                                                                 description: TLS related settings for connections to the upstream service.
                                                                 properties:
+                                                                    caCertCredentialName:
+                                                                        description: The name of the secret or the configmap that holds CA certificates used to verify the server's certificate.
+                                                                        type: string
                                                                     caCertificates:
                                                                         description: 'OPTIONAL: The path to the file containing certificate authority certificates to use in verifying a presented server certificate.'
                                                                         type: string
@@ -2891,6 +3104,9 @@ spec:
                                                 tls:
                                                     description: TLS related settings for connections to the upstream service.
                                                     properties:
+                                                        caCertCredentialName:
+                                                            description: The name of the secret or the configmap that holds CA certificates used to verify the server's certificate.
+                                                            type: string
                                                         caCertificates:
                                                             description: 'OPTIONAL: The path to the file containing certificate authority certificates to use in verifying a presented server certificate.'
                                                             type: string
@@ -3071,11 +3287,38 @@ spec:
                                                         - simple
                                                     - required:
                                                         - consistentHash
+                                                    - required:
+                                                        - backendUtilization
                                             - required:
                                                 - simple
                                             - required:
                                                 - consistentHash
+                                            - required:
+                                                - backendUtilization
                                         properties:
+                                            backendUtilization:
+                                                description: Utilization-based load balancing that uses backend-reported ORCA metrics to weight endpoints by their current load.
+                                                properties:
+                                                    errorUtilizationPenaltyPercent:
+                                                        description: Additional penalty applied to endpoints that return errors, expressed as a percentage of the utilization.
+                                                        maximum: 4294967295
+                                                        minimum: 0
+                                                        type: integer
+                                                    metricNamesForComputingUtilization:
+                                                        description: Custom ORCA metric names used to compute utilization.
+                                                        items:
+                                                            type: string
+                                                        type: array
+                                                    weightExpirationPeriod:
+                                                        description: If an endpoint stops reporting utilization metrics for this long, its reported weight is discarded and it reverts to the default (equal) weight.
+                                                        type: string
+                                                    weightStabilizationPeriod:
+                                                        description: Duration after an endpoint first reports metrics before its weight is trusted.
+                                                        type: string
+                                                    weightUpdatePeriod:
+                                                        description: How often the load balancer recomputes endpoint weights from the latest reported utilization data.
+                                                        type: string
+                                                type: object
                                             consistentHash:
                                                 allOf:
                                                     - oneOf:
@@ -3313,6 +3556,12 @@ spec:
                                                 minimum: 0
                                                 nullable: true
                                                 type: integer
+                                            failurePercentageThreshold:
+                                                description: The failure percentage to use when determining failure percentage-based outlier detection.
+                                                maximum: 100
+                                                minimum: 0
+                                                nullable: true
+                                                type: integer
                                             interval:
                                                 description: Time interval between ejection sweep analysis.
                                                 type: string
@@ -3457,11 +3706,38 @@ spec:
                                                                     - simple
                                                                 - required:
                                                                     - consistentHash
+                                                                - required:
+                                                                    - backendUtilization
                                                         - required:
                                                             - simple
                                                         - required:
                                                             - consistentHash
+                                                        - required:
+                                                            - backendUtilization
                                                     properties:
+                                                        backendUtilization:
+                                                            description: Utilization-based load balancing that uses backend-reported ORCA metrics to weight endpoints by their current load.
+                                                            properties:
+                                                                errorUtilizationPenaltyPercent:
+                                                                    description: Additional penalty applied to endpoints that return errors, expressed as a percentage of the utilization.
+                                                                    maximum: 4294967295
+                                                                    minimum: 0
+                                                                    type: integer
+                                                                metricNamesForComputingUtilization:
+                                                                    description: Custom ORCA metric names used to compute utilization.
+                                                                    items:
+                                                                        type: string
+                                                                    type: array
+                                                                weightExpirationPeriod:
+                                                                    description: If an endpoint stops reporting utilization metrics for this long, its reported weight is discarded and it reverts to the default (equal) weight.
+                                                                    type: string
+                                                                weightStabilizationPeriod:
+                                                                    description: Duration after an endpoint first reports metrics before its weight is trusted.
+                                                                    type: string
+                                                                weightUpdatePeriod:
+                                                                    description: How often the load balancer recomputes endpoint weights from the latest reported utilization data.
+                                                                    type: string
+                                                            type: object
                                                         consistentHash:
                                                             allOf:
                                                                 - oneOf:
@@ -3699,6 +3975,12 @@ spec:
                                                             minimum: 0
                                                             nullable: true
                                                             type: integer
+                                                        failurePercentageThreshold:
+                                                            description: The failure percentage to use when determining failure percentage-based outlier detection.
+                                                            maximum: 100
+                                                            minimum: 0
+                                                            nullable: true
+                                                            type: integer
                                                         interval:
                                                             description: Time interval between ejection sweep analysis.
                                                             type: string
@@ -3735,6 +4017,9 @@ spec:
                                                 tls:
                                                     description: TLS related settings for connections to the upstream service.
                                                     properties:
+                                                        caCertCredentialName:
+                                                            description: The name of the secret or the configmap that holds CA certificates used to verify the server's certificate.
+                                                            type: string
                                                         caCertificates:
                                                             description: 'OPTIONAL: The path to the file containing certificate authority certificates to use in verifying a presented server certificate.'
                                                             type: string
@@ -3812,6 +4097,9 @@ spec:
                                     tls:
                                         description: TLS related settings for connections to the upstream service.
                                         properties:
+                                            caCertCredentialName:
+                                                description: The name of the secret or the configmap that holds CA certificates used to verify the server's certificate.
+                                                type: string
                                             caCertificates:
                                                 description: 'OPTIONAL: The path to the file containing certificate authority certificates to use in verifying a presented server certificate.'
                                                 type: string
@@ -4121,11 +4409,38 @@ spec:
                                                                     - simple
                                                                 - required:
                                                                     - consistentHash
+                                                                - required:
+                                                                    - backendUtilization
                                                         - required:
                                                             - simple
                                                         - required:
                                                             - consistentHash
+                                                        - required:
+                                                            - backendUtilization
                                                     properties:
+                                                        backendUtilization:
+                                                            description: Utilization-based load balancing that uses backend-reported ORCA metrics to weight endpoints by their current load.
+                                                            properties:
+                                                                errorUtilizationPenaltyPercent:
+                                                                    description: Additional penalty applied to endpoints that return errors, expressed as a percentage of the utilization.
+                                                                    maximum: 4294967295
+                                                                    minimum: 0
+                                                                    type: integer
+                                                                metricNamesForComputingUtilization:
+                                                                    description: Custom ORCA metric names used to compute utilization.
+                                                                    items:
+                                                                        type: string
+                                                                    type: array
+                                                                weightExpirationPeriod:
+                                                                    description: If an endpoint stops reporting utilization metrics for this long, its reported weight is discarded and it reverts to the default (equal) weight.
+                                                                    type: string
+                                                                weightStabilizationPeriod:
+                                                                    description: Duration after an endpoint first reports metrics before its weight is trusted.
+                                                                    type: string
+                                                                weightUpdatePeriod:
+                                                                    description: How often the load balancer recomputes endpoint weights from the latest reported utilization data.
+                                                                    type: string
+                                                            type: object
                                                         consistentHash:
                                                             allOf:
                                                                 - oneOf:
@@ -4363,6 +4678,12 @@ spec:
                                                             minimum: 0
                                                             nullable: true
                                                             type: integer
+                                                        failurePercentageThreshold:
+                                                            description: The failure percentage to use when determining failure percentage-based outlier detection.
+                                                            maximum: 100
+                                                            minimum: 0
+                                                            nullable: true
+                                                            type: integer
                                                         interval:
                                                             description: Time interval between ejection sweep analysis.
                                                             type: string
@@ -4507,11 +4828,38 @@ spec:
                                                                                 - simple
                                                                             - required:
                                                                                 - consistentHash
+                                                                            - required:
+                                                                                - backendUtilization
                                                                     - required:
                                                                         - simple
                                                                     - required:
                                                                         - consistentHash
+                                                                    - required:
+                                                                        - backendUtilization
                                                                 properties:
+                                                                    backendUtilization:
+                                                                        description: Utilization-based load balancing that uses backend-reported ORCA metrics to weight endpoints by their current load.
+                                                                        properties:
+                                                                            errorUtilizationPenaltyPercent:
+                                                                                description: Additional penalty applied to endpoints that return errors, expressed as a percentage of the utilization.
+                                                                                maximum: 4294967295
+                                                                                minimum: 0
+                                                                                type: integer
+                                                                            metricNamesForComputingUtilization:
+                                                                                description: Custom ORCA metric names used to compute utilization.
+                                                                                items:
+                                                                                    type: string
+                                                                                type: array
+                                                                            weightExpirationPeriod:
+                                                                                description: If an endpoint stops reporting utilization metrics for this long, its reported weight is discarded and it reverts to the default (equal) weight.
+                                                                                type: string
+                                                                            weightStabilizationPeriod:
+                                                                                description: Duration after an endpoint first reports metrics before its weight is trusted.
+                                                                                type: string
+                                                                            weightUpdatePeriod:
+                                                                                description: How often the load balancer recomputes endpoint weights from the latest reported utilization data.
+                                                                                type: string
+                                                                        type: object
                                                                     consistentHash:
                                                                         allOf:
                                                                             - oneOf:
@@ -4749,6 +5097,12 @@ spec:
                                                                         minimum: 0
                                                                         nullable: true
                                                                         type: integer
+                                                                    failurePercentageThreshold:
+                                                                        description: The failure percentage to use when determining failure percentage-based outlier detection.
+                                                                        maximum: 100
+                                                                        minimum: 0
+                                                                        nullable: true
+                                                                        type: integer
                                                                     interval:
                                                                         description: Time interval between ejection sweep analysis.
                                                                         type: string
@@ -4785,6 +5139,9 @@ spec:
                                                             tls:
                                                                 description: TLS related settings for connections to the upstream service.
                                                                 properties:
+                                                                    caCertCredentialName:
+                                                                        description: The name of the secret or the configmap that holds CA certificates used to verify the server's certificate.
+                                                                        type: string
                                                                     caCertificates:
                                                                         description: 'OPTIONAL: The path to the file containing certificate authority certificates to use in verifying a presented server certificate.'
                                                                         type: string
@@ -4862,6 +5219,9 @@ spec:
                                                 tls:
                                                     description: TLS related settings for connections to the upstream service.
                                                     properties:
+                                                        caCertCredentialName:
+                                                            description: The name of the secret or the configmap that holds CA certificates used to verify the server's certificate.
+                                                            type: string
                                                         caCertificates:
                                                             description: 'OPTIONAL: The path to the file containing certificate authority certificates to use in verifying a presented server certificate.'
                                                             type: string
@@ -5042,11 +5402,38 @@ spec:
                                                         - simple
                                                     - required:
                                                         - consistentHash
+                                                    - required:
+                                                        - backendUtilization
                                             - required:
                                                 - simple
                                             - required:
                                                 - consistentHash
+                                            - required:
+                                                - backendUtilization
                                         properties:
+                                            backendUtilization:
+                                                description: Utilization-based load balancing that uses backend-reported ORCA metrics to weight endpoints by their current load.
+                                                properties:
+                                                    errorUtilizationPenaltyPercent:
+                                                        description: Additional penalty applied to endpoints that return errors, expressed as a percentage of the utilization.
+                                                        maximum: 4294967295
+                                                        minimum: 0
+                                                        type: integer
+                                                    metricNamesForComputingUtilization:
+                                                        description: Custom ORCA metric names used to compute utilization.
+                                                        items:
+                                                            type: string
+                                                        type: array
+                                                    weightExpirationPeriod:
+                                                        description: If an endpoint stops reporting utilization metrics for this long, its reported weight is discarded and it reverts to the default (equal) weight.
+                                                        type: string
+                                                    weightStabilizationPeriod:
+                                                        description: Duration after an endpoint first reports metrics before its weight is trusted.
+                                                        type: string
+                                                    weightUpdatePeriod:
+                                                        description: How often the load balancer recomputes endpoint weights from the latest reported utilization data.
+                                                        type: string
+                                                type: object
                                             consistentHash:
                                                 allOf:
                                                     - oneOf:
@@ -5284,6 +5671,12 @@ spec:
                                                 minimum: 0
                                                 nullable: true
                                                 type: integer
+                                            failurePercentageThreshold:
+                                                description: The failure percentage to use when determining failure percentage-based outlier detection.
+                                                maximum: 100
+                                                minimum: 0
+                                                nullable: true
+                                                type: integer
                                             interval:
                                                 description: Time interval between ejection sweep analysis.
                                                 type: string
@@ -5428,11 +5821,38 @@ spec:
                                                                     - simple
                                                                 - required:
                                                                     - consistentHash
+                                                                - required:
+                                                                    - backendUtilization
                                                         - required:
                                                             - simple
                                                         - required:
                                                             - consistentHash
+                                                        - required:
+                                                            - backendUtilization
                                                     properties:
+                                                        backendUtilization:
+                                                            description: Utilization-based load balancing that uses backend-reported ORCA metrics to weight endpoints by their current load.
+                                                            properties:
+                                                                errorUtilizationPenaltyPercent:
+                                                                    description: Additional penalty applied to endpoints that return errors, expressed as a percentage of the utilization.
+                                                                    maximum: 4294967295
+                                                                    minimum: 0
+                                                                    type: integer
+                                                                metricNamesForComputingUtilization:
+                                                                    description: Custom ORCA metric names used to compute utilization.
+                                                                    items:
+                                                                        type: string
+                                                                    type: array
+                                                                weightExpirationPeriod:
+                                                                    description: If an endpoint stops reporting utilization metrics for this long, its reported weight is discarded and it reverts to the default (equal) weight.
+                                                                    type: string
+                                                                weightStabilizationPeriod:
+                                                                    description: Duration after an endpoint first reports metrics before its weight is trusted.
+                                                                    type: string
+                                                                weightUpdatePeriod:
+                                                                    description: How often the load balancer recomputes endpoint weights from the latest reported utilization data.
+                                                                    type: string
+                                                            type: object
                                                         consistentHash:
                                                             allOf:
                                                                 - oneOf:
@@ -5670,6 +6090,12 @@ spec:
                                                             minimum: 0
                                                             nullable: true
                                                             type: integer
+                                                        failurePercentageThreshold:
+                                                            description: The failure percentage to use when determining failure percentage-based outlier detection.
+                                                            maximum: 100
+                                                            minimum: 0
+                                                            nullable: true
+                                                            type: integer
                                                         interval:
                                                             description: Time interval between ejection sweep analysis.
                                                             type: string
@@ -5706,6 +6132,9 @@ spec:
                                                 tls:
                                                     description: TLS related settings for connections to the upstream service.
                                                     properties:
+                                                        caCertCredentialName:
+                                                            description: The name of the secret or the configmap that holds CA certificates used to verify the server's certificate.
+                                                            type: string
                                                         caCertificates:
                                                             description: 'OPTIONAL: The path to the file containing certificate authority certificates to use in verifying a presented server certificate.'
                                                             type: string
@@ -5783,6 +6212,9 @@ spec:
                                     tls:
                                         description: TLS related settings for connections to the upstream service.
                                         properties:
+                                            caCertCredentialName:
+                                                description: The name of the secret or the configmap that holds CA certificates used to verify the server's certificate.
+                                                type: string
                                             caCertificates:
                                                 description: 'OPTIONAL: The path to the file containing certificate authority certificates to use in verifying a presented server certificate.'
                                                 type: string
