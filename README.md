@@ -14,11 +14,11 @@ one file for each Kubernetes object, so an upgrade shows as a diff in a pull req
 You need:
 
 - [CUE](https://cuelang.org/docs/introduction/installation/) v0.17.1 or later
-- `holos` from the commit below, since no release has `holos module check` yet. With
+- `holos` from the commit below, since no release has `holos module` yet. With
   [Go](https://go.dev/doc/install) 1.27 or later:
 
   ```shell
-  go install github.com/holos-run/holos/cmd/holos@c139012dd3be45326f99144c61f1490da15fc44e
+  go install github.com/holos-run/holos/cmd/holos@48482c91b45892c839355b764436949993fb22c7
   ```
 
   Such a build prints the version of the last release. When it is the right one,
@@ -32,7 +32,7 @@ Then, in a clone of this repository:
    export CUE_REGISTRY=packages.holos.run=quay.io/holos-run
    ```
 
-2. Get the package. It brings in the other eleven. To upgrade, give a newer version.
+2. Get the package. It brings in the other eleven.
 
    ```shell
    cue mod get packages.holos.run/foundation-shoal@v0.2.0
@@ -52,6 +52,24 @@ Then, in a clone of this repository:
    ```
 
 In an unchanged clone, `git status` shows no change after these steps.
+
+## Upgrade
+
+See which packages have a newer version, with the upstream version that each holds:
+
+```shell
+holos module outdated
+```
+
+Then do the four steps again with the newer version of `foundation-shoal`, whose
+packages were tested together. You can also raise one package alone, such as
+`packages.holos.run/coredns`. `outdated` says whether every meta-package supports
+that version, and `holos module check` fails when one does not. To see which ones ask
+for a package, and the versions that they support:
+
+```shell
+holos module why coredns
+```
 
 ## Customize
 
@@ -79,8 +97,9 @@ package holos
 _foundation: config: components: coredns: config: workloads: "Deployment/coredns": replicas: 2
 ```
 
-One line of `deploy/coredns/deployment-coredns.yaml` changes, and
-`deploy/holos.manifest.json`, the list that holos keeps of its files. The
+One line of `deploy/coredns/deployment-coredns.yaml` changes. So do
+`deploy/holos.manifest.json`, the list that holos keeps of its files, and its
+checksum, `deploy/holos.manifest.json.sha256`. The
 [`#Config`](https://github.com/holos-run/foundation/blob/main/packages/coredns/component.gen.cue)
 of a package lists its parameters.
 
