@@ -13,10 +13,10 @@ deps: {
 		v: "v0.2.0"
 	}
 	"packages.holos.run/coredns@v0": {
-		v: "v0.2.1"
+		v: "v0.3.0"
 	}
 	"packages.holos.run/foundation-shoal@v0": {
-		v: "v0.2.2"
+		v: "v0.2.3"
 	}
 	"packages.holos.run/gateway-api@v0": {
 		v: "v0.2.0"
@@ -31,10 +31,10 @@ deps: {
 		v: "v0.3.0"
 	}
 	"packages.holos.run/network-cilium@v0": {
-		v: "v0.2.2"
+		v: "v0.2.3"
 	}
 	"packages.holos.run/network-istio@v0": {
-		v: "v0.2.2"
+		v: "v0.2.3"
 	}
 	"packages.holos.run/ztunnel@v0": {
 		v: "v0.3.0"

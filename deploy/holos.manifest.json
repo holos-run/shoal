@@ -1,7 +1,7 @@
 {
   "apiVersion": "v1beta1",
   "kind": "Manifest",
-  "tree": "aea15949ec38deb2404d3f01b66caacd84154f477daa0d55933f2d43b2ea7e48",
+  "tree": "62313161e81f10749c92c711b8d3e53b6981c461a7ce91cb4394552ec0772894",
   "entries": [
     {
       "path": "cert-manager-crds/customresourcedefinition-certificaterequests.cert-manager.io.yaml",
@@ -638,7 +638,7 @@
     {
       "path": "coredns/clusterrole-coredns.yaml",
       "digest": {
-        "sha256": "daad4d658dba7d9e0b49e9a10b0a13ec94eb5b7bb8cb2614523a2f38b090754b"
+        "sha256": "551f5ac4f1d90a11fc02116e6f7718d83c8910762c2b9585c167bf8bb2fc97b1"
       },
       "component": "coredns",
       "task": "coredns:resource-clusterrole-coredns"
@@ -646,7 +646,7 @@
     {
       "path": "coredns/clusterrolebinding-coredns.yaml",
       "digest": {
-        "sha256": "15d76ef6e2962fe71cd54c85c8fcab3d3087ad1601bf583921bd15fd7fe07d51"
+        "sha256": "a68a92a71adbff449bb4ce5cf84d92664efb95c1684c820bd62829774087a0d1"
       },
       "component": "coredns",
       "task": "coredns:resource-clusterrolebinding-coredns"
@@ -654,7 +654,7 @@
     {
       "path": "coredns/configmap-coredns.yaml",
       "digest": {
-        "sha256": "529af7460fd6da4897030189dc997793876cba5f8e37c3c1d0e94802364aa149"
+        "sha256": "2fb818499f50041a44eafe92b74796e14b43325923385525413f54ff04f6296f"
       },
       "component": "coredns",
       "task": "coredns:resource-configmap-coredns"
@@ -662,7 +662,7 @@
     {
       "path": "coredns/deployment-coredns.yaml",
       "digest": {
-        "sha256": "207dcc6e959919268e20b25ba4d700329e4afc40f63e89f54d51eb15e2f8cf3d"
+        "sha256": "87e9654ddb29cd35d724a6231b7a30410ef8943002e39d894d785fa1aba85052"
       },
       "component": "coredns",
       "task": "coredns:resource-deployment-coredns"
@@ -670,10 +670,18 @@
     {
       "path": "coredns/service-kube-dns.yaml",
       "digest": {
-        "sha256": "c6e58995c64011d2bff853c57bae2abed418eb38ac76991ecdeb0e8ac31aeb6d"
+        "sha256": "be76ed6d81e7cf89d515a6daec99d35afb851070ea5e3d03d99f6d225b779020"
       },
       "component": "coredns",
       "task": "coredns:resource-service-kube-dns"
+    },
+    {
+      "path": "coredns/serviceaccount-coredns.yaml",
+      "digest": {
+        "sha256": "02a2bad3c7c0167c4f258a56ea213984f25b71ce7db08e31d3f23e584ca6eea7"
+      },
+      "component": "coredns",
+      "task": "coredns:resource-serviceaccount-coredns"
     },
     {
       "path": "gateway-api/customresourcedefinition-backendtlspolicies.gateway.networking.k8s.io.yaml",
