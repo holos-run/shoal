@@ -26,7 +26,8 @@ component's own configuration belongs in its package there, not here.
 
 ## Commits and pull requests
 
-`main` takes changes by pull request only, and each must pass `dco / dco`. Sign
-every commit with GPG and give it a DCO sign-off: `git commit -s -S`. Write the
-subject in the imperative, and say why in a wrapped body above the
-`Signed-off-by` trailer. Merge with a merge commit or a squash, which GitHub signs.
+`main` takes changes by pull request only, and each must pass `dco / dco` and
+`test`. Keep `test` under 10 minutes; its job stops after 9. Sign every commit with
+GPG and give it a DCO sign-off: `git commit -s -S`. Write the subject in the
+imperative, and say why in a wrapped body above the `Signed-off-by` trailer. Merge
+with a merge commit or a squash, which GitHub signs.
