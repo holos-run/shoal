@@ -71,6 +71,9 @@ for a package, and the versions that they support:
 holos module why coredns
 ```
 
+[Two upgrades, step by step](docs/upgrade-walkthrough.md) takes a new version of Istio and
+one of CoreDNS all the way, from the upstream chart to a running cluster.
+
 ## Customize
 
 A site never edits a package. It sets what it needs beside it, in CUE. All `.cue`
@@ -188,6 +191,7 @@ such as the render of a package that is not released yet.
 | `platform/`, `component/` | what `holos render platform` loads, the same for every site |
 | `deploy/` | what it renders. Never edit it by hand |
 | `test/` | the kind cluster, the script and its test pods |
+| `docs/` | the walkthrough of two upgrades |
 
 ## License
 
