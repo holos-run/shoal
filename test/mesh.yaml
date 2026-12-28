@@ -1,0 +1,65 @@
+# A client in the mesh on the worker node, and a server in the mesh on the control
+# plane node, so that their traffic crosses the nodes.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: test-mesh
+  labels:
+    istio.io/dataplane-mode: ambient
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+  namespace: test-mesh
+spec:
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: client
+      image: registry.k8s.io/e2e-test-images/agnhost:2.53@sha256:99c6b4bb4a1e1df3f0b3752168c89358794d02258ebebc26bf21c29399011a85
+      args: [pause]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: server
+  namespace: test-mesh
+  labels:
+    app: server
+spec:
+  terminationGracePeriodSeconds: 0
+  nodeSelector:
+    node-role.kubernetes.io/control-plane: ""
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  containers:
+    - name: server
+      image: registry.k8s.io/e2e-test-images/agnhost:2.53@sha256:99c6b4bb4a1e1df3f0b3752168c89358794d02258ebebc26bf21c29399011a85
+      # It serves its own files, on port 80.
+      command: [sh, -c, "head -c 209715200 /dev/urandom > /data/large && exec /agnhost test-webserver"]
+      readinessProbe:
+        httpGet:
+          path: /data/large
+          port: 80
+          httpHeaders:
+            - name: Range
+              value: bytes=0-0
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: server
+  namespace: test-mesh
+spec:
+  selector:
+    app: server
+  ports:
+    - port: 80

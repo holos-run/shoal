@@ -1,0 +1,31 @@
+# Checks the signatures of the packages, renders the platform and tests it on a
+# kind cluster, with the same script that a person runs.
+name: test
+"on":
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CUE_REGISTRY: packages.holos.run=quay.io/holos-run
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.1"
+          cache: false
+      # No release of holos has "holos module check" yet, so this is a commit of its
+      # main branch.
+      - run: go install github.com/holos-run/holos/cmd/holos@c139012dd3be45326f99144c61f1490da15fc44e
+      - run: go install sigs.k8s.io/kind@v0.33.0
+      - run: holos module check
+      - run: git add --intent-to-add cue.mod/holos.sum && git diff --exit-code cue.mod/holos.sum
+      - run: holos render platform
+      - run: test/cluster.sh

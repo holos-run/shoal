@@ -1,0 +1,9 @@
+# From here on, the server takes only mTLS.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: strict
+  namespace: test-mesh
+spec:
+  mtls:
+    mode: STRICT
