@@ -56,11 +56,12 @@ dns_answers() {
 }
 
 rolled_out() {
-	local kind namespace name
+	local workloads kind namespace name
+	workloads=$(kubectl get deployments,daemonsets --all-namespaces --no-headers \
+		--output custom-columns=:kind,:metadata.namespace,:metadata.name) || return
 	while read -r kind namespace name; do
 		kubectl rollout status --timeout=1s --namespace "$namespace" "$kind/$name" || return
-	done < <(kubectl get deployments,daemonsets --all-namespaces --no-headers \
-		--output custom-columns=:kind,:metadata.namespace,:metadata.name)
+	done <<<"$workloads"
 }
 
 # refused succeeds when the server closes the connection, which is curl's error 52 or
@@ -76,7 +77,8 @@ manifests=("$deploy"/*/*.yaml)
 ((${#manifests[@]})) || fail "$deploy has no <component>/<file>.yaml"
 
 cluster=$(sed -n 's/^name: //p' "$here/kind.yaml")
-if grep -qx "$cluster" <<<"$(kind get clusters 2>/dev/null)"; then
+clusters=$(kind get clusters)
+if grep -qx "$cluster" <<<"$clusters"; then
 	fail "the kind cluster $cluster exists already; to remove it: kind delete cluster --name $cluster"
 fi
 
@@ -85,20 +87,24 @@ export KUBECONFIG=$tmp/kubeconfig # leaves the user's own file alone
 
 finish() {
 	local code=$?
+	trap '' INT
 	if ((code)) && [[ -s $KUBECONFIG ]]; then
 		kubectl get nodes,pods --all-namespaces --output wide || true
 		kubectl get events --all-namespaces --field-selector type=Warning --sort-by .lastTimestamp | tail -n 30 || true
 	fi >&2
 	if [[ $keep ]]; then
 		step "kept the cluster; to use it: kind export kubeconfig --name $cluster"
-	else
-		kind delete cluster --quiet --name "$cluster" || true
+	elif ! kind delete cluster --name "$cluster"; then
+		step "FAIL: the cluster $cluster is not removed" >&2
+		code=1
 	fi
 	rm -rf "$tmp"
+	exit "$code"
 }
 trap finish EXIT
+trap 'exit 130' INT
 
-kind create cluster --quiet --config "$here/kind.yaml"
+kind create cluster --name "$cluster" --config "$here/kind.yaml"
 api=$(kubectl get service kubernetes --output jsonpath='{.spec.clusterIP}')
 step "made the cluster"
 
@@ -112,7 +118,7 @@ kubectl wait --for=condition=Ready nodes --all --timeout=5m >/dev/null ||
 	fail "a node is not Ready"
 step "both nodes are Ready"
 
-kubectl apply --filename "$here/outside.yaml" >/dev/null
+retry 60 kubectl apply --filename "$here/outside.yaml" || fail "outside.yaml does not apply"
 kubectl wait --for=condition=Ready pod/client --namespace test-outside --timeout=3m >/dev/null ||
 	fail "a pod does not start"
 retry 120 dns_answers || fail "CoreDNS does not answer"
@@ -122,14 +128,14 @@ retry 600 rolled_out || fail "a component is not ready"
 step "every component is ready"
 
 server=http://server.test-mesh/data/
-kubectl apply --filename "$here/mesh.yaml" >/dev/null
+retry 60 kubectl apply --filename "$here/mesh.yaml" || fail "mesh.yaml does not apply"
 kubectl wait --for=condition=Ready pods --all --namespace test-mesh --timeout=3m >/dev/null ||
 	fail "a pod in the mesh does not start"
 # The outside client gets an answer first, so that only the policy can explain the
 # refusal.
 retry 60 from test-outside curl --fail --silent --show-error --max-time 5 "$server" ||
 	fail "the server does not answer a client outside the mesh"
-kubectl apply --filename "$here/strict.yaml" >/dev/null
+retry 60 kubectl apply --filename "$here/strict.yaml" || fail "strict.yaml does not apply"
 retry 60 refused || fail "the server does not refuse a client outside the mesh"
 step "a client outside the mesh is refused"
 retry 60 from test-mesh curl --fail --silent --show-error --max-time 5 "$server" ||

@@ -26,6 +26,6 @@ jobs:
       - run: go install github.com/holos-run/holos/cmd/holos@c139012dd3be45326f99144c61f1490da15fc44e
       - run: go install sigs.k8s.io/kind@v0.33.0
       - run: holos module check
-      - run: git diff --exit-code cue.mod/holos.sum
+      - run: git add --intent-to-add cue.mod/holos.sum && git diff --exit-code cue.mod/holos.sum
       - run: holos render platform
       - run: test/cluster.sh
