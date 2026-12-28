@@ -31,7 +31,7 @@ jobs:
           version: v0.17.1
       # No release of holos has "holos module check" yet, so this is a commit of its
       # main branch. The README names the same one.
-      - run: go install github.com/holos-run/holos/cmd/holos@c139012dd3be45326f99144c61f1490da15fc44e
+      - run: go install github.com/holos-run/holos/cmd/holos@48482c91b45892c839355b764436949993fb22c7
       - run: cue mod tidy --check
       # The tags of a component have no value here, so -c=false.
       - run: cue vet -c=false ./...
