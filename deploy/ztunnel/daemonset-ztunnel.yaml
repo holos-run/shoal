@@ -8,8 +8,8 @@ metadata:
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: ztunnel
         app.kubernetes.io/part-of: istio
-        app.kubernetes.io/version: 1.30.10
-        helm.sh/chart: ztunnel-1.30.10
+        app.kubernetes.io/version: 1.31.6
+        helm.sh/chart: ztunnel-1.31.6
     name: ztunnel
     namespace: istio-system
 spec:
@@ -28,8 +28,8 @@ spec:
                 app.kubernetes.io/managed-by: Helm
                 app.kubernetes.io/name: ztunnel
                 app.kubernetes.io/part-of: istio
-                app.kubernetes.io/version: 1.30.10
-                helm.sh/chart: ztunnel-1.30.10
+                app.kubernetes.io/version: 1.31.6
+                helm.sh/chart: ztunnel-1.31.6
                 istio.io/dataplane-mode: none
                 sidecar.istio.io/inject: "false"
         spec:
@@ -79,7 +79,12 @@ spec:
                         resourceFieldRef:
                             divisor: "1"
                             resource: limits.cpu
-                  image: docker.io/istio/ztunnel:1.30.10-distroless@sha256:8af931403cbbd650d8da34cea182c787ac9645a1a74ec83d36eb85b415174900
+                    - name: ZTUNNEL_RESOURCE_CPU_REQUEST
+                      valueFrom:
+                        resourceFieldRef:
+                            divisor: "1"
+                            resource: requests.cpu
+                  image: docker.io/istio/ztunnel:1.31.6-distroless@sha256:ef6968bc7526e67ad4b17d03cd1db10ad8bd93ed60234b5b6187ae42033f9154
                   name: istio-proxy
                   ports:
                     - containerPort: 15020
