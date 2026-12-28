@@ -1,5 +1,10 @@
 # Checks the signatures of the packages, renders the platform and tests it on a
 # kind cluster, with the same script that a person runs.
+#
+# A ruleset on main requires the check by the name "test", so do not rename the job or
+# give it a "name". Do not add path or branch filters to "pull_request", or a job-level
+# "if": a required check that does not report blocks the pull request, and a skipped
+# job reports success.
 name: test
 "on":
   pull_request:
@@ -10,7 +15,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 9 # a check stays under 10 minutes
     env:
       CUE_REGISTRY: packages.holos.run=quay.io/holos-run
     steps:
@@ -28,4 +33,7 @@ jobs:
       - run: holos module check
       - run: git add --intent-to-add cue.mod/holos.sum && git diff --exit-code cue.mod/holos.sum
       - run: holos render platform
-      - run: test/cluster.sh
+      # A run takes about 3 minutes, and a wait in the script that fails ends before this
+      # limit. INT makes the script print its diagnostics and remove the cluster, before
+      # the job's own limit ends it.
+      - run: timeout --verbose --signal=INT 330 test/cluster.sh

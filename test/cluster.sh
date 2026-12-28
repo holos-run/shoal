@@ -110,11 +110,11 @@ step "made the cluster"
 
 # Nothing orders the installation, so an object can come before its CRD, its
 # namespace or its webhook. Apply everything until there is no error.
-retry 600 kubectl apply --server-side "${manifests[@]/#/--filename=}" ||
+retry 180 kubectl apply --server-side "${manifests[@]/#/--filename=}" ||
 	fail "the platform does not apply"
 step "applied the platform"
 
-kubectl wait --for=condition=Ready nodes --all --timeout=5m >/dev/null ||
+kubectl wait --for=condition=Ready nodes --all --timeout=2m >/dev/null ||
 	fail "a node is not Ready"
 step "both nodes are Ready"
 
@@ -124,12 +124,12 @@ kubectl wait --for=condition=Ready pod/client --namespace test-outside --timeout
 retry 120 dns_answers || fail "CoreDNS does not answer"
 step "CoreDNS answers"
 
-retry 600 rolled_out || fail "a component is not ready"
+retry 180 rolled_out || fail "a component is not ready"
 step "every component is ready"
 
 server=http://server.test-mesh/data/
 retry 60 kubectl apply --filename "$here/mesh.yaml" || fail "mesh.yaml does not apply"
-kubectl wait --for=condition=Ready pods --all --namespace test-mesh --timeout=3m >/dev/null ||
+kubectl wait --for=condition=Ready pods --all --namespace test-mesh --timeout=2m >/dev/null ||
 	fail "a pod in the mesh does not start"
 # The outside client gets an answer first, so that only the policy can explain the
 # refusal.
