@@ -173,7 +173,10 @@ Now review it:
 
 - The description has one part for each package. Each says how many objects it has, and that
   they are the same as upstream: 18, 16, 9 and 2.
-- 31 files change. In every `package.yaml` only `version` and `sha256` do.
+- 34 files change. In every `package.yaml` only `version` and `sha256` do.
+- `images.gen.yaml` of `istiod`, `istio-cni` and `ztunnel` has the new images. The conversion
+  asked the registry for the digest of each, and wrote it there and into the objects, so you
+  look up no digest by hand. The tags end in `1.31.6-distroless`.
 - Most of the rest is version labels, the images, and new fields in Istio's CRDs.
 
 When both checks are green, merge it:
@@ -185,8 +188,8 @@ gh pr merge convert/istio-base-istiod-istio-cni-ztunnel-1.31.6 --merge --delete-
 ### 1.3 Release the four packages
 
 A release is a tag, `<package>/vX.Y.Z`. The version is the package's own and not Istio's.
-The four are at v0.2.0, and a new minor version of upstream gets a new minor version here,
-so this is v0.3.0.
+`istio-base` is at v0.2.0 and the other three are at v0.2.1. A new minor version of
+upstream gets a new minor version here, so this is v0.3.0 for all four.
 
 > [!WARNING]
 > A tag starts a real release, and nobody can move or delete it. Look at the last commit
@@ -224,9 +227,9 @@ holos module outdated
 ```text
 COMPONENT                         VERSION  UPSTREAM  NEWER   UPSTREAM  RANGE
 packages.holos.run/istio-base@v0  v0.2.0   1.30.10   v0.3.0  1.31.6    outside packages.holos.run/network-istio@v0
-packages.holos.run/istio-cni@v0   v0.2.0   1.30.10   v0.3.0  1.31.6    outside packages.holos.run/network-istio@v0
-packages.holos.run/istiod@v0      v0.2.0   1.30.10   v0.3.0  1.31.6    outside packages.holos.run/network-istio@v0
-packages.holos.run/ztunnel@v0     v0.2.0   1.30.10   v0.3.0  1.31.6    outside packages.holos.run/network-istio@v0
+packages.holos.run/istio-cni@v0   v0.2.1   1.30.10   v0.3.0  1.31.6    outside packages.holos.run/network-istio@v0
+packages.holos.run/istiod@v0      v0.2.1   1.30.10   v0.3.0  1.31.6    outside packages.holos.run/network-istio@v0
+packages.holos.run/ztunnel@v0     v0.2.1   1.30.10   v0.3.0  1.31.6    outside packages.holos.run/network-istio@v0
 ```
 
 `outside` means that `network-istio` does not say yet that it supports Istio 1.31. You
@@ -338,8 +341,8 @@ When both pass, merge:
 gh pr merge --merge --delete-branch
 ```
 
-Release both meta-packages. Both are at v0.2.0, and `foundation-shoal` accepts them before
-v0.3.0, so these are v0.2.1. Look at the last commit again before you tag it:
+Release both meta-packages. Both are at v0.2.1, and `foundation-shoal` accepts them before
+v0.3.0, so these are v0.2.2. Look at the last commit again before you tag it:
 
 ```shell
 cd ~/shoal-upgrade/foundation
@@ -349,7 +352,7 @@ git log --oneline -1
 ```
 
 ```shell
-for p in network-cilium network-istio; do git tag -s $p/v0.2.1 -m "$p v0.2.1" origin/main && git push origin $p/v0.2.1; done
+for p in network-cilium network-istio; do git tag -s $p/v0.2.2 -m "$p v0.2.2" origin/main && git push origin $p/v0.2.2; done
 ```
 
 Repeat this until both tags are there, each with a green `✓`:
@@ -402,7 +405,7 @@ gh pr checks --watch
 gh pr merge --merge --delete-branch
 ```
 
-Look at the last commit, then release it as v0.2.1:
+Look at the last commit, then release it as v0.2.2:
 
 ```shell
 git switch main
@@ -411,7 +414,7 @@ git log --oneline -1
 ```
 
 ```shell
-git tag -s foundation-shoal/v0.2.1 -m "foundation-shoal v0.2.1" origin/main && git push origin foundation-shoal/v0.2.1
+git tag -s foundation-shoal/v0.2.2 -m "foundation-shoal v0.2.2" origin/main && git push origin foundation-shoal/v0.2.2
 ```
 
 Repeat this until your tag is there with a green `✓`:
@@ -442,14 +445,14 @@ kind export kubeconfig --name shoal
 kubectl get deployments,daemonsets -n istio-system -o wide
 ```
 
-The column `IMAGES` ends in `1.30.10-distroless` in all three rows.
+The column `IMAGES` has `1.30.10-distroless@sha256:` and a digest in all three rows.
 
 Now raise the version. One command brings in everything that you released:
 
 ```shell
 cd ~/shoal-upgrade/shoal
 git switch -c istio-1.31
-cue mod get packages.holos.run/foundation-shoal@v0.2.1
+cue mod get packages.holos.run/foundation-shoal@v0.2.2
 git diff --stat
 ```
 
@@ -472,7 +475,7 @@ Render, and look at what changes in the cluster:
 
 ```shell
 holos render platform
-perl -pi -e 's/foundation-shoal\@v0\.2\.0/foundation-shoal\@v0.2.1/' README.md
+perl -pi -e 's/foundation-shoal\@v0\.2\.1/foundation-shoal\@v0.2.2/' README.md
 git add -A
 git diff --cached --stat
 ```
@@ -572,7 +575,7 @@ kubectl get deployments,daemonsets -n istio-system -o wide
 kubectl get pods -A
 ```
 
-The three images end in `1.31.6-distroless`, and every pod is `Running` and ready.
+The three images have `1.31.6-distroless@sha256:` and a digest, and every pod is `Running` and ready.
 
 The pods of the cluster test are still there, so you can repeat its checks. A client in the
 mesh gets an answer over mTLS. This prints `200`:
@@ -649,14 +652,15 @@ gh pr view convert/coredns-1.50.10 --web
 
 Press **Approve workflows to run**, and review. The package has six objects. One is new: the
 chart now gives CoreDNS a `ServiceAccount` of its own, where it used the one named
-`default` before. When both checks are green, merge:
+`default` before. The image stays the same, digest included, since both charts run CoreDNS
+1.14.7. When both checks are green, merge:
 
 ```shell
 gh pr merge convert/coredns-1.50.10 --merge --delete-branch
 ```
 
 Look at the last commit, which must be this merge, and release the package. `coredns` is
-at v0.2.0, so this is v0.3.0:
+at v0.2.1, so this is v0.3.0:
 
 ```shell
 cd ~/shoal-upgrade/foundation
@@ -722,7 +726,7 @@ gh pr checks --watch
 gh pr merge --merge --delete-branch
 ```
 
-Look at the last commit, and release `network-istio` v0.2.2:
+Look at the last commit, and release `network-istio` v0.2.3:
 
 ```shell
 git switch main
@@ -731,7 +735,7 @@ git log --oneline -1
 ```
 
 ```shell
-git tag -s network-istio/v0.2.2 -m "network-istio v0.2.2" origin/main && git push origin network-istio/v0.2.2
+git tag -s network-istio/v0.2.3 -m "network-istio v0.2.3" origin/main && git push origin network-istio/v0.2.3
 ```
 
 ```shell
@@ -747,7 +751,7 @@ site in a hurry might:
 cd ~/shoal-upgrade/shoal
 git switch main
 git pull
-cue mod get packages.holos.run/network-istio@v0.2.2
+cue mod get packages.holos.run/network-istio@v0.2.3
 git diff --stat
 ```
 
@@ -761,7 +765,7 @@ All twelve signatures are good. The check fails all the same, and names `network
 
 ```text
 warning: packages.holos.run/coredns@v0.3.0: packages.holos.run/foundation-shoal@v0 did not test this version
-warning: packages.holos.run/network-istio@v0.2.2: packages.holos.run/foundation-shoal@v0 did not test this version
+warning: packages.holos.run/network-istio@v0.2.3: packages.holos.run/foundation-shoal@v0 did not test this version
 problem: packages.holos.run/coredns@v0.3.0: packages.holos.run/network-cilium@v0 supports the upstream versions from 1.48.0 to before 1.49.0, and this one has "1.50.10"
 error at internal/cli/module.go:95: the module check failed: problems: 1
 ```
@@ -775,9 +779,9 @@ holos module why coredns
 ```text
 packages.holos.run/coredns@v0.3.0
 ASKED BY                                    MINIMUM  TESTED  RANGE
-packages.holos.run/foundation-shoal@v0.2.1  v0.2.0   v0.2.0  -
-packages.holos.run/network-cilium@v0.2.1    v0.2.0   v0.2.0  upstream from 1.48.0 to before 1.49.0
-packages.holos.run/network-istio@v0.2.2     v0.3.0   v0.3.0  upstream from 1.48.0 to before 2.0.0
+packages.holos.run/foundation-shoal@v0.2.2  v0.2.1   v0.2.1  -
+packages.holos.run/network-cilium@v0.2.2    v0.2.1   v0.2.1  upstream from 1.48.0 to before 1.49.0
+packages.holos.run/network-istio@v0.2.3     v0.3.0   v0.3.0  upstream from 1.48.0 to before 2.0.0
 ```
 
 CUE picked v0.3.0, the highest version that a package asks for. `network-cilium` never said
@@ -790,7 +794,7 @@ holos render platform
 ```
 
 ```text
-packages.holos.run/network-istio@v0.2.2 is not in cue.mod/holos.sum: run holos module check
+packages.holos.run/network-istio@v0.2.3 is not in cue.mod/holos.sum: run holos module check
 ```
 
 Undo the change. The next step tests with this directory as it is.
@@ -849,7 +853,7 @@ gh pr checks --watch
 gh pr merge --merge --delete-branch
 ```
 
-Look at the last commit, and release `network-cilium` v0.2.2:
+Look at the last commit, and release `network-cilium` v0.2.3:
 
 ```shell
 git switch main
@@ -858,7 +862,7 @@ git log --oneline -1
 ```
 
 ```shell
-git tag -s network-cilium/v0.2.2 -m "network-cilium v0.2.2" origin/main && git push origin network-cilium/v0.2.2
+git tag -s network-cilium/v0.2.3 -m "network-cilium v0.2.3" origin/main && git push origin network-cilium/v0.2.3
 ```
 
 ```shell
@@ -903,7 +907,7 @@ gh pr checks --watch
 gh pr merge --merge --delete-branch
 ```
 
-Look at the last commit, and release `foundation-shoal` v0.2.2:
+Look at the last commit, and release `foundation-shoal` v0.2.3:
 
 ```shell
 git switch main
@@ -912,7 +916,7 @@ git log --oneline -1
 ```
 
 ```shell
-git tag -s foundation-shoal/v0.2.2 -m "foundation-shoal v0.2.2" origin/main && git push origin foundation-shoal/v0.2.2
+git tag -s foundation-shoal/v0.2.3 -m "foundation-shoal v0.2.3" origin/main && git push origin foundation-shoal/v0.2.3
 ```
 
 ```shell
@@ -941,7 +945,7 @@ Raise the version. This time the check passes:
 ```shell
 cd ~/shoal-upgrade/shoal
 git switch -c coredns-1.50
-cue mod get packages.holos.run/foundation-shoal@v0.2.2
+cue mod get packages.holos.run/foundation-shoal@v0.2.3
 holos module check
 ```
 
@@ -954,16 +958,16 @@ holos module why coredns
 ```text
 packages.holos.run/coredns@v0.3.0
 ASKED BY                                    MINIMUM  TESTED  RANGE
-packages.holos.run/foundation-shoal@v0.2.2  v0.3.0   v0.3.0  -
-packages.holos.run/network-cilium@v0.2.2    v0.3.0   v0.3.0  upstream from 1.48.0 to before 1.51.0
-packages.holos.run/network-istio@v0.2.2     v0.3.0   v0.3.0  upstream from 1.48.0 to before 2.0.0
+packages.holos.run/foundation-shoal@v0.2.3  v0.3.0   v0.3.0  -
+packages.holos.run/network-cilium@v0.2.3    v0.3.0   v0.3.0  upstream from 1.48.0 to before 1.51.0
+packages.holos.run/network-istio@v0.2.3     v0.3.0   v0.3.0  upstream from 1.48.0 to before 2.0.0
 ```
 
 Render, and look at the change:
 
 ```shell
 holos render platform
-perl -pi -e 's/foundation-shoal\@v0\.2\.1/foundation-shoal\@v0.2.2/' README.md
+perl -pi -e 's/foundation-shoal\@v0\.2\.2/foundation-shoal\@v0.2.3/' README.md
 git add -A
 git diff --cached --stat
 ```
@@ -1038,6 +1042,7 @@ Shoal needs nothing of `~/shoal-upgrade` any more, so you can remove that direct
 | The checks of a conversion pull request don't start | GitHub holds them | Press **Approve workflows to run** on the pull request. |
 | `convert` fails with `make the branch ..., which must not exist` | An earlier run made it | Close the earlier pull request, delete its branch on GitHub, and start the job again. |
 | `convert` fails with `has SHA-256 ..., want ...` | The digest is wrong, or upstream changed the file | Compare with step 1.1 or 2.1. If the file changed under the same version, stop and find out why. |
+| `convert` fails with `ask for the digest of the image ...` | The registry did not answer, or does not have the image yet | Start the job again after some minutes. |
 | `convert` refuses the new version for another reason | The chart changed in a way that the package can't follow | The message says what. [Convert an upstream chart](https://github.com/holos-run/foundation#convert-an-upstream-chart-or-manifest) describes `package.yaml`. |
 | `kind cluster shoal exists already` | A cluster is left over | `kind delete cluster --name shoal`, and run the step again. |
 | `holos module update` fails | The render or the cluster test failed | It wrote nothing and removed its cluster. The output has the pods and the events. Run it again if the cause was the network. Otherwise the new version does not work with the others, so don't raise it. |
@@ -1062,7 +1067,7 @@ gh run rerun $(gh run list -w release.yml --status failure -L 1 --json databaseI
 ```
 
 If the content was wrong, fix it in a pull request and release it with the **next**
-version, such as v0.2.2 in the place of v0.2.1. A tag can't be moved or deleted, so the
+version, such as v0.2.3 in the place of v0.2.2. A tag can't be moved or deleted, so the
 failed version stays unused. The later commands of this page then need the higher number.
 
 ## How to go back

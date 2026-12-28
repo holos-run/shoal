@@ -96,7 +96,7 @@ spec:
                             resource: limits.cpu
                     - name: PLATFORM
                       value: ""
-                  image: docker.io/istio/pilot:1.30.10-distroless
+                  image: docker.io/istio/pilot:1.30.10-distroless@sha256:1e7f12a3dd039f0a479ab2fa4dbf5594d7a9a64bfc5c825aafd5be11f835cd2a
                   name: discovery
                   ports:
                     - containerPort: 8080
