@@ -27,7 +27,8 @@ component's own configuration belongs in its package there, not here.
   and `test/cluster.sh`.** Commit `cue.mod/` and `deploy/` with the change that made
   them. The check `test` fails when either is not what the tools write.
 - **Try each command and example of the README that you change**, from a clean clone.
-  The commit of `holos` is in the README and in the workflow `test`. Keep them the same.
+  The version of `holos` is in the README, in `docs/upgrade-walkthrough.md` and in the
+  workflow `test`. Keep them the same.
 
 ## Commits and pull requests
 
