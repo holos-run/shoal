@@ -1,0 +1,24 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+    annotations:
+        argocd.argoproj.io/sync-wave: "-20"
+    labels:
+        app: cert-manager
+        app.kubernetes.io/component: controller
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/managed-by: Holos
+        app.kubernetes.io/name: cert-manager
+        app.kubernetes.io/version: v1.20.5
+        helm.sh/chart: cert-manager-v1.20.5
+        rbac.authorization.k8s.io/aggregate-to-cluster-reader: "true"
+    name: cert-manager-cluster-view
+rules:
+    - apiGroups:
+        - cert-manager.io
+      resources:
+        - clusterissuers
+      verbs:
+        - get
+        - list
+        - watch

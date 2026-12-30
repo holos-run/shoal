@@ -1,1151 +1,1151 @@
 {
   "apiVersion": "v1beta1",
   "kind": "Manifest",
-  "tree": "5da574acbd7b37405780fa1e978920cdd7bb3da687a0c873ed46381ad0883ca5",
+  "tree": "af8e0ba1ac3522d197b8cffb99b259d0564f04151b7f6b04fd342198647d59ad",
   "entries": [
     {
-      "path": "cert-manager-crds/customresourcedefinition-certificaterequests.cert-manager.io.yaml",
+      "path": "cert-manager-crds/apiextensions.k8s.io_v1_CustomResourceDefinition_certificaterequests.cert-manager.io.yaml",
       "digest": {
-        "sha256": "c2d0854adf8204fb9eb26b0dbe660b91f8eb5e6b6ecdaf28c81c991547152fd1"
+        "sha256": "ed8e1bba2badd25d1cda3c630d4adda28d0eedf4a2f37dbed5a37c6cc957bc2a"
       },
       "component": "cert-manager-crds",
-      "task": "cert-manager-crds:resource-customresourcedefinition-certificaterequests-cert-manager-io"
+      "task": "cert-manager-crds:resource-apiextensions-k8s-io-v1-customresourcedefinition-certificaterequests-cert-manager-io-7c8b6fa9"
     },
     {
-      "path": "cert-manager-crds/customresourcedefinition-certificates.cert-manager.io.yaml",
+      "path": "cert-manager-crds/apiextensions.k8s.io_v1_CustomResourceDefinition_certificates.cert-manager.io.yaml",
       "digest": {
-        "sha256": "dd67202f491732ca992a7a559941a78dea6db1bfdba49d637a795fd246695933"
+        "sha256": "5976fd720d69301750159f238e64f366eec2ceaced7de5b65ff94b7d496f8f3f"
       },
       "component": "cert-manager-crds",
-      "task": "cert-manager-crds:resource-customresourcedefinition-certificates-cert-manager-io"
+      "task": "cert-manager-crds:resource-apiextensions-k8s-io-v1-customresourcedefinition-certificates-cert-manager-io-616aeb35"
     },
     {
-      "path": "cert-manager-crds/customresourcedefinition-challenges.acme.cert-manager.io.yaml",
+      "path": "cert-manager-crds/apiextensions.k8s.io_v1_CustomResourceDefinition_challenges.acme.cert-manager.io.yaml",
       "digest": {
-        "sha256": "01d8912328d5e68c2a67891946afac71a97873f66c62d25b77e50a82a60b8d9d"
+        "sha256": "bc0a41e2ad89932d8099fdfa5c4f4cb0ec2caf7829561d10673580aa2435bfa4"
       },
       "component": "cert-manager-crds",
-      "task": "cert-manager-crds:resource-customresourcedefinition-challenges-acme-cert-manager-io"
+      "task": "cert-manager-crds:resource-apiextensions-k8s-io-v1-customresourcedefinition-challenges-acme-cert-manager-io-c9cde6e2"
     },
     {
-      "path": "cert-manager-crds/customresourcedefinition-clusterissuers.cert-manager.io.yaml",
+      "path": "cert-manager-crds/apiextensions.k8s.io_v1_CustomResourceDefinition_clusterissuers.cert-manager.io.yaml",
       "digest": {
-        "sha256": "64414d22691f1cadaac30259b58bf96d889c82598059fabe0451477edc971b7b"
+        "sha256": "d64129bd1497cad05ebfddd3e8bcf80d37dbe22105fca3794ae44e8f2e3e4868"
       },
       "component": "cert-manager-crds",
-      "task": "cert-manager-crds:resource-customresourcedefinition-clusterissuers-cert-manager-io"
+      "task": "cert-manager-crds:resource-apiextensions-k8s-io-v1-customresourcedefinition-clusterissuers-cert-manager-io-0e29bb7f"
     },
     {
-      "path": "cert-manager-crds/customresourcedefinition-issuers.cert-manager.io.yaml",
+      "path": "cert-manager-crds/apiextensions.k8s.io_v1_CustomResourceDefinition_issuers.cert-manager.io.yaml",
       "digest": {
-        "sha256": "5ef958f91b6892bf7729a3fda84add52bddfc34f67eab6561c97c09c65139e45"
+        "sha256": "b7ee93898b29c37011c8845b210c9a73d7b009b18ca181abcffcd50fa3589ea8"
       },
       "component": "cert-manager-crds",
-      "task": "cert-manager-crds:resource-customresourcedefinition-issuers-cert-manager-io"
+      "task": "cert-manager-crds:resource-apiextensions-k8s-io-v1-customresourcedefinition-issuers-cert-manager-io-c2571182"
     },
     {
-      "path": "cert-manager-crds/customresourcedefinition-orders.acme.cert-manager.io.yaml",
+      "path": "cert-manager-crds/apiextensions.k8s.io_v1_CustomResourceDefinition_orders.acme.cert-manager.io.yaml",
       "digest": {
-        "sha256": "afca6492d9c826446e06116d4492d1523e8aa6bd527d8662d16bfbba46475374"
+        "sha256": "63fb5b0bd266ad996af6f910e6a43f9332af9cfd4a0ab9b4cb138a0905c74fc4"
       },
       "component": "cert-manager-crds",
-      "task": "cert-manager-crds:resource-customresourcedefinition-orders-acme-cert-manager-io"
+      "task": "cert-manager-crds:resource-apiextensions-k8s-io-v1-customresourcedefinition-orders-acme-cert-manager-io-2e793be6"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-cainjector.yaml",
+      "path": "cert-manager/admissionregistration.k8s.io_v1_MutatingWebhookConfiguration_cert-manager-webhook.yaml",
       "digest": {
-        "sha256": "8a2c79eb4765b5b46d3ec7bb4891ad5cda5405e15b724ecba9b34ffbf2fce25d"
+        "sha256": "9b8eca2b16501f9f02fb13de8ab0c36c03a1cca97a00ce5bc95ec3a53582e7ed"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-cainjector"
+      "task": "cert-manager:resource-admissionregistration-k8s-io-v1-mutatingwebhookconfiguration-cert-manager-webhook-529feedd"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-cluster-view.yaml",
+      "path": "cert-manager/admissionregistration.k8s.io_v1_ValidatingWebhookConfiguration_cert-manager-webhook.yaml",
       "digest": {
-        "sha256": "88df53c12b6555e9c5c175c13a3544bb44c8c9247acdbcbd5754ea98ef66d2a8"
+        "sha256": "f8d5a5ea7b46dae0555fd331df9c1eb2d49c18f8948242ae2272ae5c8d42894d"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-cluster-view"
+      "task": "cert-manager:resource-admissionregistration-k8s-io-v1-validatingwebhookconfiguration-cert-manager-webhook-3625a2f4"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-controller-approve:cert-manager-io.yaml",
+      "path": "cert-manager/apps_v1_Deployment_cert-manager_cert-manager-cainjector.yaml",
       "digest": {
-        "sha256": "32cff3d3e680e3720b847ae0cb7d8d2a0b1a53e2bbe25e1c0f0f09b7868f012f"
+        "sha256": "23e701b6961d689a76a69525b63d9f34ca2c260bc8e20072858c4ca09b778019"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-controller-approve-cert-manager-io"
+      "task": "cert-manager:resource-apps-v1-deployment-cert-manager-cert-manager-cainjector-2f4a2883"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-controller-certificates.yaml",
+      "path": "cert-manager/apps_v1_Deployment_cert-manager_cert-manager-webhook.yaml",
       "digest": {
-        "sha256": "87b4c668a13fb10cc43df1def499eeb75b482178d591843f7ce52b688dcb7204"
+        "sha256": "e97375d7a93d7369ed789ab9220c67a6857fe0882dc53d1e4f60dd61f6cf1d0a"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-controller-certificates"
+      "task": "cert-manager:resource-apps-v1-deployment-cert-manager-cert-manager-webhook-e3eabbbc"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-controller-certificatesigningrequests.yaml",
+      "path": "cert-manager/apps_v1_Deployment_cert-manager_cert-manager.yaml",
       "digest": {
-        "sha256": "624912f0c98791057a8afb759135304b3d9a804cc02d341507fb760947fdb3cd"
+        "sha256": "9a3f373460251c9907237aa8c0dc51340af6bb6bdc1e9d09f270801208942418"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-controller-certificatesigningrequests"
+      "task": "cert-manager:resource-apps-v1-deployment-cert-manager-cert-manager-9d4a10ac"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-controller-challenges.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRoleBinding_cert-manager-cainjector.yaml",
       "digest": {
-        "sha256": "0bc424b0b11ae9dc09394527705457fef4a2aa8987de2f3a92311d3d01ec8b0e"
+        "sha256": "4258dc2c0ad833c313f249a3cfe0a1485fc05d046118b0c85fd6d2dc84d4abc3"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-controller-challenges"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-cert-manager-cainjector-ba438344"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-controller-clusterissuers.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRoleBinding_cert-manager-controller-approve:cert-manager-io.yaml",
       "digest": {
-        "sha256": "78c7e45b3fccac619a6b727139e83b5f30440bc32a07a491027421f1a3b2c72b"
+        "sha256": "fb3905615a465e6f7fdf9e27beb59688c9c480f88b8a14f78da45f3a553b6aa9"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-controller-clusterissuers"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-cert-manager-controller-approve-cert-manager-io-8955e8d5"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-controller-ingress-shim.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRoleBinding_cert-manager-controller-certificates.yaml",
       "digest": {
-        "sha256": "047cc6ce2ff822401194533e127671087a061b94fbf8550be54f649681706e82"
+        "sha256": "c95bb22e163fce3c291085c26b2f62d2ddbda1ab3acf99c66342a96a1861986c"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-controller-ingress-shim"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-cert-manager-controller-certificates-54a25293"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-controller-issuers.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRoleBinding_cert-manager-controller-certificatesigningrequests.yaml",
       "digest": {
-        "sha256": "a00cebf37c68a398f96cd7cb45cb66b3dcf93b02c059e81571e024fa4de53532"
+        "sha256": "18c7a6f8c078c62039fa0712f869bed75699789289216fb1271b9e9fefead626"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-controller-issuers"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-cert-manager-controller-certificatesigningrequests-1145c452"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-controller-orders.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRoleBinding_cert-manager-controller-challenges.yaml",
       "digest": {
-        "sha256": "a63b2889279c660533ca796ecb38de1b9ea2ea89438011ff50e154e17e82edf2"
+        "sha256": "e5c9632c063b416f934801e600375ac68de7233a5d4858b3aceafae3a94f4475"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-controller-orders"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-cert-manager-controller-challenges-e0d9e5e1"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-edit.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRoleBinding_cert-manager-controller-clusterissuers.yaml",
       "digest": {
-        "sha256": "6a479d29cc862c5eee05a541adab9d5d88e2a1d1d059c494a6a57c163b4b909d"
+        "sha256": "7d26f6107e8f30de9130b6807fda21d509936c90791118514a358aeeb3522004"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-edit"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-cert-manager-controller-clusterissuers-d2ac66ef"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-view.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRoleBinding_cert-manager-controller-ingress-shim.yaml",
       "digest": {
-        "sha256": "17bf422d7cbd5540231f79ce63b1895215e54442d4ab57cbdf14c23b96d38a77"
+        "sha256": "15ca54a2292cefe1c70086789f821fc8e02b11f09a4e801c1901657a059f665c"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-view"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-cert-manager-controller-ingress-shim-be2c95ad"
     },
     {
-      "path": "cert-manager/clusterrole-cert-manager-webhook:subjectaccessreviews.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRoleBinding_cert-manager-controller-issuers.yaml",
       "digest": {
-        "sha256": "4e52f6d038e92e6d16e081e3693ecb16bf3ab0a4059a71d537e5822039813cb1"
+        "sha256": "3272f99dbb4f7922d28803bb634effe242bf630ab6b69be0927625e54e7004eb"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrole-cert-manager-webhook-subjectaccessreviews"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-cert-manager-controller-issuers-fd7c39df"
     },
     {
-      "path": "cert-manager/clusterrolebinding-cert-manager-cainjector.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRoleBinding_cert-manager-controller-orders.yaml",
       "digest": {
-        "sha256": "6b592cec33933d2980fcdd35e4217b34a9c7b998d20ed23d6630b2b444fc9267"
+        "sha256": "9946e624afaa1b109797829aa741824e4693a5d4a4b76a19d6c93d6f69c05114"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrolebinding-cert-manager-cainjector"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-cert-manager-controller-orders-37833694"
     },
     {
-      "path": "cert-manager/clusterrolebinding-cert-manager-controller-approve:cert-manager-io.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRoleBinding_cert-manager-webhook:subjectaccessreviews.yaml",
       "digest": {
-        "sha256": "f64c33f6ac8b51bcca76a090dcb94776e28a30fbd981ccf8929ccd75da5fcb7c"
+        "sha256": "85fa04a0ad253f6b772520d36a8042a3db50d65ef377feb0cddfa05c654c8958"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrolebinding-cert-manager-controller-approve-cert-manager-io"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-cert-manager-webhook-subjectaccessreviews-a8c231f7"
     },
     {
-      "path": "cert-manager/clusterrolebinding-cert-manager-controller-certificates.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-cainjector.yaml",
       "digest": {
-        "sha256": "8242139d9958c4998b87ca4f0f8d963faf41ce49827874b37b529a40b4a8087c"
+        "sha256": "c608fbb5c44ce8a7b8c727bba3806b479ca893c529e613773703aa8633b02195"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrolebinding-cert-manager-controller-certificates"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-cainjector-0887f479"
     },
     {
-      "path": "cert-manager/clusterrolebinding-cert-manager-controller-certificatesigningrequests.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-cluster-view.yaml",
       "digest": {
-        "sha256": "01d08797a0a75c1213504a68fd10bca2a311ce4a40f0338ab41b96c79aa8952e"
+        "sha256": "1d9db9d24f486f56650c82c19a1fe8ac15d57f1182739643dd302510a9833c08"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrolebinding-cert-manager-controller-certificatesigningrequests"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-cluster-view-ad25f658"
     },
     {
-      "path": "cert-manager/clusterrolebinding-cert-manager-controller-challenges.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-controller-approve:cert-manager-io.yaml",
       "digest": {
-        "sha256": "cd4ca80c8bcfe7a4fb8f84d242d9594108cd570755c38c4a081c694147c547ca"
+        "sha256": "427760413381d79e163274672f4873a9abff59b386e03163c6869668372e6d02"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrolebinding-cert-manager-controller-challenges"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-controller-approve-cert-manager-io-d1900da4"
     },
     {
-      "path": "cert-manager/clusterrolebinding-cert-manager-controller-clusterissuers.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-controller-certificates.yaml",
       "digest": {
-        "sha256": "ea2a8bc571cced0144e91d616e243c63a64a56cf7dada99838eeb0a2a9795063"
+        "sha256": "fdd96e84a109feb71ada17bddb23c48481c55b366e63ad52525344ddc643281e"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrolebinding-cert-manager-controller-clusterissuers"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-controller-certificates-137fe6e3"
     },
     {
-      "path": "cert-manager/clusterrolebinding-cert-manager-controller-ingress-shim.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-controller-certificatesigningrequests.yaml",
       "digest": {
-        "sha256": "fed1e91e06685653a867ab9f61dcb84383a595e1519b3e96fbc164253e0237dc"
+        "sha256": "c34f66572d237f2e3de0928d0b8e7e49d4e0b83729c9447d0621f1e9b36ccc86"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrolebinding-cert-manager-controller-ingress-shim"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-controller-certificatesigningrequests-857131e5"
     },
     {
-      "path": "cert-manager/clusterrolebinding-cert-manager-controller-issuers.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-controller-challenges.yaml",
       "digest": {
-        "sha256": "fe585a30b1333929c49b861acfb6da586c15687972662e114c9d3a7d85f3c406"
+        "sha256": "8a9bd8e2cee54ed7a0b2a3f945150c3fa7b9e2c48ed35725fd2e337b09106b2b"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrolebinding-cert-manager-controller-issuers"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-controller-challenges-138be71f"
     },
     {
-      "path": "cert-manager/clusterrolebinding-cert-manager-controller-orders.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-controller-clusterissuers.yaml",
       "digest": {
-        "sha256": "4d23f565bf58aa71e7a9220ab9997581cf8cae81747a2994a164c857269f7b8f"
+        "sha256": "fc33ab9c2b0644c5897d2aad9ee7da7d7c4e6603539d2a9df2c88a8a5414b9d1"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrolebinding-cert-manager-controller-orders"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-controller-clusterissuers-cb626213"
     },
     {
-      "path": "cert-manager/clusterrolebinding-cert-manager-webhook:subjectaccessreviews.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-controller-ingress-shim.yaml",
       "digest": {
-        "sha256": "1ea541a80ff73c173001f2f3bdd91cf9bec220d2fa4cd77fbdfb72ff6ea146da"
+        "sha256": "2166fa53e35944e540e0d3dcc9a98037d66d06ed9f2597dfae6a0f4cb84a2416"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-clusterrolebinding-cert-manager-webhook-subjectaccessreviews"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-controller-ingress-shim-9a9b6328"
     },
     {
-      "path": "cert-manager/deployment-cert-manager-cainjector.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-controller-issuers.yaml",
       "digest": {
-        "sha256": "f72a2ed11e9397c15863b9975c1745d99630391345ba21e2ccd8062a05551902"
+        "sha256": "63f45223d00d348da0ae1e85c078256c241482b6279c4a81723bd3e38813c7f0"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-deployment-cert-manager-cainjector"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-controller-issuers-dee160c9"
     },
     {
-      "path": "cert-manager/deployment-cert-manager-webhook.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-controller-orders.yaml",
       "digest": {
-        "sha256": "b4cdc9ca74f7d7f04e4302507f240adaf7c8430d06ae645018e33ae1062fe718"
+        "sha256": "48e22562e542a584ebcd046cbb9b2e536cd02faf235074ef468fb114d3f38466"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-deployment-cert-manager-webhook"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-controller-orders-71125d82"
     },
     {
-      "path": "cert-manager/deployment-cert-manager.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-edit.yaml",
       "digest": {
-        "sha256": "b357b0d13e4d3ad76a61ddc1d2ba8b24581079eed7ce3b745e61bb51c5e68d27"
+        "sha256": "fc2ce50799c3ba4e412a218f3b5c06241e27537e7cc13b86f197a973cbaf37b2"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-deployment-cert-manager"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-edit-32092fef"
     },
     {
-      "path": "cert-manager/mutatingwebhookconfiguration-cert-manager-webhook.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-view.yaml",
       "digest": {
-        "sha256": "d7840f44cb5c2cb101b37cf7cbf746bc5d81d2e591811f7fdd210361b00f1aa0"
+        "sha256": "c7e1c5f49ab4ec53cf56b651f634bbd33ed93284d6f651afc04e3aed3e98bfba"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-mutatingwebhookconfiguration-cert-manager-webhook"
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-view-47f1ff2c"
     },
     {
-      "path": "cert-manager/namespace-cert-manager.yaml",
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_ClusterRole_cert-manager-webhook:subjectaccessreviews.yaml",
+      "digest": {
+        "sha256": "ebd51c91f7d2dc725385bd52839ea7d79dc378b738c981306506ce94dc14f5a7"
+      },
+      "component": "cert-manager",
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-clusterrole-cert-manager-webhook-subjectaccessreviews-62e0178d"
+    },
+    {
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_RoleBinding_cert-manager_cert-manager-tokenrequest.yaml",
+      "digest": {
+        "sha256": "2f581a4059de1b63c459fb002dc28fdd7d4274b6321ec9df0dae8ac79874ebdc"
+      },
+      "component": "cert-manager",
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-rolebinding-cert-manager-cert-manager-tokenrequest-087b618d"
+    },
+    {
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_RoleBinding_cert-manager_cert-manager-webhook:dynamic-serving.yaml",
+      "digest": {
+        "sha256": "8f6dc2bbca5b849217bccd28f1486dfa5ff2bcacf72fc676f196cbc30192f84d"
+      },
+      "component": "cert-manager",
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-rolebinding-cert-manager-cert-manager-webhook-dynamic-serving-c766bf57"
+    },
+    {
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_RoleBinding_kube-system_cert-manager-cainjector:leaderelection.yaml",
+      "digest": {
+        "sha256": "254959abbca4332a914e5823450a936c35a75f1d616e6c054a7cf839a76c59a1"
+      },
+      "component": "cert-manager",
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-rolebinding-kube-system-cert-manager-cainjector-leaderelection-db65d0f5"
+    },
+    {
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_RoleBinding_kube-system_cert-manager:leaderelection.yaml",
+      "digest": {
+        "sha256": "66b203d86917078f0ecc728ec558198057e64638ef30c792db582add531fda68"
+      },
+      "component": "cert-manager",
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-rolebinding-kube-system-cert-manager-leaderelection-9bc4f75d"
+    },
+    {
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_Role_cert-manager_cert-manager-tokenrequest.yaml",
+      "digest": {
+        "sha256": "8f7af3caa1b83fe7fd8ae0207c41c0cb7f41518a4c21ab53cc734bb01646e74c"
+      },
+      "component": "cert-manager",
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-role-cert-manager-cert-manager-tokenrequest-18649eef"
+    },
+    {
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_Role_cert-manager_cert-manager-webhook:dynamic-serving.yaml",
+      "digest": {
+        "sha256": "a516f1c942f4ea140135530ce9ef9fb0d4100ca4201fd4dbf8672c80198a44bd"
+      },
+      "component": "cert-manager",
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-role-cert-manager-cert-manager-webhook-dynamic-serving-d2586dbb"
+    },
+    {
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_Role_kube-system_cert-manager-cainjector:leaderelection.yaml",
+      "digest": {
+        "sha256": "e123f08068a1209a6efd40e3bde1db55529ba5a5473ddc123dba679b43ebf668"
+      },
+      "component": "cert-manager",
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-role-kube-system-cert-manager-cainjector-leaderelection-59075bc6"
+    },
+    {
+      "path": "cert-manager/rbac.authorization.k8s.io_v1_Role_kube-system_cert-manager:leaderelection.yaml",
+      "digest": {
+        "sha256": "30c7e6435ae354484575974cbba2d0051a71717f353877a6602df7ae585b8391"
+      },
+      "component": "cert-manager",
+      "task": "cert-manager:resource-rbac-authorization-k8s-io-v1-role-kube-system-cert-manager-leaderelection-7a0e04e3"
+    },
+    {
+      "path": "cert-manager/v1_Namespace_cert-manager.yaml",
       "digest": {
         "sha256": "62a320ed484cb7da2710ca96cbfcdae41868253a4af371ac8962f08df9bbf350"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-namespace-cert-manager"
+      "task": "cert-manager:resource-v1-namespace-cert-manager-3b192221"
     },
     {
-      "path": "cert-manager/role-cert-manager-cainjector:leaderelection.yaml",
+      "path": "cert-manager/v1_ServiceAccount_cert-manager_cert-manager-cainjector.yaml",
       "digest": {
-        "sha256": "8ac6d1f032399333073308f969cd8e4ffae4980dbc6f79bf77e2a2c4c7122052"
+        "sha256": "e2cb8801cadfbb24879ccda2e4cd0e04980118e3c1cc43d534397ca7c210e31d"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-role-cert-manager-cainjector-leaderelection"
+      "task": "cert-manager:resource-v1-serviceaccount-cert-manager-cert-manager-cainjector-b26f3ec8"
     },
     {
-      "path": "cert-manager/role-cert-manager-tokenrequest.yaml",
+      "path": "cert-manager/v1_ServiceAccount_cert-manager_cert-manager-webhook.yaml",
       "digest": {
-        "sha256": "a34fc98bcfd67e8133e7712663a2ee783b6f4342c47317452e3b89e74b4e6a46"
+        "sha256": "e25730459d4944a91634e6d737da331222bcd046911b43d04ee2e4e8b7914a9a"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-role-cert-manager-tokenrequest"
+      "task": "cert-manager:resource-v1-serviceaccount-cert-manager-cert-manager-webhook-059d8450"
     },
     {
-      "path": "cert-manager/role-cert-manager-webhook:dynamic-serving.yaml",
+      "path": "cert-manager/v1_ServiceAccount_cert-manager_cert-manager.yaml",
       "digest": {
-        "sha256": "909860ece245581e2e4f28e1dfbf342b6e0b71c1f174c5c24b358f7ea375a000"
+        "sha256": "c806f3725382fe59ec3b62fb0da5ded26333de0b47428119e6fe7854dcabbff4"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-role-cert-manager-webhook-dynamic-serving"
+      "task": "cert-manager:resource-v1-serviceaccount-cert-manager-cert-manager-508deaf2"
     },
     {
-      "path": "cert-manager/role-cert-manager:leaderelection.yaml",
+      "path": "cert-manager/v1_Service_cert-manager_cert-manager-cainjector.yaml",
       "digest": {
-        "sha256": "db58907c1aedb2edd8f1ff79aac9886f6d59e4a8618f649bdf0da52423672d5c"
+        "sha256": "2f24ca6d8339aa9045c3958dae06be2b6d2c60392a7511e81535537928d1819f"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-role-cert-manager-leaderelection"
+      "task": "cert-manager:resource-v1-service-cert-manager-cert-manager-cainjector-83e801fd"
     },
     {
-      "path": "cert-manager/rolebinding-cert-manager-cainjector:leaderelection.yaml",
+      "path": "cert-manager/v1_Service_cert-manager_cert-manager-webhook.yaml",
       "digest": {
-        "sha256": "c2114e2e490ec8bb9662300064b22bc50d4342246cd91be2004f7ed4c6d0aad2"
+        "sha256": "7060635ad9d6ccf907952df66be2b5bb994630c74479463744e040ddfc2430ff"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-rolebinding-cert-manager-cainjector-leaderelection"
+      "task": "cert-manager:resource-v1-service-cert-manager-cert-manager-webhook-615076d5"
     },
     {
-      "path": "cert-manager/rolebinding-cert-manager-tokenrequest.yaml",
+      "path": "cert-manager/v1_Service_cert-manager_cert-manager.yaml",
       "digest": {
-        "sha256": "e080bc37edd372c0ccfe66ac20785aa485f05cc4bd163981ec25f50b20576f08"
+        "sha256": "01744c7ddd022127d2695a4c0aaf1eea9ed9548495ea96d4ecc624ea49aa79f6"
       },
       "component": "cert-manager",
-      "task": "cert-manager:resource-rolebinding-cert-manager-tokenrequest"
+      "task": "cert-manager:resource-v1-service-cert-manager-cert-manager-ba9cf721"
     },
     {
-      "path": "cert-manager/rolebinding-cert-manager-webhook:dynamic-serving.yaml",
-      "digest": {
-        "sha256": "ba7abfe42fdcf46f1f37e7d6d96d72cfb81362bbb8ae8712e762c50a8d8caafd"
-      },
-      "component": "cert-manager",
-      "task": "cert-manager:resource-rolebinding-cert-manager-webhook-dynamic-serving"
-    },
-    {
-      "path": "cert-manager/rolebinding-cert-manager:leaderelection.yaml",
-      "digest": {
-        "sha256": "8e55459dfbada6a5ccc511c854cd2ad2107711b0c36508946bf998c645eac2a9"
-      },
-      "component": "cert-manager",
-      "task": "cert-manager:resource-rolebinding-cert-manager-leaderelection"
-    },
-    {
-      "path": "cert-manager/service-cert-manager-cainjector.yaml",
-      "digest": {
-        "sha256": "41e33fdf3dfc38e2f2e1eee0373b1207f02f901b27e6e2822be704a4034a0eb5"
-      },
-      "component": "cert-manager",
-      "task": "cert-manager:resource-service-cert-manager-cainjector"
-    },
-    {
-      "path": "cert-manager/service-cert-manager-webhook.yaml",
-      "digest": {
-        "sha256": "45c246108ded7ca01ee98065dca1fef34d400bb3d34c0c765ac1a2ba35193d1b"
-      },
-      "component": "cert-manager",
-      "task": "cert-manager:resource-service-cert-manager-webhook"
-    },
-    {
-      "path": "cert-manager/service-cert-manager.yaml",
-      "digest": {
-        "sha256": "246c7dee51ba5c58da79fdfc5beacdc4c73434288cad89fd0141fb0e5bb932df"
-      },
-      "component": "cert-manager",
-      "task": "cert-manager:resource-service-cert-manager"
-    },
-    {
-      "path": "cert-manager/serviceaccount-cert-manager-cainjector.yaml",
-      "digest": {
-        "sha256": "9b265535178c32487d5378109f14608c2d804b29084ca6e74ed697f5a445e090"
-      },
-      "component": "cert-manager",
-      "task": "cert-manager:resource-serviceaccount-cert-manager-cainjector"
-    },
-    {
-      "path": "cert-manager/serviceaccount-cert-manager-webhook.yaml",
-      "digest": {
-        "sha256": "c41bc742dd15a04147ad58590dd40b28b9bf20181cba3c960e789ca272797a58"
-      },
-      "component": "cert-manager",
-      "task": "cert-manager:resource-serviceaccount-cert-manager-webhook"
-    },
-    {
-      "path": "cert-manager/serviceaccount-cert-manager.yaml",
-      "digest": {
-        "sha256": "250f316e5d11c9a2e1c6bed53dd06f270ffc11160c1b0215e61cd3cbf4e2c4a6"
-      },
-      "component": "cert-manager",
-      "task": "cert-manager:resource-serviceaccount-cert-manager"
-    },
-    {
-      "path": "cert-manager/validatingwebhookconfiguration-cert-manager-webhook.yaml",
-      "digest": {
-        "sha256": "7057a239c2c6a2c81768c3ac367713cb3c82ff287753ae6f0f93acc67d909df4"
-      },
-      "component": "cert-manager",
-      "task": "cert-manager:resource-validatingwebhookconfiguration-cert-manager-webhook"
-    },
-    {
-      "path": "cilium-resources/ciliumclusterwidenetworkpolicy-allow-ambient-hostprobes.yaml",
+      "path": "cilium-resources/cilium.io_v2_CiliumClusterwideNetworkPolicy_allow-ambient-hostprobes.yaml",
       "digest": {
         "sha256": "209c3c10a0b462413d1b4af86277d3ca99da768ab348df7d9a82ed44839c4914"
       },
       "component": "cilium-resources",
-      "task": "cilium-resources:resource-ciliumclusterwidenetworkpolicy-allow-ambient-hostprobes"
+      "task": "cilium-resources:resource-cilium-io-v2-ciliumclusterwidenetworkpolicy-allow-ambient-hostprobes-afc3dc07"
     },
     {
-      "path": "cilium/certificate-hubble-relay-client-certs.yaml",
-      "digest": {
-        "sha256": "607e5dceef3c0e68d35d0e67a8a81db1facacd33d6319cc4dd6e6849f801de61"
-      },
-      "component": "cilium",
-      "task": "cilium:resource-certificate-hubble-relay-client-certs"
-    },
-    {
-      "path": "cilium/certificate-hubble-server-certs.yaml",
-      "digest": {
-        "sha256": "8a7c1645656d181f781291aeeffff37eb3c0404d8f29d019f6b46bfde83f1c60"
-      },
-      "component": "cilium",
-      "task": "cilium:resource-certificate-hubble-server-certs"
-    },
-    {
-      "path": "cilium/clusterrole-cilium-operator.yaml",
-      "digest": {
-        "sha256": "730f0063289ff60772bf0bd3d2ed804161e4136495550030b718fd46cdfd2ab7"
-      },
-      "component": "cilium",
-      "task": "cilium:resource-clusterrole-cilium-operator"
-    },
-    {
-      "path": "cilium/clusterrole-cilium.yaml",
-      "digest": {
-        "sha256": "54627360a2a6f152df8080e05c894e6eda5e1a48e4f86a5f54de9aeb841cb739"
-      },
-      "component": "cilium",
-      "task": "cilium:resource-clusterrole-cilium"
-    },
-    {
-      "path": "cilium/clusterrolebinding-cilium-operator.yaml",
-      "digest": {
-        "sha256": "7de06668340a7871d8b53c0dbd1282221a3d07a6f49769577e90dea28e764a30"
-      },
-      "component": "cilium",
-      "task": "cilium:resource-clusterrolebinding-cilium-operator"
-    },
-    {
-      "path": "cilium/clusterrolebinding-cilium.yaml",
-      "digest": {
-        "sha256": "964872086e3c159b75ebcf2ffd0225da52f8163b12190a3168750bd7221535eb"
-      },
-      "component": "cilium",
-      "task": "cilium:resource-clusterrolebinding-cilium"
-    },
-    {
-      "path": "cilium/configmap-cilium-config.yaml",
-      "digest": {
-        "sha256": "d5e1677fe07b3e2ebcdf9ddb9679629d01f6f5933902d5a45637deb63293f8c2"
-      },
-      "component": "cilium",
-      "task": "cilium:resource-configmap-cilium-config"
-    },
-    {
-      "path": "cilium/configmap-cilium-envoy-config.yaml",
-      "digest": {
-        "sha256": "b9c9617a97bb19c5c5235b862c9d8ec3bdf52b1fa2a0846f73e3d71b782d0b92"
-      },
-      "component": "cilium",
-      "task": "cilium:resource-configmap-cilium-envoy-config"
-    },
-    {
-      "path": "cilium/configmap-hubble-relay-config.yaml",
-      "digest": {
-        "sha256": "05d6e8a2b42230b43e09144d885286e8c1e721c356483bfd11ad7bca6c4e0bed"
-      },
-      "component": "cilium",
-      "task": "cilium:resource-configmap-hubble-relay-config"
-    },
-    {
-      "path": "cilium/daemonset-cilium-envoy.yaml",
+      "path": "cilium/apps_v1_DaemonSet_kube-system_cilium-envoy.yaml",
       "digest": {
         "sha256": "5a2abc0e875217aabb09a948e55609253571a87002368f45925124a4a7880908"
       },
       "component": "cilium",
-      "task": "cilium:resource-daemonset-cilium-envoy"
+      "task": "cilium:resource-apps-v1-daemonset-kube-system-cilium-envoy-b143874d"
     },
     {
-      "path": "cilium/daemonset-cilium.yaml",
+      "path": "cilium/apps_v1_DaemonSet_kube-system_cilium.yaml",
       "digest": {
         "sha256": "951b64335aef79a816bc74d726a2ab0b9359840723ba4a5185dec646c3071e71"
       },
       "component": "cilium",
-      "task": "cilium:resource-daemonset-cilium"
+      "task": "cilium:resource-apps-v1-daemonset-kube-system-cilium-2f66c73d"
     },
     {
-      "path": "cilium/deployment-cilium-operator.yaml",
+      "path": "cilium/apps_v1_Deployment_kube-system_cilium-operator.yaml",
       "digest": {
         "sha256": "c2be0f5365cf04102b338e52fb5c7ccf1e8774ea242030d778de6943419c1e61"
       },
       "component": "cilium",
-      "task": "cilium:resource-deployment-cilium-operator"
+      "task": "cilium:resource-apps-v1-deployment-kube-system-cilium-operator-98d799a9"
     },
     {
-      "path": "cilium/deployment-hubble-relay.yaml",
+      "path": "cilium/apps_v1_Deployment_kube-system_hubble-relay.yaml",
       "digest": {
         "sha256": "5346271706a6b70a5ce06ba84a47f7974a29ca7e3cf843122423dd28260f4531"
       },
       "component": "cilium",
-      "task": "cilium:resource-deployment-hubble-relay"
+      "task": "cilium:resource-apps-v1-deployment-kube-system-hubble-relay-5a8674f8"
     },
     {
-      "path": "cilium/namespace-cilium-secrets.yaml",
+      "path": "cilium/cert-manager.io_v1_Certificate_kube-system_hubble-relay-client-certs.yaml",
       "digest": {
-        "sha256": "0ea7599d47f3f405cb037f13cdfb65dc91ab30fcefa47b66d25d91a01b1763ee"
+        "sha256": "607e5dceef3c0e68d35d0e67a8a81db1facacd33d6319cc4dd6e6849f801de61"
       },
       "component": "cilium",
-      "task": "cilium:resource-namespace-cilium-secrets"
+      "task": "cilium:resource-cert-manager-io-v1-certificate-kube-system-hubble-relay-client-certs-279a3186"
     },
     {
-      "path": "cilium/role-cilium-config-agent.yaml",
+      "path": "cilium/cert-manager.io_v1_Certificate_kube-system_hubble-server-certs.yaml",
       "digest": {
-        "sha256": "322f5c45ea2c8fe9dbb8af0598b9aa547ad4a15a33c78a38eaa5facf09bc53bc"
+        "sha256": "8a7c1645656d181f781291aeeffff37eb3c0404d8f29d019f6b46bfde83f1c60"
       },
       "component": "cilium",
-      "task": "cilium:resource-role-cilium-config-agent"
+      "task": "cilium:resource-cert-manager-io-v1-certificate-kube-system-hubble-server-certs-f3d8a975"
     },
     {
-      "path": "cilium/role-cilium-operator-tlsinterception-secrets.yaml",
+      "path": "cilium/rbac.authorization.k8s.io_v1_ClusterRoleBinding_cilium-operator.yaml",
       "digest": {
-        "sha256": "1ccf6e744f6d8a40b17c44267cafb87a2a93f2a452b0f327fe9a40745f4b8161"
+        "sha256": "7de06668340a7871d8b53c0dbd1282221a3d07a6f49769577e90dea28e764a30"
       },
       "component": "cilium",
-      "task": "cilium:resource-role-cilium-operator-tlsinterception-secrets"
+      "task": "cilium:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-cilium-operator-f06613ee"
     },
     {
-      "path": "cilium/role-cilium-operator-ztunnel.yaml",
+      "path": "cilium/rbac.authorization.k8s.io_v1_ClusterRoleBinding_cilium.yaml",
       "digest": {
-        "sha256": "9acb4f6a30f51c61ca8cfbf8a820b3a0794db3b8e42bb9f23c3b42161a9ba1b4"
+        "sha256": "964872086e3c159b75ebcf2ffd0225da52f8163b12190a3168750bd7221535eb"
       },
       "component": "cilium",
-      "task": "cilium:resource-role-cilium-operator-ztunnel"
+      "task": "cilium:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-cilium-a8f85312"
     },
     {
-      "path": "cilium/role-cilium-tlsinterception-secrets.yaml",
+      "path": "cilium/rbac.authorization.k8s.io_v1_ClusterRole_cilium-operator.yaml",
       "digest": {
-        "sha256": "0354c091cd2ac9fabc95b2b6aa1ea7bc7163008088a6732ece71acf1a41211c5"
+        "sha256": "730f0063289ff60772bf0bd3d2ed804161e4136495550030b718fd46cdfd2ab7"
       },
       "component": "cilium",
-      "task": "cilium:resource-role-cilium-tlsinterception-secrets"
+      "task": "cilium:resource-rbac-authorization-k8s-io-v1-clusterrole-cilium-operator-b87b90b9"
     },
     {
-      "path": "cilium/rolebinding-cilium-config-agent.yaml",
+      "path": "cilium/rbac.authorization.k8s.io_v1_ClusterRole_cilium.yaml",
       "digest": {
-        "sha256": "db948288b59fe59caa347a3affa7ec5d235065206311035ad2de1d8e7f8ee9df"
+        "sha256": "54627360a2a6f152df8080e05c894e6eda5e1a48e4f86a5f54de9aeb841cb739"
       },
       "component": "cilium",
-      "task": "cilium:resource-rolebinding-cilium-config-agent"
+      "task": "cilium:resource-rbac-authorization-k8s-io-v1-clusterrole-cilium-483d3434"
     },
     {
-      "path": "cilium/rolebinding-cilium-operator-tlsinterception-secrets.yaml",
+      "path": "cilium/rbac.authorization.k8s.io_v1_RoleBinding_cilium-secrets_cilium-operator-tlsinterception-secrets.yaml",
       "digest": {
         "sha256": "d1ebded41db6405411bed6ce7b4f2dd979f054258578f058aff4f1a4b7531d58"
       },
       "component": "cilium",
-      "task": "cilium:resource-rolebinding-cilium-operator-tlsinterception-secrets"
+      "task": "cilium:resource-rbac-authorization-k8s-io-v1-rolebinding-cilium-secrets-cilium-operator-tlsinterception-secrets-e773487c"
     },
     {
-      "path": "cilium/rolebinding-cilium-operator-ztunnel.yaml",
-      "digest": {
-        "sha256": "7a127d50b087c74e9f57e976353db85dcf19e5080c459955c4888d6d5f93552f"
-      },
-      "component": "cilium",
-      "task": "cilium:resource-rolebinding-cilium-operator-ztunnel"
-    },
-    {
-      "path": "cilium/rolebinding-cilium-tlsinterception-secrets.yaml",
+      "path": "cilium/rbac.authorization.k8s.io_v1_RoleBinding_cilium-secrets_cilium-tlsinterception-secrets.yaml",
       "digest": {
         "sha256": "a0b2201c2812aff4b551b5369b98cc77323693b8f39203ff22297fab79abfd50"
       },
       "component": "cilium",
-      "task": "cilium:resource-rolebinding-cilium-tlsinterception-secrets"
+      "task": "cilium:resource-rbac-authorization-k8s-io-v1-rolebinding-cilium-secrets-cilium-tlsinterception-secrets-9015a92e"
     },
     {
-      "path": "cilium/service-cilium-envoy.yaml",
+      "path": "cilium/rbac.authorization.k8s.io_v1_RoleBinding_kube-system_cilium-config-agent.yaml",
       "digest": {
-        "sha256": "cb0283766c1843a5aefb87372d3229007809b0b052d0e765db0f37e77ee03b20"
+        "sha256": "db948288b59fe59caa347a3affa7ec5d235065206311035ad2de1d8e7f8ee9df"
       },
       "component": "cilium",
-      "task": "cilium:resource-service-cilium-envoy"
+      "task": "cilium:resource-rbac-authorization-k8s-io-v1-rolebinding-kube-system-cilium-config-agent-8633ee10"
     },
     {
-      "path": "cilium/service-hubble-peer.yaml",
+      "path": "cilium/rbac.authorization.k8s.io_v1_RoleBinding_kube-system_cilium-operator-ztunnel.yaml",
       "digest": {
-        "sha256": "3ef0b951b309ec1905116df267c2a9489e66a0948d1b4feac5ef184f3a234d08"
+        "sha256": "7a127d50b087c74e9f57e976353db85dcf19e5080c459955c4888d6d5f93552f"
       },
       "component": "cilium",
-      "task": "cilium:resource-service-hubble-peer"
+      "task": "cilium:resource-rbac-authorization-k8s-io-v1-rolebinding-kube-system-cilium-operator-ztunnel-65842d4c"
     },
     {
-      "path": "cilium/service-hubble-relay.yaml",
+      "path": "cilium/rbac.authorization.k8s.io_v1_Role_cilium-secrets_cilium-operator-tlsinterception-secrets.yaml",
       "digest": {
-        "sha256": "d378ca28eb38b84b55497cd40b471470077011c43c495a4d76b65d935a942422"
+        "sha256": "1ccf6e744f6d8a40b17c44267cafb87a2a93f2a452b0f327fe9a40745f4b8161"
       },
       "component": "cilium",
-      "task": "cilium:resource-service-hubble-relay"
+      "task": "cilium:resource-rbac-authorization-k8s-io-v1-role-cilium-secrets-cilium-operator-tlsinterception-secrets-134b21d6"
     },
     {
-      "path": "cilium/serviceaccount-cilium-envoy.yaml",
+      "path": "cilium/rbac.authorization.k8s.io_v1_Role_cilium-secrets_cilium-tlsinterception-secrets.yaml",
+      "digest": {
+        "sha256": "0354c091cd2ac9fabc95b2b6aa1ea7bc7163008088a6732ece71acf1a41211c5"
+      },
+      "component": "cilium",
+      "task": "cilium:resource-rbac-authorization-k8s-io-v1-role-cilium-secrets-cilium-tlsinterception-secrets-2dd383ef"
+    },
+    {
+      "path": "cilium/rbac.authorization.k8s.io_v1_Role_kube-system_cilium-config-agent.yaml",
+      "digest": {
+        "sha256": "322f5c45ea2c8fe9dbb8af0598b9aa547ad4a15a33c78a38eaa5facf09bc53bc"
+      },
+      "component": "cilium",
+      "task": "cilium:resource-rbac-authorization-k8s-io-v1-role-kube-system-cilium-config-agent-6f83cee9"
+    },
+    {
+      "path": "cilium/rbac.authorization.k8s.io_v1_Role_kube-system_cilium-operator-ztunnel.yaml",
+      "digest": {
+        "sha256": "9acb4f6a30f51c61ca8cfbf8a820b3a0794db3b8e42bb9f23c3b42161a9ba1b4"
+      },
+      "component": "cilium",
+      "task": "cilium:resource-rbac-authorization-k8s-io-v1-role-kube-system-cilium-operator-ztunnel-cb473b4e"
+    },
+    {
+      "path": "cilium/v1_ConfigMap_kube-system_cilium-config.yaml",
+      "digest": {
+        "sha256": "d5e1677fe07b3e2ebcdf9ddb9679629d01f6f5933902d5a45637deb63293f8c2"
+      },
+      "component": "cilium",
+      "task": "cilium:resource-v1-configmap-kube-system-cilium-config-7b7896ea"
+    },
+    {
+      "path": "cilium/v1_ConfigMap_kube-system_cilium-envoy-config.yaml",
+      "digest": {
+        "sha256": "b9c9617a97bb19c5c5235b862c9d8ec3bdf52b1fa2a0846f73e3d71b782d0b92"
+      },
+      "component": "cilium",
+      "task": "cilium:resource-v1-configmap-kube-system-cilium-envoy-config-245af37e"
+    },
+    {
+      "path": "cilium/v1_ConfigMap_kube-system_hubble-relay-config.yaml",
+      "digest": {
+        "sha256": "05d6e8a2b42230b43e09144d885286e8c1e721c356483bfd11ad7bca6c4e0bed"
+      },
+      "component": "cilium",
+      "task": "cilium:resource-v1-configmap-kube-system-hubble-relay-config-28679457"
+    },
+    {
+      "path": "cilium/v1_Namespace_cilium-secrets.yaml",
+      "digest": {
+        "sha256": "0ea7599d47f3f405cb037f13cdfb65dc91ab30fcefa47b66d25d91a01b1763ee"
+      },
+      "component": "cilium",
+      "task": "cilium:resource-v1-namespace-cilium-secrets-7e1ab4b0"
+    },
+    {
+      "path": "cilium/v1_ServiceAccount_kube-system_cilium-envoy.yaml",
       "digest": {
         "sha256": "5f5304d93e973e057e35e34dc1084300f6fde4d371e8010d09f2e4ca8d359bfa"
       },
       "component": "cilium",
-      "task": "cilium:resource-serviceaccount-cilium-envoy"
+      "task": "cilium:resource-v1-serviceaccount-kube-system-cilium-envoy-9d967505"
     },
     {
-      "path": "cilium/serviceaccount-cilium-operator.yaml",
+      "path": "cilium/v1_ServiceAccount_kube-system_cilium-operator.yaml",
       "digest": {
         "sha256": "8398f10819c8a849b10c9d4b1ee7e7ed464a7f06aa2eecc153ad0a608a4121a7"
       },
       "component": "cilium",
-      "task": "cilium:resource-serviceaccount-cilium-operator"
+      "task": "cilium:resource-v1-serviceaccount-kube-system-cilium-operator-e51167e8"
     },
     {
-      "path": "cilium/serviceaccount-cilium.yaml",
+      "path": "cilium/v1_ServiceAccount_kube-system_cilium.yaml",
       "digest": {
         "sha256": "63fa80f4c658ff840631282569395008e237ab35dac6420166cdc502bc4488e6"
       },
       "component": "cilium",
-      "task": "cilium:resource-serviceaccount-cilium"
+      "task": "cilium:resource-v1-serviceaccount-kube-system-cilium-48c46e21"
     },
     {
-      "path": "cilium/serviceaccount-hubble-relay.yaml",
+      "path": "cilium/v1_ServiceAccount_kube-system_hubble-relay.yaml",
       "digest": {
         "sha256": "75ea3a779a563cb97e2b65cb6c05f59358f2e7e3dfa20ed56511c532f5e49d34"
       },
       "component": "cilium",
-      "task": "cilium:resource-serviceaccount-hubble-relay"
+      "task": "cilium:resource-v1-serviceaccount-kube-system-hubble-relay-b567b77c"
     },
     {
-      "path": "cluster-ca/certificate-cluster-ca.yaml",
+      "path": "cilium/v1_Service_kube-system_cilium-envoy.yaml",
+      "digest": {
+        "sha256": "cb0283766c1843a5aefb87372d3229007809b0b052d0e765db0f37e77ee03b20"
+      },
+      "component": "cilium",
+      "task": "cilium:resource-v1-service-kube-system-cilium-envoy-8ef7c304"
+    },
+    {
+      "path": "cilium/v1_Service_kube-system_hubble-peer.yaml",
+      "digest": {
+        "sha256": "3ef0b951b309ec1905116df267c2a9489e66a0948d1b4feac5ef184f3a234d08"
+      },
+      "component": "cilium",
+      "task": "cilium:resource-v1-service-kube-system-hubble-peer-84bdf529"
+    },
+    {
+      "path": "cilium/v1_Service_kube-system_hubble-relay.yaml",
+      "digest": {
+        "sha256": "d378ca28eb38b84b55497cd40b471470077011c43c495a4d76b65d935a942422"
+      },
+      "component": "cilium",
+      "task": "cilium:resource-v1-service-kube-system-hubble-relay-03c2f86a"
+    },
+    {
+      "path": "cluster-ca/cert-manager.io_v1_Certificate_cert-manager_cluster-ca.yaml",
       "digest": {
         "sha256": "50692897821b41078946e2253d61cf118c0ed83121402547503be4a27eed5b45"
       },
       "component": "cluster-ca",
-      "task": "cluster-ca:resource-certificate-cluster-ca"
+      "task": "cluster-ca:resource-cert-manager-io-v1-certificate-cert-manager-cluster-ca-6a6fa1bb"
     },
     {
-      "path": "cluster-ca/clusterissuer-cluster-ca.yaml",
+      "path": "cluster-ca/cert-manager.io_v1_ClusterIssuer_cluster-ca.yaml",
       "digest": {
         "sha256": "b9e9e146cd3deccfee2d1e59b1316aac2fed7167ff93195b1a1a95fe6fbbf594"
       },
       "component": "cluster-ca",
-      "task": "cluster-ca:resource-clusterissuer-cluster-ca"
+      "task": "cluster-ca:resource-cert-manager-io-v1-clusterissuer-cluster-ca-6c9c3c70"
     },
     {
-      "path": "cluster-ca/issuer-cluster-ca-bootstrap.yaml",
+      "path": "cluster-ca/cert-manager.io_v1_Issuer_cert-manager_cluster-ca-bootstrap.yaml",
       "digest": {
         "sha256": "266955272b294f45b134481a8a5b9b0a3c54badbef5c89fc0cf7a0f71ff2a6bf"
       },
       "component": "cluster-ca",
-      "task": "cluster-ca:resource-issuer-cluster-ca-bootstrap"
+      "task": "cluster-ca:resource-cert-manager-io-v1-issuer-cert-manager-cluster-ca-bootstrap-19cb7fe0"
     },
     {
-      "path": "coredns/clusterrole-coredns.yaml",
+      "path": "coredns/apps_v1_Deployment_kube-system_coredns.yaml",
       "digest": {
-        "sha256": "551f5ac4f1d90a11fc02116e6f7718d83c8910762c2b9585c167bf8bb2fc97b1"
+        "sha256": "f63786f97a1991302ef4e02110ea643ab39524111682cca20556eac1f4e3628c"
       },
       "component": "coredns",
-      "task": "coredns:resource-clusterrole-coredns"
+      "task": "coredns:resource-apps-v1-deployment-kube-system-coredns-d7763950"
     },
     {
-      "path": "coredns/clusterrolebinding-coredns.yaml",
+      "path": "coredns/rbac.authorization.k8s.io_v1_ClusterRoleBinding_coredns.yaml",
       "digest": {
-        "sha256": "a68a92a71adbff449bb4ce5cf84d92664efb95c1684c820bd62829774087a0d1"
+        "sha256": "b5f2c7b21b52d8c2bed16b9660e791f3cf3de8d69abb33fbdd8e7b893b8a051f"
       },
       "component": "coredns",
-      "task": "coredns:resource-clusterrolebinding-coredns"
+      "task": "coredns:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-coredns-e9541be0"
     },
     {
-      "path": "coredns/configmap-coredns.yaml",
+      "path": "coredns/rbac.authorization.k8s.io_v1_ClusterRole_coredns.yaml",
       "digest": {
-        "sha256": "2fb818499f50041a44eafe92b74796e14b43325923385525413f54ff04f6296f"
+        "sha256": "b45326acbce173046f411fee8c134891cde69b0bbd6d84cc3dc63c1a2d605fee"
       },
       "component": "coredns",
-      "task": "coredns:resource-configmap-coredns"
+      "task": "coredns:resource-rbac-authorization-k8s-io-v1-clusterrole-coredns-b285d60d"
     },
     {
-      "path": "coredns/deployment-coredns.yaml",
+      "path": "coredns/v1_ConfigMap_kube-system_coredns.yaml",
       "digest": {
-        "sha256": "87e9654ddb29cd35d724a6231b7a30410ef8943002e39d894d785fa1aba85052"
+        "sha256": "7e150f5ed310f2ae4c67237241f11afcc8852bd229f14f96153773083667ba16"
       },
       "component": "coredns",
-      "task": "coredns:resource-deployment-coredns"
+      "task": "coredns:resource-v1-configmap-kube-system-coredns-9a4cad51"
     },
     {
-      "path": "coredns/service-kube-dns.yaml",
+      "path": "coredns/v1_ServiceAccount_kube-system_coredns.yaml",
       "digest": {
-        "sha256": "be76ed6d81e7cf89d515a6daec99d35afb851070ea5e3d03d99f6d225b779020"
+        "sha256": "efe44fd80993d116b1c6d4a8ba3811965554b013dd75771500be09e460e8b64e"
       },
       "component": "coredns",
-      "task": "coredns:resource-service-kube-dns"
+      "task": "coredns:resource-v1-serviceaccount-kube-system-coredns-9865fd03"
     },
     {
-      "path": "coredns/serviceaccount-coredns.yaml",
+      "path": "coredns/v1_Service_kube-system_kube-dns.yaml",
       "digest": {
-        "sha256": "02a2bad3c7c0167c4f258a56ea213984f25b71ce7db08e31d3f23e584ca6eea7"
+        "sha256": "a9d36d92564d52e5f3135cba33f683a4c2ce797b0a8ed2beb518a83754ad3b77"
       },
       "component": "coredns",
-      "task": "coredns:resource-serviceaccount-coredns"
+      "task": "coredns:resource-v1-service-kube-system-kube-dns-a7d1c35c"
     },
     {
-      "path": "gateway-api/customresourcedefinition-backendtlspolicies.gateway.networking.k8s.io.yaml",
-      "digest": {
-        "sha256": "041b04fb3d2cce454e47ffa3d9c64eb4d1a9454c7b193d18e1c229e0221f16d1"
-      },
-      "component": "gateway-api",
-      "task": "gateway-api:resource-customresourcedefinition-backendtlspolicies-gateway-networking-k8s-io"
-    },
-    {
-      "path": "gateway-api/customresourcedefinition-gatewayclasses.gateway.networking.k8s.io.yaml",
-      "digest": {
-        "sha256": "e9536abdd6305d60df73814304ace960932e97078af48666c2d24fb9bbe6d4cd"
-      },
-      "component": "gateway-api",
-      "task": "gateway-api:resource-customresourcedefinition-gatewayclasses-gateway-networking-k8s-io"
-    },
-    {
-      "path": "gateway-api/customresourcedefinition-gateways.gateway.networking.k8s.io.yaml",
-      "digest": {
-        "sha256": "15db64f3fac4ea1b5d7a9bf5a68ccb47558a1e4e5cb7834c2dbf4d37c4e0b357"
-      },
-      "component": "gateway-api",
-      "task": "gateway-api:resource-customresourcedefinition-gateways-gateway-networking-k8s-io"
-    },
-    {
-      "path": "gateway-api/customresourcedefinition-grpcroutes.gateway.networking.k8s.io.yaml",
-      "digest": {
-        "sha256": "5a281ce6c799e6153eb70d207fbe1f3d81a9dacd6bff3243fdb55d899cd0e4af"
-      },
-      "component": "gateway-api",
-      "task": "gateway-api:resource-customresourcedefinition-grpcroutes-gateway-networking-k8s-io"
-    },
-    {
-      "path": "gateway-api/customresourcedefinition-httproutes.gateway.networking.k8s.io.yaml",
-      "digest": {
-        "sha256": "bc6365abee605c46c4de8a3e1a7b19ee736534d3bd47d330e153f7c44a79d021"
-      },
-      "component": "gateway-api",
-      "task": "gateway-api:resource-customresourcedefinition-httproutes-gateway-networking-k8s-io"
-    },
-    {
-      "path": "gateway-api/customresourcedefinition-listenersets.gateway.networking.k8s.io.yaml",
-      "digest": {
-        "sha256": "11229c0b46fe0a4c2ac130cd443a6bf35aef254fcbd98ab2f821fc83f33ffa6e"
-      },
-      "component": "gateway-api",
-      "task": "gateway-api:resource-customresourcedefinition-listenersets-gateway-networking-k8s-io"
-    },
-    {
-      "path": "gateway-api/customresourcedefinition-referencegrants.gateway.networking.k8s.io.yaml",
-      "digest": {
-        "sha256": "028571ecc330d5c48559f8da85569749f22337c1b6265c90658f9ad9097a6498"
-      },
-      "component": "gateway-api",
-      "task": "gateway-api:resource-customresourcedefinition-referencegrants-gateway-networking-k8s-io"
-    },
-    {
-      "path": "gateway-api/customresourcedefinition-tlsroutes.gateway.networking.k8s.io.yaml",
-      "digest": {
-        "sha256": "5a15a9a370f0074d3670a0c2bae5b61c2ff46b10cdaf984091f0b95b8a7fe8a0"
-      },
-      "component": "gateway-api",
-      "task": "gateway-api:resource-customresourcedefinition-tlsroutes-gateway-networking-k8s-io"
-    },
-    {
-      "path": "gateway-api/validatingadmissionpolicy-safe-upgrades.gateway.networking.k8s.io.yaml",
-      "digest": {
-        "sha256": "fee56925947647a5f4bac42e8449c042dfb7043549f709d6188ada502d4091e6"
-      },
-      "component": "gateway-api",
-      "task": "gateway-api:resource-validatingadmissionpolicy-safe-upgrades-gateway-networking-k8s-io"
-    },
-    {
-      "path": "gateway-api/validatingadmissionpolicybinding-safe-upgrades.gateway.networking.k8s.io.yaml",
+      "path": "gateway-api/admissionregistration.k8s.io_v1_ValidatingAdmissionPolicyBinding_safe-upgrades.gateway.networking.k8s.io.yaml",
       "digest": {
         "sha256": "9e26f08e6f882623d0dd0e017bb73b8d46d3a6e537b5117b834c226eea401836"
       },
       "component": "gateway-api",
-      "task": "gateway-api:resource-validatingadmissionpolicybinding-safe-upgrades-gateway-networking-k8s-io"
+      "task": "gateway-api:resource-admissionregistration-k8s-io-v1-validatingadmissionpolicybinding-safe-upgrades-gateway-networking-k8s-io-7727ab36"
     },
     {
-      "path": "istio-base/customresourcedefinition-authorizationpolicies.security.istio.io.yaml",
+      "path": "gateway-api/admissionregistration.k8s.io_v1_ValidatingAdmissionPolicy_safe-upgrades.gateway.networking.k8s.io.yaml",
       "digest": {
-        "sha256": "b94ca9b900cd2cc866e5fb8f3c7dd46cbe2e72caaf9906c96df5aff1c581cba2"
+        "sha256": "fee56925947647a5f4bac42e8449c042dfb7043549f709d6188ada502d4091e6"
+      },
+      "component": "gateway-api",
+      "task": "gateway-api:resource-admissionregistration-k8s-io-v1-validatingadmissionpolicy-safe-upgrades-gateway-networking-k8s-io-10b46f77"
+    },
+    {
+      "path": "gateway-api/apiextensions.k8s.io_v1_CustomResourceDefinition_backendtlspolicies.gateway.networking.k8s.io.yaml",
+      "digest": {
+        "sha256": "041b04fb3d2cce454e47ffa3d9c64eb4d1a9454c7b193d18e1c229e0221f16d1"
+      },
+      "component": "gateway-api",
+      "task": "gateway-api:resource-apiextensions-k8s-io-v1-customresourcedefinition-backendtlspolicies-gateway-networking-k8s-io-d5625424"
+    },
+    {
+      "path": "gateway-api/apiextensions.k8s.io_v1_CustomResourceDefinition_gatewayclasses.gateway.networking.k8s.io.yaml",
+      "digest": {
+        "sha256": "e9536abdd6305d60df73814304ace960932e97078af48666c2d24fb9bbe6d4cd"
+      },
+      "component": "gateway-api",
+      "task": "gateway-api:resource-apiextensions-k8s-io-v1-customresourcedefinition-gatewayclasses-gateway-networking-k8s-io-ac7cf7ec"
+    },
+    {
+      "path": "gateway-api/apiextensions.k8s.io_v1_CustomResourceDefinition_gateways.gateway.networking.k8s.io.yaml",
+      "digest": {
+        "sha256": "15db64f3fac4ea1b5d7a9bf5a68ccb47558a1e4e5cb7834c2dbf4d37c4e0b357"
+      },
+      "component": "gateway-api",
+      "task": "gateway-api:resource-apiextensions-k8s-io-v1-customresourcedefinition-gateways-gateway-networking-k8s-io-d169d42d"
+    },
+    {
+      "path": "gateway-api/apiextensions.k8s.io_v1_CustomResourceDefinition_grpcroutes.gateway.networking.k8s.io.yaml",
+      "digest": {
+        "sha256": "5a281ce6c799e6153eb70d207fbe1f3d81a9dacd6bff3243fdb55d899cd0e4af"
+      },
+      "component": "gateway-api",
+      "task": "gateway-api:resource-apiextensions-k8s-io-v1-customresourcedefinition-grpcroutes-gateway-networking-k8s-io-ee01b753"
+    },
+    {
+      "path": "gateway-api/apiextensions.k8s.io_v1_CustomResourceDefinition_httproutes.gateway.networking.k8s.io.yaml",
+      "digest": {
+        "sha256": "bc6365abee605c46c4de8a3e1a7b19ee736534d3bd47d330e153f7c44a79d021"
+      },
+      "component": "gateway-api",
+      "task": "gateway-api:resource-apiextensions-k8s-io-v1-customresourcedefinition-httproutes-gateway-networking-k8s-io-58965fd9"
+    },
+    {
+      "path": "gateway-api/apiextensions.k8s.io_v1_CustomResourceDefinition_listenersets.gateway.networking.k8s.io.yaml",
+      "digest": {
+        "sha256": "11229c0b46fe0a4c2ac130cd443a6bf35aef254fcbd98ab2f821fc83f33ffa6e"
+      },
+      "component": "gateway-api",
+      "task": "gateway-api:resource-apiextensions-k8s-io-v1-customresourcedefinition-listenersets-gateway-networking-k8s-io-293acec5"
+    },
+    {
+      "path": "gateway-api/apiextensions.k8s.io_v1_CustomResourceDefinition_referencegrants.gateway.networking.k8s.io.yaml",
+      "digest": {
+        "sha256": "028571ecc330d5c48559f8da85569749f22337c1b6265c90658f9ad9097a6498"
+      },
+      "component": "gateway-api",
+      "task": "gateway-api:resource-apiextensions-k8s-io-v1-customresourcedefinition-referencegrants-gateway-networking-k8s-io-56437d3f"
+    },
+    {
+      "path": "gateway-api/apiextensions.k8s.io_v1_CustomResourceDefinition_tlsroutes.gateway.networking.k8s.io.yaml",
+      "digest": {
+        "sha256": "5a15a9a370f0074d3670a0c2bae5b61c2ff46b10cdaf984091f0b95b8a7fe8a0"
+      },
+      "component": "gateway-api",
+      "task": "gateway-api:resource-apiextensions-k8s-io-v1-customresourcedefinition-tlsroutes-gateway-networking-k8s-io-131b0446"
+    },
+    {
+      "path": "istio-base/admissionregistration.k8s.io_v1_ValidatingWebhookConfiguration_istiod-default-validator.yaml",
+      "digest": {
+        "sha256": "6f9915df9ccdf67ef527e1a634099a9de4d319165b0b98024316649eecee8fee"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-authorizationpolicies-security-istio-io"
+      "task": "istio-base:resource-admissionregistration-k8s-io-v1-validatingwebhookconfiguration-istiod-default-validator-aa5f6526"
     },
     {
-      "path": "istio-base/customresourcedefinition-destinationrules.networking.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_authorizationpolicies.security.istio.io.yaml",
       "digest": {
-        "sha256": "28a849d708bdf7c5d935cb24d05bfd03f6d6a85ac029d1500d0f70384233dc85"
+        "sha256": "a265d6b18cda2a32669deabcbd7d03e76a91833ad66f4f45e8d47b27c3eea4ee"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-destinationrules-networking-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-authorizationpolicies-security-istio-io-001642fc"
     },
     {
-      "path": "istio-base/customresourcedefinition-envoyfilters.networking.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_destinationrules.networking.istio.io.yaml",
       "digest": {
-        "sha256": "3e678de72fe3375e0ebdd6f7147f230a75249ae78f7e983bf5440c3148c99c70"
+        "sha256": "c14123b2abe7c4cc7d7d2eb95aa9104c842d514160fc0c22ac603a6523421374"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-envoyfilters-networking-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-destinationrules-networking-istio-io-d3c6128e"
     },
     {
-      "path": "istio-base/customresourcedefinition-gateways.networking.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_envoyfilters.networking.istio.io.yaml",
       "digest": {
-        "sha256": "5544adaf7229c4bcffac9340e825b48de3a34d37da4ed7c504a9d95ea3bc0224"
+        "sha256": "d35ac1926056cc021a44516df49e0e145fbe757b2e5412ed64013c8da16cbaf6"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-gateways-networking-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-envoyfilters-networking-istio-io-cad29b95"
     },
     {
-      "path": "istio-base/customresourcedefinition-peerauthentications.security.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_gateways.networking.istio.io.yaml",
       "digest": {
-        "sha256": "b95fcc59a831a2c24c57fdb142cf6458a73c5cd3e3bfd0fbbdfd94f60f468f23"
+        "sha256": "ff9fa54f8cb78eb15bafb3c1bc4f1b0671605804f371a2f96af6f304383f50b0"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-peerauthentications-security-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-gateways-networking-istio-io-f85d4662"
     },
     {
-      "path": "istio-base/customresourcedefinition-proxyconfigs.networking.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_peerauthentications.security.istio.io.yaml",
       "digest": {
-        "sha256": "c7c14905907a0b23951cf238069c311725426c99e7490daa4990ac92c908133e"
+        "sha256": "42c3bf63ca058ec0bfd2dd232911cf3fd16008e38b682f92299a9cb01e80314a"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-proxyconfigs-networking-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-peerauthentications-security-istio-io-1a7eb487"
     },
     {
-      "path": "istio-base/customresourcedefinition-requestauthentications.security.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_proxyconfigs.networking.istio.io.yaml",
       "digest": {
-        "sha256": "eb2815ea5be6f5d9823233799445cc05f19518b11cb51231aac550c5ed8ecfb0"
+        "sha256": "68a24dd339bf30555eb8d528b869aa914e2a5d4593103975b6c84fb47368333a"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-requestauthentications-security-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-proxyconfigs-networking-istio-io-1d32f20f"
     },
     {
-      "path": "istio-base/customresourcedefinition-serviceentries.networking.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_requestauthentications.security.istio.io.yaml",
       "digest": {
-        "sha256": "2469f87571d7aee4a770ed40fd914547874043b4418b076532fa4c3865758a9f"
+        "sha256": "831047c2828bb15a4e0036972c7ac12eea796315d6da0f299d82e240bb4f7b80"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-serviceentries-networking-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-requestauthentications-security-istio-io-632424d3"
     },
     {
-      "path": "istio-base/customresourcedefinition-sidecars.networking.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_serviceentries.networking.istio.io.yaml",
       "digest": {
-        "sha256": "68117e17940f000ea74a7f5aff2e6d887b3cd9fd5eb4aaf682ec924831f30d40"
+        "sha256": "137479a8758c35f55aba2b11d34eec9e65772927165d133543f04fc21e7bec42"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-sidecars-networking-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-serviceentries-networking-istio-io-ed72d06c"
     },
     {
-      "path": "istio-base/customresourcedefinition-telemetries.telemetry.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_sidecars.networking.istio.io.yaml",
       "digest": {
-        "sha256": "0c05964a0e1252d888ddb9cc33a2e10da0bd1fcb69ccf059f38e890254e13ba4"
+        "sha256": "09c6a604f35f93cb8e218d41c423422fab86c5b4d21dd19d2d38405c3dfb79d7"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-telemetries-telemetry-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-sidecars-networking-istio-io-080c6a29"
     },
     {
-      "path": "istio-base/customresourcedefinition-trafficextensions.extensions.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_telemetries.telemetry.istio.io.yaml",
       "digest": {
-        "sha256": "73303ebfaa1a94887e447846974b3cade4f684275e946507a9054f7bc2c1ba13"
+        "sha256": "06658ba61be65a62b18f67f428264613242356aaabd6d632513e973f86ca2dc8"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-trafficextensions-extensions-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-telemetries-telemetry-istio-io-b3cc9559"
     },
     {
-      "path": "istio-base/customresourcedefinition-virtualservices.networking.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_trafficextensions.extensions.istio.io.yaml",
       "digest": {
-        "sha256": "849627b87b420a4b09999ea1051132e4118f75cb174f37d50e73b802b9411bee"
+        "sha256": "ce2de55adbb1d9c55b08c436822bc15814d98844a31078ee4c223e29bc6a8ba9"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-virtualservices-networking-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-trafficextensions-extensions-istio-io-18bf57af"
     },
     {
-      "path": "istio-base/customresourcedefinition-wasmplugins.extensions.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_virtualservices.networking.istio.io.yaml",
       "digest": {
-        "sha256": "f14543bcc7e97f581c2da4e32b0a9213d2a52e07adacdab0ed9db973a75a917a"
+        "sha256": "e2d71a0cf3ed5c321345609cdf59873372e20a122d51ff4249532e8af04f44e2"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-wasmplugins-extensions-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-virtualservices-networking-istio-io-7801c5bb"
     },
     {
-      "path": "istio-base/customresourcedefinition-workloadentries.networking.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_wasmplugins.extensions.istio.io.yaml",
       "digest": {
-        "sha256": "841d87c780b569b3d4b760fe9c98d3f5e7d1405b06d5ff2d2ae620525b5c21a0"
+        "sha256": "0f34c642223c60b90f77fc2ed7802de9459d1fd9dc76069d4c536fed6ae0863c"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-workloadentries-networking-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-wasmplugins-extensions-istio-io-4e97fe3b"
     },
     {
-      "path": "istio-base/customresourcedefinition-workloadgroups.networking.istio.io.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_workloadentries.networking.istio.io.yaml",
       "digest": {
-        "sha256": "89320285800e2c8de75e197c32a5b5bd81b96632b4ec5001f3ca7af84895ffe7"
+        "sha256": "1bc6efa1b04fdc01423181d044a701d0fa66d9247fd540d78e0c387b49d6ab40"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-customresourcedefinition-workloadgroups-networking-istio-io"
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-workloadentries-networking-istio-io-770664f6"
     },
     {
-      "path": "istio-base/namespace-istio-system.yaml",
+      "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_workloadgroups.networking.istio.io.yaml",
+      "digest": {
+        "sha256": "8ababaa07d398ad20f713a8c28e96106043ce49e4922d6b8a1b0574ecfceecc2"
+      },
+      "component": "istio-base",
+      "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-workloadgroups-networking-istio-io-e49d3d18"
+    },
+    {
+      "path": "istio-base/v1_Namespace_istio-system.yaml",
       "digest": {
         "sha256": "763e8da29af3850488ad2ac074f59ddf8e76f2a298a967a84d2ca4f2b20419fa"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-namespace-istio-system"
+      "task": "istio-base:resource-v1-namespace-istio-system-72ac652a"
     },
     {
-      "path": "istio-base/serviceaccount-istio-reader-service-account.yaml",
+      "path": "istio-base/v1_ServiceAccount_istio-system_istio-reader-service-account.yaml",
       "digest": {
-        "sha256": "1174a30f0a751b2ca00d20d2b00f1e2160dffeb23e8564056cb8878243da4536"
+        "sha256": "3451f20e04932c0f704a7478bbfaf06ca46ce6fa5a4806d360a0f81c4e6670b6"
       },
       "component": "istio-base",
-      "task": "istio-base:resource-serviceaccount-istio-reader-service-account"
+      "task": "istio-base:resource-v1-serviceaccount-istio-system-istio-reader-service-account-13b3094b"
     },
     {
-      "path": "istio-base/validatingwebhookconfiguration-istiod-default-validator.yaml",
+      "path": "istio-cni/apps_v1_DaemonSet_istio-system_istio-cni-node.yaml",
       "digest": {
-        "sha256": "c4826891a299ece532043ed1d27cba4757c25486fc3c244ec707017c6856b9b1"
-      },
-      "component": "istio-base",
-      "task": "istio-base:resource-validatingwebhookconfiguration-istiod-default-validator"
-    },
-    {
-      "path": "istio-cni/clusterrole-istio-cni-ambient.yaml",
-      "digest": {
-        "sha256": "a160149e3678ebb3db5932968a7142a19a17c4fc2f7ce1e71333ac4ae866732e"
+        "sha256": "8d8ead3fb04f45b0ae7c3dced7ecadecd4a4640854a86e0aee21485b3ae7a9c0"
       },
       "component": "istio-cni",
-      "task": "istio-cni:resource-clusterrole-istio-cni-ambient"
+      "task": "istio-cni:resource-apps-v1-daemonset-istio-system-istio-cni-node-6fe20cde"
     },
     {
-      "path": "istio-cni/clusterrole-istio-cni-repair-role.yaml",
+      "path": "istio-cni/rbac.authorization.k8s.io_v1_ClusterRoleBinding_istio-cni-ambient.yaml",
       "digest": {
-        "sha256": "8c55294abb0edfad731730b0b5f15022f7ec2ed013f207f064a5b844474e7e64"
+        "sha256": "705f40e55791d93ef85ce6105afbe564c4eeedc1bbf560104215650a18a49e57"
       },
       "component": "istio-cni",
-      "task": "istio-cni:resource-clusterrole-istio-cni-repair-role"
+      "task": "istio-cni:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-istio-cni-ambient-dff9eeed"
     },
     {
-      "path": "istio-cni/clusterrole-istio-cni.yaml",
+      "path": "istio-cni/rbac.authorization.k8s.io_v1_ClusterRoleBinding_istio-cni-repair-rolebinding.yaml",
       "digest": {
-        "sha256": "1979adc7745faeaa37a158cc640d5d9cf46051d485e8b1a92b07789f05eb0c43"
+        "sha256": "e8b16c66ae159d027007e07913ab825fef7b3975c644d2d16352de05b54e7b5b"
       },
       "component": "istio-cni",
-      "task": "istio-cni:resource-clusterrole-istio-cni"
+      "task": "istio-cni:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-istio-cni-repair-rolebinding-7da25073"
     },
     {
-      "path": "istio-cni/clusterrolebinding-istio-cni-ambient.yaml",
+      "path": "istio-cni/rbac.authorization.k8s.io_v1_ClusterRoleBinding_istio-cni.yaml",
       "digest": {
-        "sha256": "b7e68fca719bcad3c4155cf3a42ac016b46c8aa540436dfbdc7af37c31bfe7ee"
+        "sha256": "65f9688f2cbede9d4e2e24e11f6401f81cf14d8dcc35cd3af34830feed0d3c45"
       },
       "component": "istio-cni",
-      "task": "istio-cni:resource-clusterrolebinding-istio-cni-ambient"
+      "task": "istio-cni:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-istio-cni-516c0144"
     },
     {
-      "path": "istio-cni/clusterrolebinding-istio-cni-repair-rolebinding.yaml",
+      "path": "istio-cni/rbac.authorization.k8s.io_v1_ClusterRole_istio-cni-ambient.yaml",
       "digest": {
-        "sha256": "24b531813c65f0f31441390aca2aa65fb583dae2cddeee4c129848f658fd88bd"
+        "sha256": "027111cf754e7873f12442f25e87a769d7a110ab8ce4214a3e40b7e1711067dc"
       },
       "component": "istio-cni",
-      "task": "istio-cni:resource-clusterrolebinding-istio-cni-repair-rolebinding"
+      "task": "istio-cni:resource-rbac-authorization-k8s-io-v1-clusterrole-istio-cni-ambient-41f0e24e"
     },
     {
-      "path": "istio-cni/clusterrolebinding-istio-cni.yaml",
+      "path": "istio-cni/rbac.authorization.k8s.io_v1_ClusterRole_istio-cni-repair-role.yaml",
       "digest": {
-        "sha256": "780ab2095b3a55f1a7911a3e59011aa12e8abd921c2b573c3a87bb107b58a339"
+        "sha256": "2e67c4d4627afadd86da572492a2688e3081cf28691ba37eeb7fb7dcbeb9539b"
       },
       "component": "istio-cni",
-      "task": "istio-cni:resource-clusterrolebinding-istio-cni"
+      "task": "istio-cni:resource-rbac-authorization-k8s-io-v1-clusterrole-istio-cni-repair-role-3f0909c5"
     },
     {
-      "path": "istio-cni/configmap-istio-cni-config.yaml",
+      "path": "istio-cni/rbac.authorization.k8s.io_v1_ClusterRole_istio-cni.yaml",
       "digest": {
-        "sha256": "5960282e5e73b17904ca339714eb34dcbbabf20df13f56749c0076d22e4501ab"
+        "sha256": "c6d30d2ff89004c8e8c773ae69c224ccc6a6a5cc056b6ee5132e2c6a8bfcaa5c"
       },
       "component": "istio-cni",
-      "task": "istio-cni:resource-configmap-istio-cni-config"
+      "task": "istio-cni:resource-rbac-authorization-k8s-io-v1-clusterrole-istio-cni-fe1181e9"
     },
     {
-      "path": "istio-cni/daemonset-istio-cni-node.yaml",
+      "path": "istio-cni/v1_ConfigMap_istio-system_istio-cni-config.yaml",
       "digest": {
-        "sha256": "0027712c234e90a29c4c19a4ecb6f0ec42de266ba6df242868846c7de6134d1f"
+        "sha256": "cd33fd401f16c398fb0a0a3aed3cc8ccb8b123498c6bef6e6893ddc97dcfdc73"
       },
       "component": "istio-cni",
-      "task": "istio-cni:resource-daemonset-istio-cni-node"
+      "task": "istio-cni:resource-v1-configmap-istio-system-istio-cni-config-76cc4ea2"
     },
     {
-      "path": "istio-cni/serviceaccount-istio-cni.yaml",
+      "path": "istio-cni/v1_ServiceAccount_istio-system_istio-cni.yaml",
       "digest": {
-        "sha256": "c94be9f07f992d9cac2412cdd259b56bb4a944d46f2bfee17a996aa4a643f919"
+        "sha256": "e92c2b30804c5aa42a85d469727ba70e4de61f5a12372d1bce27654bb563faaf"
       },
       "component": "istio-cni",
-      "task": "istio-cni:resource-serviceaccount-istio-cni"
+      "task": "istio-cni:resource-v1-serviceaccount-istio-system-istio-cni-fdbde41a"
     },
     {
-      "path": "istiod/clusterrole-istio-reader-clusterrole-istio-system.yaml",
+      "path": "istiod/admissionregistration.k8s.io_v1_MutatingWebhookConfiguration_istio-sidecar-injector.yaml",
       "digest": {
-        "sha256": "94aa6938c599ff879055249475d71476565e6aee1a4692d75b068fa28b50c066"
+        "sha256": "21570ed0f11b52dc827d6860326623e27c547844fcc15eb65541c2af44918a6c"
       },
       "component": "istiod",
-      "task": "istiod:resource-clusterrole-istio-reader-clusterrole-istio-system"
+      "task": "istiod:resource-admissionregistration-k8s-io-v1-mutatingwebhookconfiguration-istio-sidecar-injector-4a93bebc"
     },
     {
-      "path": "istiod/clusterrole-istiod-clusterrole-istio-system.yaml",
+      "path": "istiod/admissionregistration.k8s.io_v1_ValidatingWebhookConfiguration_istio-validator-istio-system.yaml",
       "digest": {
-        "sha256": "6d220431f65314cca88ebfdb92ce6cf69de02221891fc7fde43762a4a716b36a"
+        "sha256": "7047104cbd12e253b8264284842d38c0f449387e0e8f0e41f8b1fdb7e75657b7"
       },
       "component": "istiod",
-      "task": "istiod:resource-clusterrole-istiod-clusterrole-istio-system"
+      "task": "istiod:resource-admissionregistration-k8s-io-v1-validatingwebhookconfiguration-istio-validator-istio-system-efe30f46"
     },
     {
-      "path": "istiod/clusterrole-istiod-gateway-controller-istio-system.yaml",
+      "path": "istiod/apps_v1_Deployment_istio-system_istiod.yaml",
       "digest": {
-        "sha256": "ab68539387d68fab14d669406ee9771a0218d9782b1671f223b5c32f1e4fceb5"
+        "sha256": "80b4408c59dd18db634102dba22c0dcd5acde17bcc059531f78764647186a3e0"
       },
       "component": "istiod",
-      "task": "istiod:resource-clusterrole-istiod-gateway-controller-istio-system"
+      "task": "istiod:resource-apps-v1-deployment-istio-system-istiod-9f793fa9"
     },
     {
-      "path": "istiod/clusterrolebinding-istio-reader-clusterrole-istio-system.yaml",
+      "path": "istiod/rbac.authorization.k8s.io_v1_ClusterRoleBinding_istio-reader-clusterrole-istio-system.yaml",
       "digest": {
-        "sha256": "a47c33c8ed3094fe54749be232bae1233600f1adf60ebe0459db9a94abf57f3a"
+        "sha256": "5a9df0e7912ed5a5558a460bbfdc5ee6fe9c8655db084fb3ef8d2ea9206ead78"
       },
       "component": "istiod",
-      "task": "istiod:resource-clusterrolebinding-istio-reader-clusterrole-istio-system"
+      "task": "istiod:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-istio-reader-clusterrole-istio-system-46426b7d"
     },
     {
-      "path": "istiod/clusterrolebinding-istiod-clusterrole-istio-system.yaml",
+      "path": "istiod/rbac.authorization.k8s.io_v1_ClusterRoleBinding_istiod-clusterrole-istio-system.yaml",
       "digest": {
-        "sha256": "14d0ee652d5fff07a0c2918f9d6224f893bc6af098ca4406a4f464d63a799fa1"
+        "sha256": "18ed6594e2975f16edbcf8049c802d8396580a12c6ccd84f5a1f021ab189b859"
       },
       "component": "istiod",
-      "task": "istiod:resource-clusterrolebinding-istiod-clusterrole-istio-system"
+      "task": "istiod:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-istiod-clusterrole-istio-system-6fc98900"
     },
     {
-      "path": "istiod/clusterrolebinding-istiod-gateway-controller-istio-system.yaml",
+      "path": "istiod/rbac.authorization.k8s.io_v1_ClusterRoleBinding_istiod-gateway-controller-istio-system.yaml",
       "digest": {
-        "sha256": "c3745cc546a21cf70ad5d60892fd1d1fa378a6c979eca2b26526e80916b7ed86"
+        "sha256": "7517704c964accf320c9eafce92af80ff150579369ca9adb5c1197317c7dac8e"
       },
       "component": "istiod",
-      "task": "istiod:resource-clusterrolebinding-istiod-gateway-controller-istio-system"
+      "task": "istiod:resource-rbac-authorization-k8s-io-v1-clusterrolebinding-istiod-gateway-controller-istio-system-51f7c8d3"
     },
     {
-      "path": "istiod/configmap-istio-sidecar-injector.yaml",
+      "path": "istiod/rbac.authorization.k8s.io_v1_ClusterRole_istio-reader-clusterrole-istio-system.yaml",
       "digest": {
-        "sha256": "4b373c57659a5faef834c516128f40f31ff0eab6c0f58949f6267f97a5d62739"
+        "sha256": "76a1458c9a75573cd7ed6f8180490998f65c77be1b60f8d94cd95143c4b27026"
       },
       "component": "istiod",
-      "task": "istiod:resource-configmap-istio-sidecar-injector"
+      "task": "istiod:resource-rbac-authorization-k8s-io-v1-clusterrole-istio-reader-clusterrole-istio-system-6535b0d1"
     },
     {
-      "path": "istiod/configmap-istio.yaml",
+      "path": "istiod/rbac.authorization.k8s.io_v1_ClusterRole_istiod-clusterrole-istio-system.yaml",
       "digest": {
-        "sha256": "e4671596b0293a0eccb2f44cdfa61c148d163b6ca34e55e26d1f01b5ad29c67f"
+        "sha256": "c102dc11b1e77305a3c532d06b2a3366ee97a15e249c391f52d10b00a887fd8d"
       },
       "component": "istiod",
-      "task": "istiod:resource-configmap-istio"
+      "task": "istiod:resource-rbac-authorization-k8s-io-v1-clusterrole-istiod-clusterrole-istio-system-8e3b1339"
     },
     {
-      "path": "istiod/configmap-values.yaml",
+      "path": "istiod/rbac.authorization.k8s.io_v1_ClusterRole_istiod-gateway-controller-istio-system.yaml",
       "digest": {
-        "sha256": "cccb9bb1d12b2826ce677071788640b5979e7f601052e4ef4975675439d955cf"
+        "sha256": "5bf60b92a699cae29e44b49bb1e77f990e3ac190ef4907092d52661ec98d6bad"
       },
       "component": "istiod",
-      "task": "istiod:resource-configmap-values"
+      "task": "istiod:resource-rbac-authorization-k8s-io-v1-clusterrole-istiod-gateway-controller-istio-system-f0dd8feb"
     },
     {
-      "path": "istiod/deployment-istiod.yaml",
+      "path": "istiod/rbac.authorization.k8s.io_v1_RoleBinding_istio-system_istiod.yaml",
       "digest": {
-        "sha256": "5a35882cf747205cd96509e71f86d817ebb155ba6be6a61c31407ff7d151166c"
+        "sha256": "ed407de0cb16140bd17846b40cb5a5fb6395de6f982914d4157bf7e49ac5295f"
       },
       "component": "istiod",
-      "task": "istiod:resource-deployment-istiod"
+      "task": "istiod:resource-rbac-authorization-k8s-io-v1-rolebinding-istio-system-istiod-af95b901"
     },
     {
-      "path": "istiod/mutatingwebhookconfiguration-istio-sidecar-injector.yaml",
+      "path": "istiod/rbac.authorization.k8s.io_v1_Role_istio-system_istiod.yaml",
       "digest": {
-        "sha256": "71168e426b728ddcdcd18c26cb7153a6bb676faac2d873bb645c1af007954475"
+        "sha256": "13aaa732f11fcf882c4b7c793bbb97c7ebdd748c633f18f5ef07a1aa31962034"
       },
       "component": "istiod",
-      "task": "istiod:resource-mutatingwebhookconfiguration-istio-sidecar-injector"
+      "task": "istiod:resource-rbac-authorization-k8s-io-v1-role-istio-system-istiod-4f68d46f"
     },
     {
-      "path": "istiod/role-istiod.yaml",
+      "path": "istiod/v1_ConfigMap_istio-system_istio-sidecar-injector.yaml",
       "digest": {
-        "sha256": "8bc20b9ecfebd98724df0c319165a253dabe0d1b43e9cf52b4195e2184b64df3"
+        "sha256": "b7de10a07d75eec80fd80df0b7a99cda09975f82702fcbcd9dafb0adb2195c12"
       },
       "component": "istiod",
-      "task": "istiod:resource-role-istiod"
+      "task": "istiod:resource-v1-configmap-istio-system-istio-sidecar-injector-7caf5c3c"
     },
     {
-      "path": "istiod/rolebinding-istiod.yaml",
+      "path": "istiod/v1_ConfigMap_istio-system_istio.yaml",
       "digest": {
-        "sha256": "cc2820ffcb970c4dfcd4e4e754626728ce8327040dc64c6381577a6dc0b78f82"
+        "sha256": "bb9ccb325ebcbee1b560d18c8192b04c36021eb25f9a991dcb5c20d57b36dd4b"
       },
       "component": "istiod",
-      "task": "istiod:resource-rolebinding-istiod"
+      "task": "istiod:resource-v1-configmap-istio-system-istio-ed5c4a8f"
     },
     {
-      "path": "istiod/service-istiod.yaml",
+      "path": "istiod/v1_ConfigMap_istio-system_values.yaml",
       "digest": {
-        "sha256": "81fe49a5df7e04ccd29ccdee3546037b720c880f1a39dee77e18b08b3162fce0"
+        "sha256": "d8d646b2585fe447457dc3a7f197b635672acb4361f1a085978a6b39ac92646b"
       },
       "component": "istiod",
-      "task": "istiod:resource-service-istiod"
+      "task": "istiod:resource-v1-configmap-istio-system-values-99a0a219"
     },
     {
-      "path": "istiod/serviceaccount-istiod.yaml",
+      "path": "istiod/v1_ServiceAccount_istio-system_istiod.yaml",
       "digest": {
-        "sha256": "a0dd3fa7f8077117912e73e207cc9eb1dcc8959652cf5215cd16ddf383b8fa61"
+        "sha256": "d0f3d2cc559fa0278a08f02cedce63aabaff15d2e7c9f5b994e0b4d4568b0b5a"
       },
       "component": "istiod",
-      "task": "istiod:resource-serviceaccount-istiod"
+      "task": "istiod:resource-v1-serviceaccount-istio-system-istiod-5177a3c7"
     },
     {
-      "path": "istiod/validatingwebhookconfiguration-istio-validator-istio-system.yaml",
+      "path": "istiod/v1_Service_istio-system_istiod.yaml",
       "digest": {
-        "sha256": "e221dbe6d2509b54763aa8df04f7f49f33a370f7bbe984bb12059b3de0d482c4"
+        "sha256": "bcd6ae0295e7176a475cbc1a5e3eafec883d915f6dfd03af64ebd1fe2264a09e"
       },
       "component": "istiod",
-      "task": "istiod:resource-validatingwebhookconfiguration-istio-validator-istio-system"
+      "task": "istiod:resource-v1-service-istio-system-istiod-e7e98ec4"
     },
     {
-      "path": "ztunnel/daemonset-ztunnel.yaml",
+      "path": "ztunnel/apps_v1_DaemonSet_istio-system_ztunnel.yaml",
       "digest": {
-        "sha256": "6c2fbda3e7d800ba2b765036fe8a8c701cd824e387279b1da881e0ef5b09f4a2"
+        "sha256": "c29b39b6ec0c9e750298c4ca18bac3f370d4d57d390b25473c7b567a39b7faf6"
       },
       "component": "ztunnel",
-      "task": "ztunnel:resource-daemonset-ztunnel"
+      "task": "ztunnel:resource-apps-v1-daemonset-istio-system-ztunnel-2f08c425"
     },
     {
-      "path": "ztunnel/serviceaccount-ztunnel.yaml",
+      "path": "ztunnel/v1_ServiceAccount_istio-system_ztunnel.yaml",
       "digest": {
-        "sha256": "16727e2ac4eb94a3e41938974c365fc6b5fae76964f9bc3737a27e9120997725"
+        "sha256": "f345b6a36a1a1f19d5ce3ea1158389594d2a5809ea1c44483614eaccd8356000"
       },
       "component": "ztunnel",
-      "task": "ztunnel:resource-serviceaccount-ztunnel"
+      "task": "ztunnel:resource-v1-serviceaccount-istio-system-ztunnel-ba550b7d"
     }
   ]
 }

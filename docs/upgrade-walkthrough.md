@@ -11,7 +11,9 @@ cluster. You run each command by hand and compare what you see.
 
 > [!NOTE]
 > Both upgrades were done on 2026-12-28, and Shoal is past them now. The page stands as the
-> example for the next ones, so its versions, tags and digests are those of that day.
+> example for the next ones, so its versions, tags and digests are those of that day. The
+> names of the files in `deploy/` are the ones since `foundation-shoal` v0.4.0. Before, the
+> `Deployment` of istiod was in `deployment-istiod.yaml`.
 
 A new version always goes the same way:
 
@@ -492,7 +494,7 @@ The second command keeps the version in Shoal's README the same as the site's.
 `deploy/holos.manifest.json` with its checksum. A good place to start reading:
 
 ```shell
-git diff --cached deploy/ztunnel deploy/istiod/deployment-istiod.yaml
+git diff --cached deploy/ztunnel deploy/istiod/apps_v1_Deployment_istio-system_istiod.yaml
 ```
 
 Open the pull request:
@@ -995,8 +997,9 @@ git add -A
 git diff --cached --stat
 ```
 
-Eleven files change: six in `deploy/coredns`, with `serviceaccount-coredns.yaml` as the
-only new one, two in `cue.mod`, the README, and the list of files with its checksum.
+Eleven files change: six in `deploy/coredns`, with
+`v1_ServiceAccount_kube-system_coredns.yaml` as the only new one, two in `cue.mod`, the
+README, and the list of files with its checksum.
 
 Open the pull request, wait and merge:
 
