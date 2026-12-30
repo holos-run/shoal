@@ -35,7 +35,7 @@ Then, in a clone of this repository:
 2. Get the package. It brings in the others.
 
    ```shell
-   cue mod get packages.holos.run/foundation-shoal@v0.3.0
+   cue mod get packages.holos.run/foundation-shoal@v0.5.0
    ```
 
 3. Check the versions, the digests and the signatures. This writes what it verified
@@ -97,10 +97,11 @@ Run two replicas of CoreDNS with `coredns.cue`:
 ```cue
 package holos
 
-_foundation: config: components: coredns: config: workloads: "Deployment/coredns": replicas: 2
+_foundation: config: components: coredns: config: workloads: "apps/v1/Deployment": "kube-system/coredns": replicas: 2
 ```
 
-One line of `deploy/coredns/deployment-coredns.yaml` changes. So do
+Two keys select an object: its API version and kind, and its namespace and name. One
+line of `deploy/coredns/apps_v1_Deployment_kube-system_coredns.yaml` changes. So do
 `deploy/holos.manifest.json`, the list that holos keeps of its files, and its
 checksum, `deploy/holos.manifest.json.sha256`. The
 [`#Config`](https://github.com/holos-run/foundation/blob/main/packages/coredns/component.gen.cue)
@@ -108,14 +109,14 @@ of a package lists its parameters.
 
 ### A patch
 
-For what has no parameter, use a strategic merge patch, by kind and
-`namespace/name`. Give CoreDNS more time to stop with `coredns-patch.cue`:
+For what has no parameter, use a strategic merge patch, with the same two keys. Give
+CoreDNS more time to stop with `coredns-patch.cue`:
 
 ```cue
 package holos
 
 _foundation: config: components: coredns: {
-	patches: Deployment: "kube-system/coredns": spec: template: spec: terminationGracePeriodSeconds: 60
+	patches: "apps/v1/Deployment": "kube-system/coredns": spec: template: spec: terminationGracePeriodSeconds: 60
 }
 ```
 
@@ -123,11 +124,9 @@ A patch runs Kustomize, and each object keeps its own file. The first patch of a
 component also changes the indentation of all its files once, so
 `git diff --ignore-all-space` shows little more than your change.
 
-That is how `coredns` works, which has moved to the
-[shared shape](https://github.com/holos-run/foundation#the-shared-shape) of the
-packages. The other packages follow one by one. Until then, a patch puts all objects of
-such a component in one file, `resources.yaml`, unless you also set `slice: true` beside
-`patches`. A package that has moved refuses `slice` with `field not allowed`.
+Every package works this way, since they all have the
+[shared shape](https://github.com/holos-run/foundation#the-shared-shape). The kind alone,
+such as `patches: Deployment`, is no key, and stops the render.
 
 `cue vet` and the render refuse a parameter, an object or a container that the
 package does not have. A patch can add a container by giving it an `image`. They do
