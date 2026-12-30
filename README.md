@@ -32,7 +32,7 @@ Then, in a clone of this repository:
    export CUE_REGISTRY=packages.holos.run=quay.io/holos-run
    ```
 
-2. Get the package. It brings in the other eleven.
+2. Get the package. It brings in the others.
 
    ```shell
    cue mod get packages.holos.run/foundation-shoal@v0.3.0
@@ -116,14 +116,18 @@ package holos
 
 _foundation: config: components: coredns: {
 	patches: Deployment: "kube-system/coredns": spec: template: spec: terminationGracePeriodSeconds: 60
-	slice: true
 }
 ```
 
-A patch runs Kustomize. Without `slice: true`, all objects of the component come out
-in one file, `deploy/coredns/resources.yaml`. With it, each keeps its own file. The
-first patch of a component also changes the indentation of all its files once, so
+A patch runs Kustomize, and each object keeps its own file. The first patch of a
+component also changes the indentation of all its files once, so
 `git diff --ignore-all-space` shows little more than your change.
+
+That is how `coredns` works, which has moved to the
+[shared shape](https://github.com/holos-run/foundation#the-shared-shape) of the
+packages. The other packages follow one by one. Until then, a patch puts all objects of
+such a component in one file, `resources.yaml`, unless you also set `slice: true` beside
+`patches`. A package that has moved refuses `slice` with `field not allowed`.
 
 `cue vet` and the render refuse a parameter, an object or a container that the
 package does not have. A patch can add a container by giving it an `image`. They do

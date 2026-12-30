@@ -13,7 +13,7 @@ deps: {
 		v: "v0.2.0"
 	}
 	"packages.holos.run/coredns@v0": {
-		v: "v0.3.1"
+		v: "v0.4.0"
 	}
 	"packages.holos.run/foundation-shoal@v0": {
 		v: "v0.3.0"
@@ -35,6 +35,9 @@ deps: {
 	}
 	"packages.holos.run/network-istio@v0": {
 		v: "v0.3.0"
+	}
+	"packages.holos.run/package@v0": {
+		v: "v0.1.0"
 	}
 	"packages.holos.run/ztunnel@v0": {
 		v: "v0.4.0"
