@@ -25,7 +25,7 @@ deps: {
 		v: "v0.4.0"
 	}
 	"packages.holos.run/istio-cni@v0": {
-		v: "v0.4.0"
+		v: "v0.5.0"
 	}
 	"packages.holos.run/istiod@v0": {
 		v: "v0.4.0"
