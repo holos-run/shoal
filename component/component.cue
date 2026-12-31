@@ -11,3 +11,6 @@ _buildContext: string @tag(holos_build_context)
 _foundation: buildContext: json.Unmarshal(_buildContext)
 
 holos: _components[_name]
+
+// The policy of the site, in policy.cue.
+holos: spec: policy: _policy

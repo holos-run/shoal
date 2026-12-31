@@ -1,7 +1,7 @@
 {
   "apiVersion": "v1beta1",
   "kind": "Manifest",
-  "tree": "af8e0ba1ac3522d197b8cffb99b259d0564f04151b7f6b04fd342198647d59ad",
+  "tree": "244392585d7abaf958f03365b4339b46ecc8f8f7342c0730769e722a8402407e",
   "entries": [
     {
       "path": "cert-manager-crds/apiextensions.k8s.io_v1_CustomResourceDefinition_certificaterequests.cert-manager.io.yaml",
@@ -862,7 +862,7 @@
     {
       "path": "istio-base/apiextensions.k8s.io_v1_CustomResourceDefinition_sidecars.networking.istio.io.yaml",
       "digest": {
-        "sha256": "09c6a604f35f93cb8e218d41c423422fab86c5b4d21dd19d2d38405c3dfb79d7"
+        "sha256": "0ef4c267db5f0e3a37491c15d3a4b0303cdbabd1798b7fcaac40e25dbf3e5b9d"
       },
       "component": "istio-base",
       "task": "istio-base:resource-apiextensions-k8s-io-v1-customresourcedefinition-sidecars-networking-istio-io-080c6a29"

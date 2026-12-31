@@ -10,6 +10,8 @@ component's own configuration belongs in its package there, not here.
 
 - `components.cue`: imports `foundation-shoal` alone, and has the few values that the
   site gives. Customers copy this repository, so keep it that small.
+- `policy.cue`: the rules that every rendered object must pass, an example that a site can
+  copy. Try each new rule on an object that it must refuse.
 - `deploy/`: the committed render. Never edit it by hand.
 - `test/cluster.sh`: tests a rendered platform on a kind cluster. A person and the
   workflow `test` run the same script, so put no test logic in the workflow.

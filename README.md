@@ -5,16 +5,17 @@ packages of [holos-run/foundation](https://github.com/holos-run/foundation). It
 is the first proof of that package format, and its scope is the networking layer:
 Cilium and Istio, with the CoreDNS, Gateway API and cert-manager that they share.
 
-It is also an example to copy. The whole site is a version, a trusted key and two
-values, and it has no component of its own. `deploy/` holds the rendered manifests,
-one file for each Kubernetes object, so an upgrade shows as a diff in a pull request.
+It is also an example to copy. The whole site is a version, a trusted key, two values
+and a [policy](#policy) of one rule, and it has no component of its own. `deploy/`
+holds the rendered manifests, one file for each Kubernetes object, so an upgrade shows
+as a diff in a pull request.
 
 ## Render
 
 You need:
 
 - [CUE](https://cuelang.org/docs/introduction/installation/) v0.17.1 or later
-- `holos` v0.109.0 or later. Download it from its
+- `holos` v0.110.0 or later. Download it from its
   [releases](https://github.com/holos-run/holos/releases), or install it with
   [Homebrew](https://brew.sh):
 
@@ -35,7 +36,7 @@ Then, in a clone of this repository:
 2. Get the package. It brings in the others.
 
    ```shell
-   cue mod get packages.holos.run/foundation-shoal@v0.5.0
+   cue mod get packages.holos.run/foundation-shoal@v0.6.0
    ```
 
 3. Check the versions, the digests and the signatures. This writes what it verified
@@ -141,12 +142,68 @@ holos render platform
 git status
 ```
 
+## Policy
+
+A policy has the last word on every file in `deploy/`, whichever package made it. Holos
+unifies it with each object after the patches. When it refuses one, the render stops and
+writes nothing.
+
+`policy.cue` has the policy of this site. Its one rule is that each container of a
+Deployment, a DaemonSet or a StatefulSet names its image by digest. Every package does
+that already, so the rule changes no file. It is there for what a site changes itself.
+
+To see it refuse an image, take the digest away with `image.cue`:
+
+```cue
+package holos
+
+_foundation: config: components: coredns: {
+	patches: "apps/v1/Deployment": "kube-system/coredns": spec: template: spec: containers: [{
+		name:  "coredns"
+		image: "coredns/coredns:1.14.7"
+	}]
+}
+```
+
+`holos render platform` then stops with this error, and `git status` shows no change
+in `deploy/`:
+
+```
+the policy stops the render, so no artifact was written:
+component coredns: coredns/apps_v1_Deployment_kube-system_coredns.yaml: apps/v1/Deployment kube-system/coredns: spec.template.spec.containers.0.image: pin the image by digest:
+    ./policy.cue:13:22
+    ./policy.cue:13:50
+```
+
+Remove `image.cue` again.
+
+To add a rule, write it in `policy.cue` under the same two keys as a patch, but always in
+brackets. This one gives every object a label:
+
+```cue
+_policy: object: [_]: [_]: metadata: labels: "example.com/team": *"platform" | string
+```
+
+Then render, and read the change with `git diff -w`, since a rule that adds a field also
+changes the indentation of the file. It wraps the long lines too, which `-w` still
+shows. Try each rule on an object that it must refuse: nothing reports a misspelled
+field in a rule that selects no object.
+
+Two lines put the policy to work, once for all components and not in each package:
+
+- `holos: spec: policy: _policy` in `component/component.cue` gives it to each component.
+- `policyMode: "Required"` in `platform/platform.cue` stops the render when a component
+  has no policy.
+
+The foundation's README says [what a rule can do](https://github.com/holos-run/foundation#policy)
+and when to use another field.
+
 ## Make it your own
 
 1. Copy the repository, and give it your module path in `cue.mod/module.cue` and
    your platform's name in `platform/platform.cue`.
 2. In `components.cue`, set the name of your cluster and the address where a node
-   reaches its API server.
+   reaches its API server. Keep the rule in `policy.cue`, or write your own.
 3. `cue.mod/holos.keys` says whom you trust. Compare the last column of
    `cue.mod/holos.sum` with the SHA-256 of the foundation's key on
    [holos.run](https://holos.run/security/#foundation-packages).
@@ -188,6 +245,7 @@ such as the render of a package that is not released yet.
 | Path | What it is |
 | --- | --- |
 | `components.cue` | the package that the site uses, and the values that it gives |
+| `policy.cue` | the rules that every rendered object must pass |
 | `cue.mod/module.cue` | the version of each package, written by `cue mod get` |
 | `cue.mod/holos.keys` | the foundation's public key |
 | `cue.mod/holos.sum` | what `holos module check` verified |

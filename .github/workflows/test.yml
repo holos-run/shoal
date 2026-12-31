@@ -30,7 +30,7 @@ jobs:
         with:
           version: v0.17.1
       # The README names the same version.
-      - run: go install github.com/holos-run/holos/cmd/holos@v0.109.0
+      - run: go install github.com/holos-run/holos/cmd/holos@v0.110.0
       - run: cue mod tidy --check
       # The tags of a component have no value here, so -c=false.
       - run: cue vet -c=false ./...

@@ -16,7 +16,7 @@ deps: {
 		v: "v0.5.0"
 	}
 	"packages.holos.run/foundation-shoal@v0": {
-		v: "v0.5.0"
+		v: "v0.6.0"
 	}
 	"packages.holos.run/gateway-api@v0": {
 		v: "v0.4.0"
@@ -31,13 +31,13 @@ deps: {
 		v: "v0.6.0"
 	}
 	"packages.holos.run/network-cilium@v0": {
-		v: "v0.5.0"
+		v: "v0.6.0"
 	}
 	"packages.holos.run/network-istio@v0": {
-		v: "v0.5.0"
+		v: "v0.6.0"
 	}
 	"packages.holos.run/package@v0": {
-		v: "v0.3.0"
+		v: "v0.4.0"
 	}
 	"packages.holos.run/ztunnel@v0": {
 		v: "v0.6.0"

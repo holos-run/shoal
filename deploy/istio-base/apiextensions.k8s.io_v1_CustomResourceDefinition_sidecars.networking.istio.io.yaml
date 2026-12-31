@@ -483,6 +483,7 @@ spec:
                                     mode:
                                         description: |4-
 
+
                                             Valid Options: REGISTRY_ONLY, ALLOW_ANY
                                         enum:
                                             - REGISTRY_ONLY
@@ -1039,6 +1040,7 @@ spec:
                                     mode:
                                         description: |4-
 
+
                                             Valid Options: REGISTRY_ONLY, ALLOW_ANY
                                         enum:
                                             - REGISTRY_ONLY
@@ -1594,6 +1596,7 @@ spec:
                                         type: object
                                     mode:
                                         description: |4-
+
 
                                             Valid Options: REGISTRY_ONLY, ALLOW_ANY
                                         enum:
