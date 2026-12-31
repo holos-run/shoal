@@ -36,7 +36,7 @@ Then, in a clone of this repository:
 2. Get the package. It brings in the others.
 
    ```shell
-   cue mod get packages.holos.run/foundation-shoal@v0.6.0
+   cue mod get packages.holos.run/foundation-shoal@v0.7.0
    ```
 
 3. Check the versions, the digests and the signatures. This writes what it verified
