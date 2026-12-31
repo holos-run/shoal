@@ -61,12 +61,12 @@ Also Git, `curl` and `perl`, which macOS and most Linux systems have.
 
 ### Install holos
 
-The commands of this page need `holos` v0.109.0 or later. This installs it with Go, and
+The commands of this page need `holos` v0.110.0 or later. This installs it with Go, and
 replaces a `holos` that `go install` put in the same place before. The
 [README](../README.md#render) has the ways without Go.
 
 ```shell
-go install github.com/holos-run/holos/cmd/holos@v0.109.0
+go install github.com/holos-run/holos/cmd/holos@v0.110.0
 ```
 
 Look for the new command. If it is missing, another `holos` comes first in your `PATH`, or
